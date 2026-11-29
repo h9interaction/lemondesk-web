@@ -134,6 +134,18 @@
   .live .sp, .live .bd { position: absolute; left: 0; bottom: 0; background-repeat: no-repeat; image-rendering: pixelated; }
   .live .ent { position: absolute; left: 0; bottom: 0; width: 0; height: 0; }
   .live .sh { position: absolute; left: -17px; bottom: -3px; opacity: .35; background-repeat: no-repeat; image-rendering: pixelated; }
+  /* 2.3.7 띠 넘겨 보기: 가로 스크롤 스냅(밀기) + 점·좌우 단추. 직군 장면은 폰 farm.js 가 .pan(1pt = 2px)에 그리고 절반으로 줄인다 */
+  .reel { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 10px; }
+  .reel::-webkit-scrollbar { display: none; }
+  .reel > .strip { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; border-radius: 0; overscroll-behavior-x: auto; }
+  .farm .pan { position: absolute; left: 0; top: 0; width: 200%; height: 172px; transform: scale(.5); transform-origin: 0 0; }
+  .reel-nav { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: -4px; }
+  .reel-nav button { font: inherit; color: var(--ink); background: transparent; border: 0; border-radius: 999px; min-width: 32px; min-height: 32px; padding: 0; cursor: pointer; display: inline-grid; place-items: center; }
+  .reel-nav button:disabled { opacity: .3; cursor: default; }
+  .reel-nav .dot { min-width: 24px; }
+  .reel-nav .dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .reel-nav .dot[aria-current="true"]::before { background: var(--lemon); outline: 1px solid var(--ink); }
+  .reel-nav .name { min-width: 4.5em; text-align: center; font-size: 14px; font-weight: 700; color: var(--ink); }
   .ico { display: inline-block; flex: none; background-repeat: no-repeat; image-rendering: pixelated; }
   .ico.emoji { font-size: 20px; line-height: 1; text-align: center; }
 
@@ -278,6 +290,7 @@
 
 <div id="ach-pop" popover role="dialog" aria-live="polite"></div>
 <script src="../m/motion.js?v=1150"></script>
+<script src="../m/farm.js?v=2016"></script>
 <script>
   // App Store 판이 연 게시판(?mas=1): 무료 내려받기로 가는 길을 숨긴다(같은 탭 안에서는 계속)
   const MAS = new URLSearchParams(location.search).has('mas') || sessionStorage.getItem('ld-mas') === '1';
@@ -297,6 +310,10 @@
     home: 'About Lemon Desk', privacy: 'Privacy Policy', harvest: 'Biggest harvest', secrets: 'Secret seeker', dex: 'Collector',
     picked: n => `picked ${n}`, found: n => `${n} secrets found`, dexv: n => `${n}/20 trees`,
     stats: c => `This week: picked ${c.harvested} · sold ${c.sold} · earned ${fmt(c.earned)} coins · planted ${c.planted}`,
+    farmStats: w => `This week: harvested ${w.made} · sold ${w.sold} · earned ${fmt(w.earned)} co-op coins`,
+    stripNames: {orchard: 'Orchard', field: 'Field', ranch: 'Ranch', sea: 'Seaside'}, prevStrip: 'Previous strip', nextStrip: 'Next strip',
+    field: 'Biggest field harvest', ranch: 'Biggest ranch yield', sea: 'Biggest seaside catch', master: 'Career master',
+    made: n => `harvested ${n}`, points: n => `Expertise ${n}`,
     dexBadge: n => `Collection ${n}/20`, secretBadge: n => `Secrets ${n}/20`, scrumpBadge: n => `Scrump notebook ${n}/20`, rainbow: 'Rainbow lemon',
     crew: {planter: 'Planter', caretaker: 'Caretaker', harvester: 'Harvester'},
     star: n => `Give a star, ${n} so far`, report: 'Report', reported: 'Reported', reportAsk: 'Report this orchard? Posts with several reports are hidden.',
@@ -327,8 +344,10 @@
     cases: {variety: 'My own variety', plaque: 'Plaque', frame: 'Frame', trophy: 'Trophy', nickname: 'Worker nickname', friend: 'Friendship bench'},
     badgeCount: n => `${n} orchard${n === 1 ? ' has' : 's have'} shown this off`, hidden: 'Hidden challenge', hiddenHint: 'Only those who did it know how.', basic: 'Goal', challenge: 'Challenge',
     themeOfWeek: 'Theme of the week', stampTop: s => `Most "${s}"`,
-    themes: {pink: 'Pink lemon garden', even: 'Most varied orchard', manager: 'Left it to Dodam', dogs: 'Home of three dogs', decor: 'Rich in props', stand: 'Stand boss', rare: 'Rare achievement'},
-    themeVal: {pink: n => `${n} pink lemon trees`, even: n => `${n} kinds planted`, dogs: n => `${n} dogs`, decor: n => `${n} props`, manager: n => `Dodam sold ${fmt(n)}`, stand: n => `${fmt(n)} bottles made`},
+    themes: {pink: 'Pink lemon garden', even: 'Most varied orchard', manager: 'Left it to Dodam', dogs: 'Home of three dogs', decor: 'Rich in props', stand: 'Stand boss', rare: 'Rare achievement',
+      'field-even': 'Most varied field', 'ranch-even': 'Most varied ranch', 'sea-even': 'Most varied seaside'},
+    themeVal: {pink: n => `${n} pink lemon trees`, even: n => `${n} kinds planted`, dogs: n => `${n} dogs`, decor: n => `${n} props`, manager: n => `Dodam sold ${fmt(n)}`, stand: n => `${fmt(n)} bottles made`,
+      'field-even': n => `${n} kinds planted`, 'ranch-even': n => `${n} kinds raised`, 'sea-even': n => `${n} kinds farmed`},
     goals: {plant: n => n === 1 ? 'Plant your first tree' : `Plant ${n} trees`, dex: n => `Fill ${n} kinds in the Book`, rainbow: () => 'Unlock the rainbow lemon', crate: n => `Crate level ${n}`,
       worker: n => `Worker level ${n}`, second: () => 'Hire a second worker', gear: () => 'Master gear for all three workers', sold: n => `Sell ${fmt(n)} lemons`, earned: n => `Earn ${fmt(n)} coins`,
       dogs: () => 'Three guard dogs', secrets: n => `Find ${n} secrets`, scrump: n => n === 1 ? '1 kind in the scrump notebook' : `${n} kinds in the scrump notebook`, neighbors: n => n === 1 ? 'Make your first neighbor' : `${n} neighbors`,
@@ -352,6 +371,10 @@
     harvest: '이번 주 가장 많이 딴 과수원', secrets: '비밀 탐험가', dex: '도감 수집가',
     picked: n => `딴 레몬 ${n}개`, found: n => `비밀 ${n}개 찾음`, dexv: n => `도감 ${n}/20`,
     stats: c => `이번 주 딴 레몬 ${c.harvested} · 판 레몬 ${c.sold} · 번 코인 ${fmt(c.earned)} · 심은 나무 ${c.planted}`,
+    farmStats: w => `이번 주 거둔 것 ${w.made} · 판 것 ${w.sold} · 번 조합 코인 ${fmt(w.earned)}`,
+    stripNames: {orchard: '과수원', field: '텃밭', ranch: '목장', sea: '바닷가'}, prevStrip: '이전 띠', nextStrip: '다음 띠',
+    field: '이번 주 가장 많이 거둔 텃밭', ranch: '이번 주 가장 많이 거둔 목장', sea: '이번 주 가장 많이 거둔 바닷가', master: '직군 장인',
+    made: n => `거둔 것 ${n}개`, points: n => `전문 점수 ${n}`,
     dexBadge: n => `도감 ${n}/20`, secretBadge: n => `비밀 기록 ${n}/20`, scrumpBadge: n => `서리 수첩 ${n}/20`, rainbow: '무지개 레몬',
     crew: {planter: '심기', caretaker: '돌보기', harvester: '수확'},
     star: n => `별 주기, 지금 ${n}개`, report: '신고', reported: '신고했어요', reportAsk: '이 과수원을 신고할까요? 신고가 여러 번 쌓이면 숨겨져요.',
@@ -375,8 +398,10 @@
     cases: {variety: '나만의 품종', plaque: '기념패', frame: '액자', trophy: '트로피', nickname: '일꾼 별명', friend: '우정 벤치'},
     badgeCount: n => `이 업적을 자랑한 과수원 ${n}곳`, hidden: '숨은 도전', hiddenHint: '이룬 사람만 조건을 알아요.', basic: '목표', challenge: '도전',
     themeOfWeek: '이주의 주제', stampTop: s => `'${s}' 가장 많이`,
-    themes: {pink: '핑크 레몬 정원', even: '가장 고른 과수원', manager: '도담에게 맡긴 주', dogs: '개 세 마리 집', decor: '소품 부자', stand: '가판대 사장', rare: '드문 업적'},
-    themeVal: {pink: n => `핑크 레몬 ${n}그루`, even: n => `${n}종류 심음`, dogs: n => `개 ${n}마리`, decor: n => `소품 ${n}개`, manager: n => `도담이 ${n.toLocaleString('ko')}번 팖`, stand: n => `만든 병 ${n.toLocaleString('ko')}개`},
+    themes: {pink: '핑크 레몬 정원', even: '가장 고른 과수원', manager: '도담에게 맡긴 주', dogs: '개 세 마리 집', decor: '소품 부자', stand: '가판대 사장', rare: '드문 업적',
+      'field-even': '가장 고른 텃밭', 'ranch-even': '가장 고른 목장', 'sea-even': '가장 고른 바닷가'},
+    themeVal: {pink: n => `핑크 레몬 ${n}그루`, even: n => `${n}종류 심음`, dogs: n => `개 ${n}마리`, decor: n => `소품 ${n}개`, manager: n => `도담이 ${n.toLocaleString('ko')}번 팖`, stand: n => `만든 병 ${n.toLocaleString('ko')}개`,
+      'field-even': n => `${n}종류 심음`, 'ranch-even': n => `${n}종류 기름`, 'sea-even': n => `${n}종류 기름`},
     goals: {plant: n => n === 1 ? '첫 나무 심기' : `나무 ${n}그루 심기`, dex: n => `도감 ${n}종 채우기`, rainbow: () => '무지개 레몬 열기', crate: n => `창고 레벨 ${n}`,
       worker: n => `일꾼 레벨 ${n}`, second: () => '두 번째 일꾼 고용', gear: () => '세 일꾼 모두 명인 장비', sold: n => `레몬 ${n.toLocaleString('ko')}개 팔기`, earned: n => `코인 ${n.toLocaleString('ko')} 벌기`,
       dogs: () => '집 지키는 개 세 마리', secrets: n => `비밀 ${n}개 찾기`, scrump: n => `서리 수첩 ${n}종`, neighbors: n => n === 1 ? '첫 이웃 맺기' : `이웃 ${n}명`,
@@ -438,7 +463,7 @@
   // ── 1.17 살아 있는 과수원: 폰 장면(site/m)의 그림·움직임 규칙(motion.js)을 그대로 쓰는 작은 띠 ─────────────
   // ponytail: 폰 장면의 일부만(나무 단계·일꾼 일/쉼/걷기·개·소품·테마 색). 창고·하늘·날씨·감정 표시는 뺐다 — 게시물은 '그 과수원의 모습'만.
   // 그림 주소 꼬리표는 site/m/index.html 의 V 와 같이 올린다.
-  const MS = '../m/sprites/', MV = '?v=2005';
+  const MS = '../m/sprites/', MV = '?v=2016';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = null;
   const idxReady = fetch(MS + 'index.json' + MV).then(r => r.json()).then(d => { idx = d; }).catch(() => {});
@@ -620,6 +645,59 @@
     return s;
   }
 
+  // ── 2.3.7 게시물의 모든 띠: 직군 장면은 폰 farm.js 를 그대로 쓴다(계획 docs/research/brag-strips-2.3.7.md 확정 절) ──
+  // 무대(.pan + Farm.create)는 화면에 보이는 띠만 쥐고, 벗어나면 비워서 돌려준다(게시물 수십 개여도 도는 장면은 몇 개)
+  const stripsOf = p => (Array.isArray(p.strips) ? p.strips : Array.isArray(p.orchard.strips) ? p.orchard.strips : [])
+    .filter(s => s && ['field', 'ranch', 'sea'].includes(s.k) && Array.isArray(s.pens)).slice(0, 3);
+  const farmState = st => { // 게시물 strips 항목 → farm.js 상태(맥 FarmSceneState). 물때는 지금 시각(폰과 같은 식), 재해·예보는 없음
+    const pens = st.pens.slice(0, 10).map(c => typeof c === 'string' ? c : null), g = Array.isArray(st.growth) ? st.growth : [];
+    return {strip: st.k, stage: clamp(st.stage | 0, 1, 5), pens, growth: pens.map((_, i) => clamp(g[i] ?? 2, 0, 2)), disaster: null,
+      tide: Math.floor(Date.now() / 3600e3) % 2 === 0 ? 'flood' : 'ebb', workers: ROLES.filter(r => (st.workers || {})[r] > 0), forecast: null, poor: []};
+  };
+  const stages = [];
+  const newStage = () => { const pan = el('div', 'pan'); return {pan, farm: Farm.create({pan, calm, art: (n, dye) => art(n, dye ?? null), index: () => idx, url: f => MS + f + MV, nowSec: () => Date.now() / 1000, quiet: () => false})}; };
+  const staged = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => e.target.stage(e.isIntersecting)), {rootMargin: '120px 0px'});
+  function farmStrip(st) {
+    const s = el('div', 'strip live farm'), size = el('div', 'size'), state = farmState(st);
+    s.setAttribute('aria-hidden', 'true'); size.style.width = Farm.width(state) + 'px'; s.append(size); // 장면 폭 pt × 2px × 0.5
+    let held = null;
+    s.stage = on => {
+      if (on === !!held) return;
+      if (on) { held = stages.pop() || newStage(); size.append(held.pan); held.farm.show(state, {key: '', coop: null, notes: 0}); if (calm) freeze(held); }
+      else { held.farm.stop(); held.pan.remove(); stages.push(held); held = null; }
+    };
+    // 동작 줄이기: farm.js 는 프레임 넘김·걷기를 남기므로, 장면이 지어지면 그 모습을 사본(움직임 없음)으로 남기고 무대는 돌려준다
+    const freeze = h => { const t = setInterval(() => {
+      if (held !== h) return clearInterval(t);
+      if (!h.pan.firstChild.childElementCount) return;
+      clearInterval(t);
+      setTimeout(() => { if (held !== h) return; if (staged) staged.unobserve(s); size.append(h.pan.cloneNode(true)); s.stage(false); s.stage = () => {}; }, 300);
+    }, 200); };
+    idxReady.then(() => { if (idx) staged ? staged.observe(s) : s.stage(true); });
+    return s;
+  }
+  /** [과수원 띠, …직군 띠] 를 넘겨 보는 줄 + 점·단추. 수치 줄(stats)은 보고 있는 띠 것으로 바꾼다. 돌려주는 것: [줄, 단추 줄, 띠 고르기 함수] */
+  function reel(orch, strips, stats, card, lead) {
+    const keys = ['orchard', ...strips.map(s => s.k)], box = el('div', 'reel'), nav = el('div', 'reel-nav'), name = el('span', 'name');
+    const btn = (cls, text, label, i) => { const b = el('button', cls, text); b.type = 'button'; b.setAttribute('aria-label', label); b.onclick = () => go(i(), true); return b; };
+    let cur = Math.max(0, keys.indexOf(lead));
+    const prev = btn('', '‹', T.prevStrip, () => cur - 1), next = btn('', '›', T.nextStrip, () => cur + 1);
+    const dots = keys.map((k, i) => btn('dot', '', T.stripNames[k], () => i));
+    const mark = () => {
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === cur)));
+      name.textContent = T.stripNames[keys[cur]]; prev.disabled = cur === 0; next.disabled = cur === keys.length - 1;
+      stats.textContent = cur ? T.farmStats({made: 0, sold: 0, earned: 0, ...strips[cur - 1].week}) : T.stats(card);
+    };
+    const go = (i, smooth) => { i = clamp(i, 0, keys.length - 1); if (!smooth) { cur = i; mark(); } box.scrollTo({left: i * box.clientWidth, behavior: smooth && !calm ? 'smooth' : 'auto'}); };
+    let wide = 0; // 폭이 바뀌는 동안의 스크롤 이벤트는 보던 띠를 바꾸지 않는다(아래에서 다시 맞춘다)
+    box.onscroll = () => { if (box.clientWidth !== wide) return; const i = clamp(Math.round(box.scrollLeft / (wide || 1)), 0, keys.length - 1); if (i !== cur) { cur = i; mark(); } };
+    new ResizeObserver(() => { wide = box.clientWidth; box.scrollLeft = cur * wide; }).observe(box); // 붙은 뒤 처음 보일 띠(lead)로, 폭이 바뀌어도 보던 띠 그대로
+    box.append(orch, ...strips.map(farmStrip)); nav.append(prev, ...dots, name, next); mark();
+    return [box, nav, k => go(keys.indexOf(k), false)];
+  }
+  // 하이라이트 직군 부문·주제 1위 게시물은 그 띠를 먼저 보여 준다(게시물 id → 띠)
+  const leads = new Map();
+
   // 그림 하나를 size px 상자에 맞춘 아이콘(시트면 첫 프레임). 그림이 없으면 이모지
   function icon(names, emoji, size = 28, dye = null, all = false) {
     const e = el('span', 'ico'); e.setAttribute('aria-hidden', 'true'); e.style.width = e.style.height = size + 'px';
@@ -744,7 +822,10 @@
     if (!readonly) h.append(starButton(p)); else h.append(el('span', 'muted', '★ ' + p.stars));
     a.append(h);
     if (typeof p.intro === 'string' && p.intro) a.append(el('p', 'intro', p.intro));
-    a.append(o.scene && typeof o.scene === 'object' ? liveStrip(o.scene, o.scene.theme || o.theme) : strip(o), el('p', 'stats', T.stats(p.card)));
+    const orch = o.scene && typeof o.scene === 'object' ? liveStrip(o.scene, o.scene.theme || o.theme) : strip(o), stats = el('p', 'stats', T.stats(p.card));
+    const more = window.Farm && window.ResizeObserver ? stripsOf(p) : []; // strips 없는 게시물은 예전과 같은 한 장
+    if (more.length) { const [box, nav, pick] = reel(orch, more, stats, p.card, leads.get(p.id) || p.lead || o.lead); a.lead = pick; a.append(box, nav, stats); }
+    else a.append(orch, stats);
     const b = el('p', 'badges');
     b.append(el('span', null, T.dexBadge(o.dex)), el('span', null, T.secretBadge(o.secrets)));
     if (o.scrump) b.append(el('span', null, T.scrumpBadge(o.scrump))); // 1.8
@@ -866,7 +947,16 @@
     const sc = p.orchard.scene || {}, kinds = (sc.trees || []).map(t => t.k).concat(sc.trees ? [] : p.orchard.trees || []);
     const n = {pink: kinds.filter(k => k === 'pink').length, even: new Set(kinds).size, dogs: sc.dogs, decor: (sc.decor || []).length,
       manager: p.orchard.managerSold, stand: p.orchard.bottles}[id];
+    if (id.endsWith('-even')) { const st = stripsOf(p).find(s => s.k === id.split('-')[0]); if (st) return T.themeVal[id](new Set(st.pens.filter(Boolean)).size); }
     return T.themeVal[id] && Number.isFinite(n) && n > 0 ? T.themeVal[id](n) : '';
+  }
+  const stripWeek = (p, k) => ((stripsOf(p).find(s => s.k === k) || {}).week || {}).made || 0;
+  function setLeads(h) { // 직군 부문·주제 1위 → 그 띠(직군 장인은 전문 점수가 가장 큰 띠). 이미 그린 카드도 돌린다
+    leads.clear();
+    const put = (p, k) => { if (!p || !k || leads.has(p.id)) return; leads.set(p.id, k); const a = document.getElementById('p-' + p.id); if (a && a.lead) a.lead(k); };
+    for (const k of ['field', 'ranch', 'sea']) put(h.categories[k], k);
+    const m = h.categories.master; put(m, m && (stripsOf(m).sort((x, y) => (y.points || 0) - (x.points || 0))[0] || {}).k);
+    if (/^(field|ranch|sea)-even$/.test(h.themeId || '')) put(h.categories.theme, h.themeId.split('-')[0]);
   }
   let current = '';
   async function loadHighlights(week) {
@@ -874,6 +964,7 @@
     h.top = h.top.filter(shown);
     for (const k in h.categories) if (h.categories[k] && !shown(h.categories[k])) h.categories[k] = null;
     $('hl-note').textContent = h.final ? T.final : T.live;
+    setLeads(h);
     const cats = $('cats'); cats.textContent = '';
     // 1.17 이주의 주제(응답의 themeId) 부문은 맨 앞, 아직 뽑힌 과수원이 없어도 주제는 보인다
     const tid = h.themeId, tp = h.categories.theme;
@@ -883,6 +974,7 @@
       cats.append(c);
     }
     const rows = [['harvest', T.harvest, p => T.picked(p.card.harvested)], ['secrets', T.secrets, p => T.found(p.orchard.secrets)], ['dex', T.dex, p => T.dexv(p.orchard.dex)],
+      ...['field', 'ranch', 'sea'].map(k => [k, T[k], p => T.made(stripWeek(p, k))]), ['master', T.master, p => T.points(stripsOf(p).reduce((t, s) => t + (s.points || 0), 0))],
       ...STAMPS.map(([k, emoji]) => ['stamp-' + k, `${emoji} ${T.stampTop(T.stampNames[k])}`, p => `${emoji} ${(p.stamps || {})[k] || 0}`])];
     for (const [key, label, val] of rows) {
       const p = h.categories[key]; if (!p) continue;

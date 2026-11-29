@@ -3,13 +3,13 @@
   <channel>
     <title>Lemon Desk</title>
     <item>
-      <title>2.3.6</title>
-      <pubDate>Sun, 29 Nov 2026 02:59:08 GMT</pubDate>
-      <sparkle:version>63</sparkle:version>
-      <sparkle:shortVersionString>2.3.6</sparkle:shortVersionString>
+      <title>2.3.7</title>
+      <pubDate>Sun, 29 Nov 2026 11:48:35 GMT</pubDate>
+      <sparkle:version>64</sparkle:version>
+      <sparkle:shortVersionString>2.3.7</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.6/diver.webp" alt="바닷가 잠수 일꾼" style="max-width:100%;height:auto;border-radius:8px"></p><p><b>바닷가 잠수 일꾼</b><br>돌보기 일꾼이 배를 타고 나가 물속에서 가두리를 돌봐요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>바닷가에 돌보기 일꾼이 돌아왔어요. 물안경과 스노클을 쓰고 배를 타고 나가, 잠수해서 가두리를 살피고 먹이를 줘요</li><li>관리 창 일꾼 목록의 얼굴 그림이 텃밭·목장·바닷가·과수원 공방 작업복으로 바뀌었어요</li><li>폰으로 보기를 열어 둔 채로 두어도 새 판이 나오면 화면이 저절로 새로 열려요</li></ul><ul><li>The Caretaker is back at the seaside. With a dive mask and snorkel, they row out, dive down to check the pens, and feed the fish</li><li>Worker portraits in the manage window now wear the field, ranch, seaside, and Orchard Workshop outfits</li><li>Phone View now reloads itself when a new version is out, even if you leave the page open</li></ul>]]></description>
-      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.6/LemonDesk-2.3.6.dmg" type="application/octet-stream" sparkle:edSignature="Y3bQpFuEUw0fnp7HvNxg1+/YyctRZbJ+AxUEjdINvzdGJOPWwC8beM/eEmfMT+QzsTIdKeaGO5A8hXEObhYGBw==" length="41529448"/>
+      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.7/board.webp" alt="모든 띠 자랑하기" style="max-width:260px;height:auto;border-radius:8px"></p><p><b>모든 띠 자랑하기</b><br>게시판에서 텃밭·목장·바닷가를 넘겨 보며 구경해요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>자랑하기에 텃밭·목장·바닷가 띠도 함께 올라가요. 게시판에서 옆으로 넘겨 가며 한 사람의 마을을 전부 구경할 수 있어요</li><li>자랑할 때 게시판에 먼저 보일 대표 띠를 고를 수 있어요</li><li>이주의 하이라이트에 텃밭·목장·바닷가 수확과 직군 명인 부문이 생기고, 이주의 주제에 직군 주제가 더해졌어요</li></ul><ul><li>Bragging now includes your field, ranch, and seaside strips. On the board, swipe sideways to tour someone&#x27;s whole village</li><li>Pick a lead strip to show first on the board when you brag</li><li>Weekly highlights add field, ranch, and seaside harvest and Career Master categories, and weekly themes now include career themes</li></ul>]]></description>
+      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.7/LemonDesk-2.3.7.dmg" type="application/octet-stream" sparkle:edSignature="mPbjX9zzUeJ2SnEO4ij/e8pMZQkL/0fLXltmFDnXDiOdrrlWBz26/+QSgWlcMxG+qYyGUcfziXZuvHc7PQgABA==" length="41649452"/>
     </item>
   </channel>
 </rss>

@@ -1,5 +1,37 @@
 [
   {
+    "version": "2.3.7",
+    "date": "2026-11-29",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.7/LemonDesk-2.3.7.dmg",
+    "notes": {
+      "ko": [
+        "자랑하기에 텃밭·목장·바닷가 띠도 함께 올라가요. 게시판에서 옆으로 넘겨 가며 한 사람의 마을을 전부 구경할 수 있어요",
+        "자랑할 때 게시판에 먼저 보일 대표 띠를 고를 수 있어요",
+        "이주의 하이라이트에 텃밭·목장·바닷가 수확과 직군 명인 부문이 생기고, 이주의 주제에 직군 주제가 더해졌어요"
+      ],
+      "en": [
+        "Bragging now includes your field, ranch, and seaside strips. On the board, swipe sideways to tour someone's whole village",
+        "Pick a lead strip to show first on the board when you brag",
+        "Weekly highlights add field, ranch, and seaside harvest and Career Master categories, and weekly themes now include career themes"
+      ]
+    },
+    "shots": [
+      {
+        "src": "updates/2.3.7/board.webp",
+        "w": 1012,
+        "h": 2667,
+        "title": {
+          "ko": "모든 띠 자랑하기",
+          "en": "Brag every strip"
+        },
+        "text": {
+          "ko": "게시판에서 텃밭·목장·바닷가를 넘겨 보며 구경해요.",
+          "en": "Swipe through field, ranch, and seaside on the board."
+        }
+      }
+    ]
+  },
+  {
     "version": "2.3.6",
     "date": "2026-11-29",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.6/LemonDesk-2.3.6.dmg",

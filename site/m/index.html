@@ -409,7 +409,7 @@
 </dialog>
 
 <script src="motion.js?v=1150"></script>
-<script src="farm.js?v=2009"></script>
+<script src="farm.js?v=2013"></script>
 <script>
 (() => {
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
@@ -430,6 +430,7 @@
       snowyuja: 'Snowflake yuja', moonlemon: 'Moonlight lemon'},
     traits: {moonlemon: 'Fruits only at night', snowyuja: 'Twice as fast in winter', trifoliate: 'Neighbours grow faster', fingerlime: 'Tiny fruit, very quickly', pomelo: 'Few but big and pricey'},
     roles: {planter: 'Planter', caretaker: 'Caretaker', harvester: 'Harvester'},
+    stripRoles: {ranch: {planter: 'Stocker', harvester: 'Gatherer'}, sea: {planter: 'Stocker', harvester: 'Gatherer'}, orchard: {planter: 'Sorter', caretaker: 'Maker', harvester: 'Packer'}},
     jobs: {planter: 'Raises lemon prices', caretaker: 'Makes trees grow faster', harvester: 'Picks fruit into the crate'},
     seasons: {spring: 'Spring · trees grow faster', summer: 'Summer · lemons sell for more', autumn: 'Autumn · faster harvest', winter: 'Winter · yuja sells for more'},
     owned: (n, e) => `${n} planted · ${e} coins each`, ownedOld: n => `${n} planted`, level: (l, m) => `Level ${l} / ${m}`, none: 'Not hired yet',
@@ -442,7 +443,7 @@
     offlineText: "Can't reach the server. Showing the last orchard you saw.", retry: 'Retry', pan: 'Swipe the orchard sideways to look around.',
     upgrade: 'Update Lemon Desk on your Mac to 1.7.1 to see your orchard here.', dex: (d, s) => `Collection ${d}/20 · Secrets ${s}/20`,
     sold: e => e > 0 ? `Sold! +${fmt(e)} coins` : 'No lemons to sell yet', planted: k => `Planted a ${T.kinds[k]}`, swapped: k => `Replanted with a ${T.kinds[k]}`,
-    unlocked: k => `Unlocked ${T.kinds[k]}. You can plant it now`, hired: r => `${T.roles[r]} leveled up`, hired2: r => `One more ${T.roles[r].toLowerCase()} joined`, grown: 'Crate expanded',
+    unlocked: k => `Unlocked ${T.kinds[k]}. You can plant it now`, hired: (r, k) => `${roleName(r, k)} leveled up`, hired2: r => `One more ${T.roles[r].toLowerCase()} joined`, grown: 'Crate expanded',
     unavailable: "That can't be done right now", noAnswer: "Your Mac didn't answer. Try again in a moment.", tooMany: 'Too many taps. Try again in a moment.',
     failed: "Couldn't send. Check your connection.", newKind: 'A new tree is open!',
     welcome: 'Open Lemon Desk on your computer', welcomeText: 'This page shows the orchard on your Mac or PC on your phone.',
@@ -607,7 +608,8 @@
       unlockH: 'Unlock a new kind', unlock: 'Unlock', need: (k, n, h) => `Needs ${n} ${k} · have ${h}`, opensAt: (n, ks) => `Opens at stage ${n}: ${ks}`,
       keptH: (n, m) => `Storage ${n} / ${m}`, nOf: (k, n) => `${k} ×${n}`, bonus: b => `Aging bonus +${b}%`, sellV: v => `Sell ◎${v}`, releaseOnly: 'Release only', release: 'Release',
       shelfH: 'Workshop Shelf', crateLv: (l, c) => `Level ${l} · holds ${c}`, grow: 'Expand',
-      crew: 'Workers', shopCrew: 'Workshop Workers', noneYet: 'None yet', levelUp: 'Level up', crewNote: 'Planters raise value, caretakers speed up growth, and harvesters pick faster.',
+      crew: 'Workers', shopCrew: 'Workshop Workers', noneYet: 'None yet', levelUp: 'Level up', job: (k, r) => ({orchard: {planter: 'Picks good ingredients to raise value', caretaker: 'Makes things faster', harvester: 'Packs finished goods quickly'},
+        field: {planter: 'Raises vegetable prices', caretaker: 'Helps crops grow faster', harvester: 'Harvests faster'}}[k] || {planter: 'Raises prices', caretaker: 'Helps them grow faster', harvester: 'Gathers faster'})[r] || '',
       sellAll: v => `Sell all open strips ◎${v}`,
       gateOpen: 'Your orchard is fully grown', gateOpenText: 'Now you can choose a career and open a new workplace.', chooseBtn: 'Choose a Career',
       chooseText: 'Your chosen career gets 6 expertise points and a new workplace opens.', chooseQ: k => `Choose ${k}?`, chooseNote: 'You can change once for free.', choose: 'Choose',
@@ -654,7 +656,7 @@
       phrases: ['Hello', 'How are you?', 'Have a nice day', 'Long time no see', 'Just dropping by', 'See you', i => `Looking for ${i}`, i => `Listed ${i}`, i => `No ${i} right now`,
         i => `${i} coming soon`, "I'll put it to good use", 'Count on you again', 'Watch out for the typhoon', 'Are you okay?', 'All safe here', 'Get some insurance', 'Lovely weather',
         "It's cold, stay warm", 'Thank you', 'Congratulations', 'Awesome', 'Hang in there', "You're a master now!", 'Your strip is lovely'],
-      done: {farm_buy: p => p.what === 'plant' ? `Added ${T.crops[p.item] || p.item}` : p.what === 'unlock' ? `Unlocked ${T.crops[p.item] || p.item}` : p.what === 'worker' ? T.hired(p.role) : T.grown,
+      done: {farm_buy: p => p.what === 'plant' ? `Added ${T.crops[p.item] || p.item}` : p.what === 'unlock' ? `Unlocked ${T.crops[p.item] || p.item}` : p.what === 'worker' ? T.hired(p.role, p.strip) : T.grown,
         sell_kept: (p, r) => T.farmSold(r.earned || 0), sell_farms: (p, r) => T.farmSold(r.earned || 0), delivery_fill: (p, r) => `Delivered · +${fmt(r.earned || 0)} co-op coins`,
         farm_auto: p => p.on ? 'Auto-plant is on' : 'Auto-plant is off', farm_release: () => 'Released the fry into the sea', wish: () => 'Your wish is set',
         career_choose: () => 'Career chosen', career_point: () => 'Point given', career_respec: () => 'Career rechosen', coop_buy: () => 'Put on your ingredient shelf',
@@ -669,6 +671,7 @@
       redhyang: '레드향', cheonhye: '천혜향', bergamot: '베르가못', pomelo: '포멜로', fingerlime: '핑거라임', trifoliate: '탱자', snowyuja: '눈꽃 유자', moonlemon: '달빛 레몬'},
     traits: {moonlemon: '밤에만 열매를 맺어요', snowyuja: '겨울엔 두 배로 빨라요', trifoliate: '옆 나무가 빨리 자라요', fingerlime: '작은 열매가 아주 빨리', pomelo: '적지만 크고 비싸요'},
     roles: {planter: '심기 일꾼', caretaker: '돌보기 일꾼', harvester: '수확 일꾼'},
+    stripRoles: {ranch: {planter: '들이기 일꾼', harvester: '거두기 일꾼'}, sea: {planter: '들이기 일꾼', harvester: '거두기 일꾼'}, orchard: {planter: '고르기 일꾼', caretaker: '만들기 일꾼', harvester: '담기 일꾼'}},
     jobs: {planter: '레몬 값을 올려요', caretaker: '나무를 빨리 키워요', harvester: '열매를 따서 창고에 담아요'},
     seasons: {spring: '봄 · 나무가 빨리 자라요', summer: '여름 · 레몬 값이 올라요', autumn: '가을 · 수확이 빨라요', winter: '겨울 · 유자 값이 올라요'},
     owned: (n, e) => `${n}그루 · 한 개 ${e}코인`, ownedOld: n => `${n}그루`, level: (l, m) => `레벨 ${l} / ${m}`, none: '아직 고용 전',
@@ -681,7 +684,7 @@
     offlineText: '서버에 닿지 못했어요. 마지막으로 본 과수원이에요.', retry: '다시 시도', pan: '과수원을 옆으로 밀어서 둘러보세요.',
     upgrade: 'Mac의 Lemon Desk를 1.7.1로 올리면 여기에 과수원이 보여요.', dex: (d, s) => `도감 ${d}/20 · 비밀 ${s}/20`,
     sold: e => e > 0 ? `팔았어요 · +${fmt(e)} 코인` : '아직 팔 레몬이 없어요', planted: k => `${obj(T.kinds[k])} 심었어요`, swapped: k => `${ro(T.kinds[k])} 바꿔 심었어요`,
-    unlocked: k => `${obj(T.kinds[k])} 해금했어요. 이제 심을 수 있어요`, hired: r => `${T.roles[r]} 레벨이 올랐어요`, hired2: r => `${T.roles[r]}이 한 명 더 왔어요`, grown: '창고를 넓혔어요',
+    unlocked: k => `${obj(T.kinds[k])} 해금했어요. 이제 심을 수 있어요`, hired: (r, k) => `${roleName(r, k)} 레벨이 올랐어요`, hired2: r => `${T.roles[r]}이 한 명 더 왔어요`, grown: '창고를 넓혔어요',
     unavailable: '지금은 할 수 없어요', noAnswer: 'Mac이 답하지 않아요. 잠시 뒤에 다시 해 주세요.', tooMany: '너무 자주 눌렀어요. 잠시 뒤에 다시 해 주세요.',
     failed: '보내지 못했어요. 인터넷 연결을 확인해 주세요.', newKind: '새 나무가 열렸어요',
     welcome: '컴퓨터에서 Lemon Desk를 열어 주세요', welcomeText: '이 페이지는 Mac·PC의 과수원을 폰에서 보여 줘요.',
@@ -841,7 +844,8 @@
       unlockH: '새 종류 해금', unlock: '해금', need: (k, n, h) => `${k} ${n}개 필요 · 가진 것 ${h}`, opensAt: (n, ks) => `${n}단계에 열려요: ${ks}`,
       keptH: (n, m) => `보관함 ${n} / ${m}`, nOf: (k, n) => `${k} ${n}개`, bonus: b => `숙성 덤 +${b}%`, sellV: v => `팔기 ◎${v}`, releaseOnly: '방류 전용', release: '방류',
       shelfH: '공방 선반', crateLv: (l, c) => `레벨 ${l} · ${c}개 보관`, grow: '넓히기',
-      crew: '일꾼', shopCrew: '공방 일꾼', noneYet: '아직 없어요', levelUp: '레벨 업', crewNote: '심기 일꾼은 값을, 돌보기 일꾼은 자람을, 수확 일꾼은 거두는 빠르기를 올려요.',
+      crew: '일꾼', shopCrew: '공방 일꾼', noneYet: '아직 없어요', levelUp: '레벨 업', job: (k, r) => ({orchard: {planter: '좋은 재료를 골라 값을 올려요', caretaker: '더 빨리 만들어요', harvester: '다 된 것을 빨리 담아요'},
+        field: {planter: '채소 값을 올려요', caretaker: '빨리 자라게 해요', harvester: '거두는 빠르기를 올려요'}}[k] || {planter: '값을 올려요', caretaker: '빨리 자라게 해요', harvester: '거두는 빠르기를 올려요'})[r] || '',
       sellAll: v => `열린 띠 모두 팔기 ◎${v}`,
       gateOpen: '과수원을 다 키웠어요', gateOpenText: '이제 직군을 하나 골라 새 일터를 열 수 있어요.', chooseBtn: '직군 고르기',
       chooseText: '고른 직군에 전문 점수 6점이 들어가고 새 일터가 열려요.', chooseQ: k => `${ro(k)} 정할까요?`, chooseNote: '한 번은 무료로 다시 고를 수 있어요.', choose: '정하기',
@@ -888,7 +892,7 @@
       phrases: ['안녕하세요', '잘 지내요?', '좋은 하루 보내요', '오랜만이에요', '놀러 왔어요', '또 봐요', i => `${i} 구해요`, i => `${i} 올렸어요`, i => `${i} 지금은 없어요`,
         i => `${i} 곧 나와요`, '잘 쓸게요', '또 부탁해요', '태풍 조심해요', '괜찮아요?', '무사해요', '보험 들어 두세요', '날이 좋네요', '추워요, 따뜻하게', '고마워요', '축하해요',
         '멋져요', '힘내요', '명인이 되셨네요', '띠가 예뻐요'],
-      done: {farm_buy: p => p.what === 'plant' ? `${obj(T.crops[p.item] || p.item)} 들였어요` : p.what === 'unlock' ? `${obj(T.crops[p.item] || p.item)} 해금했어요` : p.what === 'worker' ? T.hired(p.role) : T.grown,
+      done: {farm_buy: p => p.what === 'plant' ? `${obj(T.crops[p.item] || p.item)} 들였어요` : p.what === 'unlock' ? `${obj(T.crops[p.item] || p.item)} 해금했어요` : p.what === 'worker' ? T.hired(p.role, p.strip) : T.grown,
         sell_kept: (p, r) => T.farmSold(r.earned || 0), sell_farms: (p, r) => T.farmSold(r.earned || 0), delivery_fill: (p, r) => `납품했어요 · 조합 코인 +${fmt(r.earned || 0)}`,
         farm_auto: p => p.on ? '제철 자동 심기를 켰어요' : '제철 자동 심기를 껐어요', farm_release: () => '치어를 바다에 놓아줬어요', wish: () => '뜻을 세웠어요',
         career_choose: () => '직군을 정했어요', career_point: () => '전문 점수를 줬어요', career_respec: () => '직군을 다시 골랐어요', coop_buy: () => '재료 선반에 넣었어요',
@@ -966,7 +970,7 @@
   // ── 과수원 장면: 맥 띠(OrchardView·Worker·Dog)와 같은 그림, 같은 움직임 규칙(motion.js) ─────────────
   // 1pt = 2px(아트 픽셀 1칸 = 1px). 좌표는 아래 가운데 기준(x 는 왼쪽에서, y 는 땅에서 위로). 맥처럼 CSS 애니메이션(WAAPI)을
   // 걸어 두고 동작이 끝날 때만 깨어난다. 동작 줄이기(calm)면 장식은 끄고 일꾼·개는 서 있는다.
-  const V = '?v=2011'; // 그림을 다시 만들면 올린다(브라우저 캐시)
+  const V = '?v=2014'; // 그림을 다시 만들면 올린다(브라우저 캐시)
   const H = 172, O = 12, CRATE_X = O + 60, TREE_Y = 12, WORKER_Y = 4;
   const plotX = i => O + 300 + i * 120;
   const ROLES = ['planter', 'caretaker', 'harvester'], TOWARD = new Set(['water', 'pick', 'dig', 'seed', 'tamp']);
@@ -1835,6 +1839,7 @@
     $('plots').scrollTop = 0; $('sheet-cancel').focus();
   }
   const kindName = k => T.kinds[k] || k;
+  const roleName = (r, k) => T.stripRoles[k]?.[r] || T.roles[r] || r; // 2.3.5 띠 일꾼 이름(맥 WorkerRole.name(in:))
   const PLANS = ['light', 'normal', 'deep'];
   function chooseRaid(base) { // 서리·되갚기·되찾아 주기: 일꾼 → 작전
     const ws = state().workers.filter(w => w.level), away = state().raid?.away || {};
@@ -2477,7 +2482,7 @@
     if (t.kind === 'insure' && s.coop) d.append(row(act(T.tip.toCoop, () => { town = 'coop'; try { localStorage.setItem('ld-town', 'coop'); } catch (e) {} showTab('town'); renderWork(); scrollTo(0, 0); }, {cls: 'y', need: () => true}))); // 맥 [조합에서 보기]
     return [d]; };
 
-  /** 띠 하나: {today: 머리(창고·시세·모두 팔기·보험·보내기) · 추천, field: 칸 · 해금 · 보관함, crew: 일꾼 · 창고}. 과수원 공방은 지금처럼 오늘에 전부 */
+  /** 띠 하나: {today: 머리(창고·시세·모두 팔기·보험·보내기) · 추천, field: 칸 · 해금 · 보관함, crew: 일꾼 · 창고}. 과수원 공방은 일꾼만 일꾼 탭(레몬 일꾼 아래), 나머지는 오늘에 */
   function stripCards(s, st) {
     const k = st.kind, ins = st.insured || [], P = (s.prices || {})[k], cap = Math.max(1, st.cap || 0), w = s.wallet || 0, shop = k === 'orchard';
     const prem = (s.coop?.premiums || {})[k] || {}, overdue = !!s.coop?.loan?.overdue;
@@ -2513,7 +2518,7 @@
     const tips = tipsOf(s).filter(t => (!t.strip || t.strip === k) && (t.kind !== 'buy' || (st.suggest && !shop)));
     if (st.suggest) { // 맥 FarmSuggestion
       const g = st.suggest, title = g.what === 'plant' ? T.w.putIn(g.plot + 1, cropName(g.item)) : g.what === 'unlock' ? T.w.unlockX(cropName(g.item))
-        : g.what === 'worker' ? T.roles[g.role] || g.role : shop ? T.w.growShop : T.w.growCrate;
+        : g.what === 'worker' ? roleName(g.role, k) : shop ? T.w.growShop : T.w.growCrate;
       out.push(panel(head(T.w.suggestH), irow(g.item && itemPic(g.item), title, g.cost > w ? T.w.short(short(g.cost - w)) : '',
         wbtn(T.w.buy, g.cost, {action: 'farm_buy', strip: k, what: g.what, plot: g.plot, item: g.item, role: g.role})), ...tips.flatMap(t => tipLines(s, t))));
     } else if (tips.length) out.push(panel(head(T.w.suggestH), ...tips.flatMap(t => tipLines(s, t))));
@@ -2536,10 +2541,25 @@
     const items = Object.entries(st.items || {}).sort((a, b) => ORDER2.indexOf(a[0]) - ORDER2.indexOf(b[0])).map(([c, n]) => `${cropName(c)} ${fmt(n)}`).join(' · ');
     const crate = panel(head(shop ? T.w.shelfH : T.crate), irow(null, T.w.crateLv(st.crateLevel, fmt(st.cap || 0)), items,
       wbtn(st.crateCost == null ? T.maxed : T.w.grow, st.crateCost ?? null, {action: 'farm_buy', strip: k, what: 'crate'})));
-    const crew = panel(headQ(shop ? T.w.shopCrew : T.w.crew, shop ? 'work.workshop' : 'work.crew'), ...(st.workers || []).map(h => irow(null, T.roles[h.role] || h.role, h.level ? T.level(h.level, FARM_MAX) : T.w.noneYet,
-      wbtn(h.cost == null && h.level >= FARM_MAX ? T.maxed : h.level ? T.w.levelUp : T.hireBtn, h.cost ?? null, {action: 'farm_buy', strip: k, what: 'worker', role: h.role}))),
-      el('p', 'note', T.w.crewNote));
-    return shop ? {today: [...out, ...field, crate, crew]} : {today: out, field, crew: [crew, crate]};
+    // 일꾼: 레몬 과수원 일꾼 카드와 같은 구성(그림 · 이름 · 레벨 · 하는 일 · 큰 단추), 옷 색 고르기 없음(직군 작업복)
+    const sec = el('h2', 'sec px', shop ? T.w.shopCrew : T.w.crew); sec.append(qbtn(shop ? 'work.workshop' : 'work.crew', sec.textContent));
+    const crew = [sec, ...(st.workers || []).map(h => {
+      const c = el('div', 'panel card'), who = el('div', 'who'), info = el('div'), acts = el('div', 'acts');
+      who.append(crewSpr(h.role, shop ? 'workshop' : k)); if (!h.level) who.style.opacity = .35;
+      info.append(el('b', 'px', roleName(h.role, k)), el('div', 'sub num', h.level ? T.level(h.level, FARM_MAX) : T.w.noneYet), el('div', 'sub', T.w.job(k, h.role)));
+      acts.append(wbtn(h.cost == null && h.level >= FARM_MAX ? T.maxed : h.level ? T.w.levelUp : T.hireBtn, h.cost ?? null, {action: 'farm_buy', strip: k, what: 'worker', role: h.role}, {cls: ''}));
+      c.append(who, info, acts); return c;
+    })];
+    return shop ? {today: [...out, ...field, crate], crew} : {today: out, field, crew: [...crew, crate]};
+  }
+  // 직군 일꾼 그림: 작업복 대기(w-<역할>-<직군>-idle), 없으면 기본 그림 + 띠 작업복 색(farm.js OUTFIT). 띠 카드는 자주 다시 만들어져 그림 요소는 이어 쓴다(움직임이 끊기지 않게)
+  const crewSprs = new Map(), OUTFIT = {field: 112, ranch: 38, sea: 50};
+  function crewSpr(role, career) {
+    const key = role + career; if (crewSprs.has(key)) return crewSprs.get(key);
+    const e = el('div', 'spr'); crewSprs.set(key, e);
+    ready.then(() => { if (!index) return; const own = `w-${role}-${career}-idle`, name = index[own] ? own : `w-${role}-0-idle`;
+      show(e, name, {clip: Motion.clip('idle', frames(name)), offset: rnd(0, 3), dye: index[own] ? null : OUTFIT[career] ?? null, lit: true, center: false}); });
+    return e;
   }
   const slotText = x => { const t = T.w.slot; if (!x.c) return t.empty;
     switch (x.st) {

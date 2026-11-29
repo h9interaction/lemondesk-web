@@ -1,5 +1,37 @@
 [
   {
+    "version": "2.3.5",
+    "date": "2026-11-28",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.5/LemonDesk-2.3.5.dmg",
+    "notes": {
+      "ko": [
+        "텃밭·목장·바닷가·과수원 공방 일꾼이 직군에 맞는 작업복을 입어요. 목장은 멜빵 청바지와 체크 셔츠, 바닷가는 줄무늬 셔츠와 방수 앞치마, 텃밭은 캔버스 앞치마, 과수원 공방은 흰 요리 앞치마예요",
+        "목장·바닷가 일꾼은 들이기·돌보기·거두기 일꾼, 과수원 공방 일꾼은 고르기·만들기·담기 일꾼으로, 하는 일에 맞게 이름이 바뀌었어요",
+        "폰으로 보기의 직군 일꾼 탭도 과수원 일꾼처럼 작업복 입은 일꾼 그림과 하는 일, 큰 레벨 업 단추로 보여 줘요"
+      ],
+      "en": [
+        "Workers in the field, ranch, seaside, and Orchard Workshop now wear outfits for their job: denim overalls and a checked shirt on the ranch, a striped shirt and waterproof apron at the seaside, a canvas apron in the field, and a white cook's apron in the workshop",
+        "Ranch and seaside workers are now the Stocker, Caretaker, and Gatherer, and Orchard Workshop workers are the Sorter, Maker, and Packer, to match what they actually do",
+        "In Phone View, career workers now get the same cards as orchard workers, with their outfit, what they do, and a big level-up button"
+      ]
+    },
+    "shots": [
+      {
+        "src": "updates/2.3.5/outfits.webp",
+        "w": 1000,
+        "h": 594,
+        "title": {
+          "ko": "직군별 작업복",
+          "en": "Outfits for every job"
+        },
+        "text": {
+          "ko": "목장·바닷가·텃밭·과수원 공방 일꾼이 저마다의 작업복을 입고 일해요.",
+          "en": "Ranch, seaside, field, and workshop crews each work in their own outfit."
+        }
+      }
+    ]
+  },
+  {
     "version": "2.3.4",
     "date": "2026-11-28",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.4/LemonDesk-2.3.4.dmg",

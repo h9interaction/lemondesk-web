@@ -3253,6 +3253,91 @@
 "8aaac5"
 ]
 ],
+"w-caretaker-field-cheer": [
+50,
+66,
+8
+],
+"w-caretaker-field-idle": [
+46,
+64,
+8
+],
+"w-caretaker-field-rest": [
+42,
+56,
+8
+],
+"w-caretaker-field-thump": [
+40,
+64,
+8
+],
+"w-caretaker-field-tie": [
+40,
+64,
+8
+],
+"w-caretaker-field-walk": [
+50,
+64,
+8
+],
+"w-caretaker-field-water": [
+44,
+66,
+8
+],
+"w-caretaker-ranch-bottle": [
+42,
+66,
+8
+],
+"w-caretaker-ranch-brush": [
+48,
+66,
+8
+],
+"w-caretaker-ranch-cheer": [
+50,
+66,
+8
+],
+"w-caretaker-ranch-feed": [
+42,
+66,
+8
+],
+"w-caretaker-ranch-idle": [
+46,
+64,
+8
+],
+"w-caretaker-ranch-rest": [
+44,
+56,
+8
+],
+"w-caretaker-ranch-smoke": [
+42,
+64,
+8
+],
+"w-caretaker-ranch-walk": [
+48,
+64,
+8
+],
+"w-caretaker-ranch-water": [
+46,
+66,
+8
+],
+"w-caretaker-workshop-idle": [
+46,
+64,
+8
+],
 "w-caretakerb-0-habit": [
 50,
 64,
@@ -3997,6 +4082,141 @@
 "f77c0c",
 "fc9f21"
 ]
+],
+"w-harvester-field-cheer": [
+54,
+70,
+8
+],
+"w-harvester-field-cut": [
+50,
+70,
+8
+],
+"w-harvester-field-idle": [
+48,
+64,
+8
+],
+"w-harvester-field-pick": [
+50,
+68,
+6
+],
+"w-harvester-field-pratfall": [
+74,
+60,
+8
+],
+"w-harvester-field-pull": [
+52,
+68,
+8
+],
+"w-harvester-field-sit": [
+38,
+66,
+8
+],
+"w-harvester-field-snip": [
+60,
+72,
+8
+],
+"w-harvester-field-taste": [
+48,
+74,
+8
+],
+"w-harvester-field-walk": [
+48,
+64,
+8
+],
+"w-harvester-ranch-cheer": [
+54,
+70,
+8
+],
+"w-harvester-ranch-egg": [
+48,
+74,
+8
+],
+"w-harvester-ranch-idle": [
+50,
+64,
+8
+],
+"w-harvester-ranch-milk": [
+46,
+64,
+8
+],
+"w-harvester-ranch-pick": [
+52,
+68,
+6
+],
+"w-harvester-ranch-shear": [
+44,
+72,
+8
+],
+"w-harvester-ranch-sit": [
+44,
+66,
+8
+],
+"w-harvester-ranch-walk": [
+46,
+64,
+8
+],
+"w-harvester-sea-cheer": [
+54,
+72,
+8
+],
+"w-harvester-sea-crate": [
+42,
+64,
+8
+],
+"w-harvester-sea-haul": [
+62,
+70,
+8
+],
+"w-harvester-sea-idle": [
+48,
+64,
+8
+],
+"w-harvester-sea-row": [
+52,
+72,
+8
+],
+"w-harvester-sea-scoop": [
+64,
+70,
+8
+],
+"w-harvester-sea-sit": [
+38,
+66,
+8
+],
+"w-harvester-sea-walk": [
+46,
+64,
+8
+],
+"w-harvester-workshop-idle": [
+50,
+64,
+8
 ],
 "w-harvesterb-0-carry": [
 42,
@@ -5058,6 +5278,106 @@
 "eed122",
 "fce565"
 ]
+],
+"w-planter-field-cheer": [
+44,
+64,
+8
+],
+"w-planter-field-dig": [
+44,
+64,
+8
+],
+"w-planter-field-idle": [
+40,
+64,
+8
+],
+"w-planter-field-rest": [
+54,
+52,
+8
+],
+"w-planter-field-stake": [
+44,
+66,
+8
+],
+"w-planter-field-walk": [
+40,
+64,
+8
+],
+"w-planter-ranch-cheer": [
+46,
+64,
+8
+],
+"w-planter-ranch-idle": [
+40,
+66,
+8
+],
+"w-planter-ranch-rest": [
+50,
+52,
+8
+],
+"w-planter-ranch-seed": [
+46,
+64,
+8
+],
+"w-planter-ranch-walk": [
+40,
+64,
+8
+],
+"w-planter-sea-cheer": [
+46,
+64,
+8
+],
+"w-planter-sea-idle": [
+40,
+66,
+8
+],
+"w-planter-sea-pour": [
+46,
+66,
+8
+],
+"w-planter-sea-rake": [
+44,
+64,
+8
+],
+"w-planter-sea-rest": [
+52,
+54,
+8
+],
+"w-planter-sea-row": [
+44,
+66,
+8
+],
+"w-planter-sea-seed": [
+44,
+64,
+8
+],
+"w-planter-sea-walk": [
+42,
+64,
+8
+],
+"w-planter-workshop-idle": [
+42,
+64,
+8
 ],
 "w-planterb-0-dig": [
 44,

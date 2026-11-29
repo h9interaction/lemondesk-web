@@ -85,8 +85,8 @@
     const rnd = (a, b) => a + Math.random() * (b - a), coin = () => Math.random() < 0.5, anyOf = a => a[Math.floor(Math.random() * a.length)];
     const inR = (r, x) => x >= r[0] && x <= r[1];
     const I = () => ctx.index() || {};
-    // 맥 그림 이름 → [폰 그림 이름, 프레임]. 일꾼 띠 동작은 w-<역할>-0-<동작>, 여러 장은 번호 뗀 가로 시트
-    const phone = n => n.replace(/^(planter|caretaker|harvester)-(.+)$/, 'w-$1-0-$2');
+    // 맥 그림 이름 → [폰 그림 이름, 프레임]. 일꾼 띠 동작은 w-<역할>-0-<동작>, 직군 작업복(2.3.5)은 w-<역할>-<직군>-<동작>, 여러 장은 번호 뗀 가로 시트
+    const phone = n => n.replace(/^(planter|caretaker|harvester)-(?:(field|ranch|sea|workshop)-)?(.+)$/, (_, r, k, a) => `w-${r}-${k || 0}-${a}`);
     function res(mac) { const n = phone(mac), d = I(); if (d[n]) return [n, 0]; const m = /^(.*)-(\d+)$/.exec(n); return m && d[m[1]] && +m[2] < d[m[1]][2] ? [m[1], +m[2]] : null; }
     const sheetOf = prefix => { const n = phone(prefix), d = I(); return d[n] ? n : d[n + '-0'] ? n + '-0' : null; }; // 맥 Sprite.frames(prefix)
     const exists = mac => !!res(mac);
@@ -176,8 +176,8 @@
 
     // 장면 속 동물·사람 하나(맥 Critter). el 이 자리(translateX), body 가 그림·방향
     class Critter {
-      constructor(sheet, x, y, range, dye = null) {
-        Object.assign(this, {sheet, dye, x: r2(x), y, range, facing: 1, w: 0, h: 0});
+      constructor(sheet, x, y, range, dye = null, career = null) { // career: 일꾼 직군(그 동작의 작업복 시트가 있으면 그것, 염색 없음)
+        Object.assign(this, {sheet, dye, career, x: r2(x), y, range, facing: 1, w: 0, h: 0});
         this.el = document.createElement('div'); this.el.className = 'ent';
         this.body = document.createElement('div'); this.body.className = 'bd'; this.el.append(this.body);
         this.el.style.bottom = P(y) + 'px'; this.el.style.transform = `translateX(${P(this.x)}px)`;
@@ -187,10 +187,11 @@
       size(name) { const [w, h] = I()[name]; this.w = w / 2; this.h = h / 2; this.body.style.marginLeft = -w / 2 + 'px'; }
       /** 동작 프레임을 order 순서로 되풀이하거나 한 번. 걸리는 초(그림이 없으면 1) */
       play(anim, order, per, once = false) {
-        const name = sheetOf(anim ? `${this.sheet}-${anim}` : this.sheet); if (!name) return 1;
+        const own = this.career && anim && sheetOf(`${this.sheet}-${this.career}-${anim}`); // 맥 Farm.workerSheet
+        const name = own || sheetOf(anim ? `${this.sheet}-${anim}` : this.sheet); if (!name) return 1;
         const n = I()[name][2], seq = (order || [...Array(n).keys()]).map(i => Math.min(i, n - 1));
         this.size(name);
-        return flipbook(this.body, name, seq, per, {once, dye: this.dye});
+        return flipbook(this.body, name, seq, per, {once, dye: own ? null : this.dye});
       }
       still(mac, lit = false) { const r = res(mac); if (!r) return false; this.size(r[0]); flipbook(this.body, r[0], [r[1]], 1, {lit}); return true; }
       walk(tx, speed, delay = 0) {
@@ -515,7 +516,7 @@
       const crewOnLand = [];
       for (const role of st.workers) {
         if (role === 'caretaker') continue;
-        const range = [6, SEA_YARD - 10], c = add(new Critter(role, rnd(...range), lift + 1, range, OUTFIT.sea), 19);
+        const range = [6, SEA_YARD - 10], c = add(new Critter(role, rnd(...range), lift + 1, range, OUTFIT.sea, 'sea'), 19);
         c.play('idle', null, 0.15); crewOnLand.push(c); crewList.push(c);
         const yardAct = role === 'planter' ? (exists('planter-rake-0') ? 'rake' : 'dig') : (exists('harvester-crate-0') ? 'crate' : 'carry');
         later(rnd(0.5, 3), () => work(c, yardAct));
@@ -560,7 +561,7 @@
       riding.add(c); c.play('walk', null, 0.1);
       later(c.walk(SEA_YARD - 6, 10), () => {
         c.el.hidden = true;
-        const rider = add(new Critter(c.sheet, dock, surface - 3.5, [dock, W], c.dye), 4.85); rider.face(1); rider.play('idle', null, 0.15);
+        const rider = add(new Critter(c.sheet, dock, surface - 3.5, [dock, W], c.dye, c.career), 4.85); rider.face(1); rider.play('idle', null, 0.15);
         const i = Math.floor(Math.random() * st.pens.length), to = r2(penX(i) + PEN_W / 2);
         const rows = exists(`${rider.sheet}-row-0`), speed = rows ? 18 : 30, wake = rows ? null : wakeOn(boat);
         if (rows) rider.play('row', null, 0.12);
@@ -833,7 +834,7 @@
     function crew(acts, range) {
       st.workers.forEach((role, k) => {
         const act = acts[role]; if (!act || !exists(`${role}-idle-0`)) return;
-        const c = add(new Critter(role, range[0] + (range[1] - range[0]) * (k + 0.5) / st.workers.length, 1, range, OUTFIT[st.strip]));
+        const c = add(new Critter(role, range[0] + (range[1] - range[0]) * (k + 0.5) / st.workers.length, 1, range, OUTFIT[st.strip], st.strip));
         crewList.push(c); c.play('idle', null, 0.15);
         later(rnd(0.5, 3), () => work(c, act));
       });

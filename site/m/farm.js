@@ -515,10 +515,9 @@
       if (!calm) skiff.bobA = bob(skiff.el, 0.5, 3);
       const crewOnLand = [];
       for (const role of st.workers) {
-        if (role === 'caretaker') continue;
         const range = [6, SEA_YARD - 10], c = add(new Critter(role, rnd(...range), lift + 1, range, OUTFIT.sea, 'sea'), 19);
         c.play('idle', null, 0.15); crewOnLand.push(c); crewList.push(c);
-        const yardAct = role === 'planter' ? (exists('planter-rake-0') ? 'rake' : 'dig') : (exists('harvester-crate-0') ? 'crate' : 'carry');
+        const yardAct = role === 'caretaker' ? 'idle' : role === 'planter' ? (exists('planter-rake-0') ? 'rake' : 'dig') : (exists('harvester-crate-0') ? 'crate' : 'carry');
         later(rnd(0.5, 3), () => work(c, yardAct));
       }
       const sand = [8, SEA_YARD - 8];
@@ -569,12 +568,13 @@
         let t = boat.walk(to, speed); rider.walk(to, speed);
         if (rows) rider.face(-rider.facing); // 노 젓는 사람은 배가 가는 반대쪽을 본다
         const [act, order] = seaWork(st.pens[i], rider.sheet, exists), kind = st.pens[i];
-        later(t, () => { if (wake) wake.hidden = true; rider.face(1); rider.play(act, order, 0.14); });
+        const dives = rider.sheet === 'caretaker'; // 2.3.6 돌보기 일꾼은 배에서 내려 잠수
+        later(t, () => { if (wake) wake.hidden = true; rider.face(1); if (!dives) rider.play(act, order, 0.14); });
         if ((act === 'haul' && !order || act === 'scoop') && kind) { // 끌어올리면 거둔 것이 물에서 톡, 가끔 게가 매달려 올라온다
           const crab = act === 'haul' && Interact.moment('haul', Math.random()) === 'crab' && exists('farm-sea2-crab-0');
           later(t + 2.2, () => { pop(crab ? 'farm-sea2-crab-0' : itemOf(kind), [to + 8, surface - 8], [to, surface + 14]); if (crab) emote('emote-bang', rider); });
         }
-        t += rnd(3, 5);
+        t += dives ? dive(rider, to, surface, t) : rnd(3, 5);
         later(t, () => {
           rider.play(rows ? 'row' : 'idle', null, rows ? 0.12 : 0.15);
           if (wake) wake.hidden = false;
@@ -589,6 +589,22 @@
         });
       });
     }
+    /** 맥 FarmScene.dive: 돌보기 일꾼 잠수(start 초 뒤 배가 칸 앞 x 에 닿았을 때부터). 배 위 일꾼을 숨기고 퐁당 → 칸 둘레를 헤엄쳐 한 번 오가고 → 살피기 → 퐁당 올라온다. 걸리는 초 */
+    function dive(rider, x, surface, start) {
+      const around = 24, speed = 8;
+      const d = add(new Critter(rider.sheet, x, Math.max(1, surface - 28), [x - around, x + around], rider.dye, rider.career), 4.88); // 가두리·그물 안 물고기·배 위 일꾼 앞, 배·부표 줄(4.9) 뒤
+      d.el.hidden = true;
+      let t = start, from = x;
+      later(t, () => { rider.el.hidden = true; d.el.hidden = false; d.play('swim', null, 0.12); splash(x, surface); });
+      t += 0.3;
+      for (const tx of [x - around, x + around, x]) { later(t, () => d.walk(tx, speed)); t += Math.abs(tx - from) / speed; from = tx; }
+      later(t, () => { d.face(1); if (exists(`${d.sheet}-${d.career}-tend-0`)) d.play('tend', null, 0.14); });
+      t += rnd(3, 5);
+      later(t, () => { d.remove(); rider.el.hidden = false; splash(x, surface); });
+      return t - start;
+    }
+    /** 물 윗면에 물보라 한 번(0.5초, 맥 splash) */
+    function splash(x, surface, z = 5.3) { const sp = prop('farm-fx-splash-0', x, surface - 2, z); if (sp) later(0.5, () => sp.el.remove()); }
     function wakeOn(boat) { // 배 엔진 뒤 물보라(배 몸에 붙여 같이 움직이고 뒤집힌다)
       const r = res('farm-fx-splash-0'); if (!r) return null;
       const e = document.createElement('div'); e.className = 'bd'; boat.body.append(e);
@@ -636,7 +652,7 @@
       const x = rnd(x0 + 20, W - 20), dir = coin() ? 1 : -1, k = 14;
       const l = add(new Critter(sheet, 0, 0, [0, 0]), 3.5); l.face(dir); l.play('', [0, 1], k / 15 / 2, true);
       const d = path(l, Array.from({length: k + 1}, (_, i) => { const t = i / k; return [r2(x + dir * 14 * t), r2(surface - 4 + 12 * 4 * t * (1 - t))]; }), k / 15);
-      later(d, () => { l.remove(); const sp = prop('farm-fx-splash-0', x + dir * 14, surface - 2, 3.6); if (sp) later(0.5, () => sp.el.remove()); });
+      later(d, () => { l.remove(); splash(x + dir * 14, surface, 3.6); });
     }
     function bubbles(surface, x0, x1) { // 바다 밑에서 작은 방울이 흔들리며 올라와 물 위에서 사라진다
       later(rnd(0.5, 1.4), () => bubbles(surface, x0, x1));

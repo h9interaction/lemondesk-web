@@ -3,13 +3,13 @@
   <channel>
     <title>Lemon Desk</title>
     <item>
-      <title>2.3.5</title>
-      <pubDate>Sun, 29 Nov 2026 00:45:59 GMT</pubDate>
-      <sparkle:version>62</sparkle:version>
-      <sparkle:shortVersionString>2.3.5</sparkle:shortVersionString>
+      <title>2.3.6</title>
+      <pubDate>Sun, 29 Nov 2026 02:59:08 GMT</pubDate>
+      <sparkle:version>63</sparkle:version>
+      <sparkle:shortVersionString>2.3.6</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.5/outfits.webp" alt="직군별 작업복" style="max-width:260px;height:auto;border-radius:8px"></p><p><b>직군별 작업복</b><br>목장·바닷가·텃밭·과수원 공방 일꾼이 저마다의 작업복을 입고 일해요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>텃밭·목장·바닷가·과수원 공방 일꾼이 직군에 맞는 작업복을 입어요. 목장은 멜빵 청바지와 체크 셔츠, 바닷가는 줄무늬 셔츠와 방수 앞치마, 텃밭은 캔버스 앞치마, 과수원 공방은 흰 요리 앞치마예요</li><li>목장·바닷가 일꾼은 들이기·돌보기·거두기 일꾼, 과수원 공방 일꾼은 고르기·만들기·담기 일꾼으로, 하는 일에 맞게 이름이 바뀌었어요</li><li>폰으로 보기의 직군 일꾼 탭도 과수원 일꾼처럼 작업복 입은 일꾼 그림과 하는 일, 큰 레벨 업 단추로 보여 줘요</li></ul><ul><li>Workers in the field, ranch, seaside, and Orchard Workshop now wear outfits for their job: denim overalls and a checked shirt on the ranch, a striped shirt and waterproof apron at the seaside, a canvas apron in the field, and a white cook&#x27;s apron in the workshop</li><li>Ranch and seaside workers are now the Stocker, Caretaker, and Gatherer, and Orchard Workshop workers are the Sorter, Maker, and Packer, to match what they actually do</li><li>In Phone View, career workers now get the same cards as orchard workers, with their outfit, what they do, and a big level-up button</li></ul>]]></description>
-      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.5/LemonDesk-2.3.5.dmg" type="application/octet-stream" sparkle:edSignature="i5Wi+Itu2rb599adwXQ/lk5S9KVL7qvi3ABM3C7tRkPqQaid7js/HvEloNHFCtWZ77n5lgAG7LikgkOlBKSmDA==" length="41491865"/>
+      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.6/diver.webp" alt="바닷가 잠수 일꾼" style="max-width:100%;height:auto;border-radius:8px"></p><p><b>바닷가 잠수 일꾼</b><br>돌보기 일꾼이 배를 타고 나가 물속에서 가두리를 돌봐요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>바닷가에 돌보기 일꾼이 돌아왔어요. 물안경과 스노클을 쓰고 배를 타고 나가, 잠수해서 가두리를 살피고 먹이를 줘요</li><li>관리 창 일꾼 목록의 얼굴 그림이 텃밭·목장·바닷가·과수원 공방 작업복으로 바뀌었어요</li><li>폰으로 보기를 열어 둔 채로 두어도 새 판이 나오면 화면이 저절로 새로 열려요</li></ul><ul><li>The Caretaker is back at the seaside. With a dive mask and snorkel, they row out, dive down to check the pens, and feed the fish</li><li>Worker portraits in the manage window now wear the field, ranch, seaside, and Orchard Workshop outfits</li><li>Phone View now reloads itself when a new version is out, even if you leave the page open</li></ul>]]></description>
+      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.6/LemonDesk-2.3.6.dmg" type="application/octet-stream" sparkle:edSignature="Y3bQpFuEUw0fnp7HvNxg1+/YyctRZbJ+AxUEjdINvzdGJOPWwC8beM/eEmfMT+QzsTIdKeaGO5A8hXEObhYGBw==" length="41529448"/>
     </item>
   </channel>
 </rss>

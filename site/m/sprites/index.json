@@ -3333,6 +3333,41 @@
 66,
 8
 ],
+"w-caretaker-sea-cheer": [
+56,
+66,
+8
+],
+"w-caretaker-sea-idle": [
+52,
+64,
+8
+],
+"w-caretaker-sea-rest": [
+46,
+56,
+8
+],
+"w-caretaker-sea-row": [
+50,
+68,
+8
+],
+"w-caretaker-sea-swim": [
+62,
+56,
+8
+],
+"w-caretaker-sea-tend": [
+56,
+54,
+8
+],
+"w-caretaker-sea-walk": [
+52,
+66,
+8
+],
 "w-caretaker-workshop-idle": [
 46,
 64,

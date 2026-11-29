@@ -1,5 +1,37 @@
 [
   {
+    "version": "2.3.6",
+    "date": "2026-11-29",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.6/LemonDesk-2.3.6.dmg",
+    "notes": {
+      "ko": [
+        "바닷가에 돌보기 일꾼이 돌아왔어요. 물안경과 스노클을 쓰고 배를 타고 나가, 잠수해서 가두리를 살피고 먹이를 줘요",
+        "관리 창 일꾼 목록의 얼굴 그림이 텃밭·목장·바닷가·과수원 공방 작업복으로 바뀌었어요",
+        "폰으로 보기를 열어 둔 채로 두어도 새 판이 나오면 화면이 저절로 새로 열려요"
+      ],
+      "en": [
+        "The Caretaker is back at the seaside. With a dive mask and snorkel, they row out, dive down to check the pens, and feed the fish",
+        "Worker portraits in the manage window now wear the field, ranch, seaside, and Orchard Workshop outfits",
+        "Phone View now reloads itself when a new version is out, even if you leave the page open"
+      ]
+    },
+    "shots": [
+      {
+        "src": "updates/2.3.6/diver.webp",
+        "w": 2000,
+        "h": 288,
+        "title": {
+          "ko": "바닷가 잠수 일꾼",
+          "en": "Seaside diver"
+        },
+        "text": {
+          "ko": "돌보기 일꾼이 배를 타고 나가 물속에서 가두리를 돌봐요.",
+          "en": "The Caretaker rows out and tends the pens underwater."
+        }
+      }
+    ]
+  },
+  {
     "version": "2.3.5",
     "date": "2026-11-28",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.5/LemonDesk-2.3.5.dmg",

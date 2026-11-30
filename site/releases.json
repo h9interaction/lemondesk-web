@@ -1,5 +1,37 @@
 [
   {
+    "version": "2.3.12",
+    "date": "2026-12-01",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.12/LemonDesk-2.3.12.dmg",
+    "notes": {
+      "ko": [
+        "직군을 다시 고르면 주 직군과 부 직군 띠만 남아요. 빠지는 띠에 들인 해금·심은 값과 남은 보험은 조합 코인으로, 창고 물건은 재료 선반으로 돌려받아요. 창고 레벨과 기록은 남아서 다시 고르면 돌아와요. 예전에 다시 고르고 쉬던 띠도 같은 방법으로 정리돼요",
+        "관리 창이 다른 데스크톱에 있으면 메뉴바의 레몬을 눌러도 안 보이던 문제를 고쳤어요",
+        "계절이 바뀔 무렵 흉작이 '보험 없음' 알림으로 뜨던 문제를 고쳤어요(흉작은 보험이 아니라 다른 것을 심어 피해요)"
+      ],
+      "en": [
+        "When you rechoose your career, only your main and side career strips remain. What you spent unlocking and planting on a strip you leave, plus any insurance left on it, comes back as co-op coins, and its crate goes to the ingredient shelf. Its crate level and records stay, so it comes back if you pick it again. Strips left resting by an earlier rechoose are tidied up the same way",
+        "Fixed the manage window not showing when you clicked the menu bar lemon while it was on another desktop",
+        "Fixed poor harvests showing up as 'not insured' alerts around the change of season (insurance doesn't cover poor harvests; plant something else instead)"
+      ],
+      "ja": [
+        "職業を選び直すと、メイン職業とサブ職業の帯だけが残ります。外れる帯の解放・植え付けにかけた分と残りの保険は組合コインで、倉庫の物は材料棚に戻ってきます。倉庫レベルと記録は残るので、また選べば戻ってきます。以前に選び直して休んでいた帯も同じように整理されます",
+        "管理ウィンドウが別のデスクトップにあると、メニューバーのレモンを押しても表示されなかった問題を直しました",
+        "季節の変わり目に不作が「保険なし」の通知として出ていた問題を直しました（不作は保険ではなく、別のものを植えて避けます）"
+      ],
+      "zh-Hans": [
+        "重新选择职业后，只保留主职业和副职业的长条。离开的长条上花在解锁和种植上的钱、剩下的保险会退成合作社币，仓库里的东西会放到材料架上。仓库等级和记录会保留，再选回来就会回来。以前重新选择后在休息的长条也会这样整理",
+        "修复了管理窗口在别的桌面时，点菜单栏的柠檬也看不到它的问题",
+        "修复了换季时歉收被当成“未投保”提醒显示的问题（歉收不靠保险，改种别的就能避开）"
+      ],
+      "zh-Hant": [
+        "重新選擇職業後，只保留主職業和副職業的長條。離開的長條上花在解鎖和種植上的錢、剩下的保險會退成合作社幣，倉庫裡的東西會放到材料架上。倉庫等級和記錄會保留，再選回來就會回來。以前重新選擇後在休息的長條也會這樣整理",
+        "修正了管理視窗在別的桌面時，點選單列的檸檬也看不到它的問題",
+        "修正了換季時歉收被當成「未投保」提醒顯示的問題（歉收不靠保險，改種別的就能避開）"
+      ]
+    }
+  },
+  {
     "version": "2.3.11",
     "date": "2026-12-01",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.11/LemonDesk-2.3.11.dmg",

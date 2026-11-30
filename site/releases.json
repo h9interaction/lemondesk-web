@@ -1,5 +1,63 @@
 [
   {
+    "version": "2.3.10",
+    "date": "2026-11-30",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.10/LemonDesk-2.3.10.dmg",
+    "notes": {
+      "ko": [
+        "관리 창 사이드바에 '직군'이 생겼어요. 내 직군 카드에서 주 직군·부 직군과 그 차이를 한눈에 보고 바로 다시 고를 수 있어요",
+        "다시 고를 때 주 직군에 모두 줄지 두 직군으로 나눌지 고르고, 바뀌는 단계와 돌려받는 것을 미리 볼 수 있어요",
+        "다시 고르면 점수가 모자라게 된 단계에 쓴 코인과 재료를 돌려받아요. 창고 레벨·일꾼·물건은 그대로예요",
+        "12월 30일까지는 직군을 몇 번이든 무료로 다시 고를 수 있어요"
+      ],
+      "en": [
+        "Career now has its own spot in the manage window sidebar. The My Career card shows your main and side careers, what each means, and lets you rechoose right there",
+        "When rechoosing, pick whether to put everything into your main career or split between two, and preview the stages and refunds first",
+        "Rechoosing now refunds the coins and ingredients spent on stages your points no longer cover. Crate levels, workers, and goods stay as they are",
+        "Until December 30, you can rechoose your career as often as you like for free"
+      ],
+      "ja": [
+        "管理ウィンドウのサイドバーに「職業」ができました。マイ職業カードでメイン職業・サブ職業とその違いがひと目でわかり、そのまま選び直せます",
+        "選び直すとき、メイン職業にまとめるか2つに分けるかを選べて、変わる段階と払い戻しを先に確認できます",
+        "選び直すと、ポイントが足りなくなった段階に使ったコインと材料が戻ってきます。倉庫レベル・働き手・品物はそのままです",
+        "12月30日までは、職業を何度でも無料で選び直せます"
+      ],
+      "zh-Hans": [
+        "管理窗口侧边栏新增“职业”。在我的职业卡片上一眼看到主职业、副职业和它们的区别，还能直接重新选择",
+        "重新选择时可以决定全部给主职业还是分给两个职业，并先预览阶段变化和退还的东西",
+        "重新选择后，专长点不够的阶段所花的币和材料会退还。仓库等级、帮工和物品都保留",
+        "12月30日前，可以免费重新选择职业，次数不限"
+      ],
+      "zh-Hant": [
+        "管理視窗側邊欄新增「職業」。在我的職業卡片上一眼看到主職業、副職業和它們的差別，還能直接重新選擇",
+        "重新選擇時可以決定全部給主職業還是分給兩個職業，並先預覽階段變化和退還的東西",
+        "重新選擇後，專長點不夠的階段所花的幣和材料會退還。倉庫等級、幫工和物品都保留",
+        "12月30日前，可以免費重新選擇職業，次數不限"
+      ]
+    },
+    "shots": [
+      {
+        "src": "updates/2.3.10/career.webp",
+        "w": 2000,
+        "h": 1182,
+        "title": {
+          "ko": "내 직군과 다시 고르기",
+          "en": "My Career and rechoosing",
+          "ja": "マイ職業と選び直し",
+          "zh-Hans": "我的职业与重新选择",
+          "zh-Hant": "我的職業與重新選擇"
+        },
+        "text": {
+          "ko": "주·부 직군을 한눈에, 나누기와 돌려받기를 미리 봐요.",
+          "en": "See main and side careers at a glance, and preview splits and refunds.",
+          "ja": "メイン・サブ職業がひと目でわかり、分け方と払い戻しを先に確認できます。",
+          "zh-Hans": "一眼看清主副职业，先预览分配和退还。",
+          "zh-Hant": "一眼看清主副職業，先預覽分配和退還。"
+        }
+      }
+    ]
+  },
+  {
     "version": "2.3.9",
     "date": "2026-11-30",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.9/LemonDesk-2.3.9.dmg",

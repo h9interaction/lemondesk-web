@@ -18,13 +18,13 @@
 <meta name="theme-color" content="#1A1D12" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../icon.png?v=2">
 <link rel="icon" href="sprites/icon-64.png">
-<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2018" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2019" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2018) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2019) format("woff2"); font-display: swap; }
   /* 일·중: 갈무리에 없는 가나·한자는 Fusion Pixel 12px(SIL OFL 1.1, Ark Pixel 바탕, 언어별 글자 모양). 그 언어 페이지에서만 받는다(scripts/m-font.py) */
-  @font-face { font-family: "PixJA"; src: url(fonts/fusion-ja.woff2?v=2018) format("woff2"); font-display: swap; }
-  @font-face { font-family: "PixSC"; src: url(fonts/fusion-zh-hans.woff2?v=2018) format("woff2"); font-display: swap; }
-  @font-face { font-family: "PixTC"; src: url(fonts/fusion-zh-hant.woff2?v=2018) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixJA"; src: url(fonts/fusion-ja.woff2?v=2019) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixSC"; src: url(fonts/fusion-zh-hans.woff2?v=2019) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixTC"; src: url(fonts/fusion-zh-hant.woff2?v=2019) format("woff2"); font-display: swap; }
   :root { --bg: #FFF6D8; --ink: #4A2E14; --soft: #7A5B3A; --page-ink: #4A2E14; --page-soft: #7A5B3A; --leaf: #5E9A12; --track: #E4D3A6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #1A1D12; --page-ink: #F4E9C8; --page-soft: #C2B58E; } }
   * { box-sizing: border-box; }
@@ -423,7 +423,7 @@
 <script src="motion.js?v=1150"></script>
 <script src="farm.js?v=2017"></script>
 <script>
-const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
+const V = '?v=2019'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
 // 언어(docs/research/steam-growth.md '확정: 아시아 언어'): 기기 언어 순서대로 ko·en·ja·zh-Hans·zh-Hant 중 처음 맞는 것, 없으면 en.
 // 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js, 빠진 열쇠는 영어)를 먼저 받는다. 게시판(site/brag)도 같은 판정
 ((main) => {
@@ -641,7 +641,13 @@ const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라�
       pointNote: 'Your side career is set the first time you give it a point. You can change it with Rechoose.',
       respecDots: 'Rechoose…', respec: 'Rechoose', firstFree: 'The first one is free', relearn: 'Relearn', from: d => `Available from ${d}`, none: 'None', subPts: n => `Side career ${n} pts`,
       freeNow: "This one's free", cost: v => `Cost ◎${v}`, respecQ: 'Rechoose your career?',
-      respecNote: 'If a career loses points, the stages above its limit rest. Nothing is erased; give the points back and they keep growing.',
+      respecNote: 'Stages over a lowered limit are refunded in coins and ingredients, then locked again. Crate levels, workers, items and records stay.',
+      myCareer: 'My career', subNone: 'Side career: none yet. You can pick one when you give your next expertise point',
+      mainAbout: "Main career: the strip that can reach Master. Expertise points come from this strip's crate level, and your co-op loan limit and what neighbors send follow it.",
+      subAbout: "Side career: a second strip you share points with. Give it too many and your main career can't reach Master.",
+      freeUntil: 'Rechoose as often as you like for free until Dec 30', free: 'Free', allMain: 'All to main', split: 'Split in two',
+      upTo: (k, n) => `${k} up to Stage ${n}`, closed: k => `${k} not open`, canMaster: 'Can reach Master', noMaster: "Can't reach Master",
+      refundNote: 'Stages your points no longer cover are refunded in coins and ingredients, then locked again.',
       coopH: 'Co-op', offer: {start: 'The co-op offers a starter loan', recover: 'The co-op offers a recovery loan'},
       offerText: {start: 'You just started your career. Borrowed co-op coins can bring your first unlock sooner.', recover: 'A disaster hit without insurance. Borrowed co-op coins can help you rebuild.'},
       borrowV: v => `Borrow ◎${v}`, noThanks: 'No thanks', borrowQ: v => `Borrow ◎${v}?`, borrowNote: 'Repaid automatically from your sales. One loan at a time.',
@@ -877,7 +883,13 @@ const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라�
       pointNote: '부 직군은 처음 점수를 줄 때 정해져요. 다시 고르기로 바꿀 수 있어요.',
       respecDots: '다시 고르기…', respec: '다시 고르기', firstFree: '첫 한 번은 무료예요', relearn: '다시 배우기', from: d => `${d}부터 할 수 있어요`, none: '없음', subPts: n => `부 직군 점수 ${n}`,
       freeNow: '이번은 무료예요', cost: v => `대가 ◎${v}`, respecQ: '직군을 다시 고를까요?',
-      respecNote: '점수가 줄어든 직군에서 넘치는 단계는 쉬어요. 지워지지 않고, 점수를 다시 주면 이어서 자라요.',
+      respecNote: '점수가 줄어 넘치는 단계는 코인·재료로 돌려받고 다시 잠겨요. 창고 레벨·일꾼·물건·기록은 그대로예요.',
+      myCareer: '내 직군', subNone: '부 직군 아직 없음 — 다음 전문 점수를 줄 때 고를 수 있어요',
+      mainAbout: '주 직군: 명인까지 갈 수 있는 띠예요. 전문 점수가 이 띠의 창고 레벨로 생기고, 조합 대출 한도와 이웃에게 받기도 이 띠 기준이에요.',
+      subAbout: '부 직군: 점수를 나눠 주는 두 번째 띠예요. 많이 주면 주 직군이 명인에 못 가요.',
+      freeUntil: '12월 30일까지 몇 번이든 무료로 다시 고를 수 있어요', free: '무료', allMain: '주 직군에 모두', split: '둘로 나누기',
+      upTo: (k, n) => `${k} ${n}단계까지`, closed: k => `${k} 안 열림`, canMaster: '명인까지 갈 수 있어요', noMaster: '명인까지는 갈 수 없어요',
+      refundNote: '점수가 모자라게 될 단계는 코인·재료로 돌려받고 다시 잠겨요.',
       coopH: '조합', offer: {start: '조합이 시작 대출을 권해요', recover: '조합이 복구 대출을 권해요'},
       offerText: {start: '직군을 막 열었어요. 빌린 조합 코인으로 첫 해금을 앞당길 수 있어요.', recover: '보험 없이 재해를 맞았어요. 빌린 조합 코인으로 다시 일으켜 세워요.'},
       borrowV: v => `◎${v} 빌리기`, noThanks: '괜찮아요', borrowQ: v => `◎${v} 빌릴까요?`, borrowNote: '판매 수입에서 저절로 갚아요. 한 번에 하나만 빌려요.',
@@ -2468,7 +2480,7 @@ const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라�
   const YIELD = {chicken: 'egg', duck: 'duckEgg', cow: 'milk', sheep: 'wool', pig: 'compost', bee: 'honey', goose: 'down'}; // 맥 Crop.yield(목장 동물 → 생산물)
   const ORDER2 = Object.values(CROPS).flat(), cropStrip = c => STRIPS.find(k => CROPS[k].includes(c));
   const NOTE_ITEMS = ORDER2.filter(c => !YIELD[c]); // 맥 NotePhrase.items(칸에서 나오는 물건)
-  const FARM_MAX = 20, POINTS_MAX = 10; // ponytail: 맥 Balance.Farm.maxWorkerLevel·Career.total(상태에 없음), 바뀌면 같이
+  const FARM_MAX = 20, POINTS_MAX = 10, MASTER_PTS = 9; // ponytail: 맥 Balance.Farm.maxWorkerLevel·Career.total·masterPoints(상태에 없음), 바뀌면 같이
   const capOf = p => p <= 0 ? 0 : Math.min(5, Math.floor((p + 1) / 2)); // 맥 Career.cap(points:) — 점수 줄의 '몇 단계가 열려요' 안내에만
   const itemSrc = c => `${S}item-${YIELD[c] || c}.png${V}`, itemPic = c => pic(itemSrc(c), 'ico');
   const span = t => t >= 86400 ? T.w.days(Math.ceil(t / 86400)) : T.w.hours(Math.max(1, Math.ceil(t / 3600))); // 맥 CoopView.span
@@ -2499,7 +2511,7 @@ const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라�
     redraw(); if (!$('sheet').open) $('sheet').showModal(); $('plots').scrollTop = 0; $('sheet-cancel').focus();
   }
   /** 확인 창(대표 결정 P4: 직군 고르기·다시 고르기·빌리기에만) */
-  const ask = (title, msg, ok, cmd) => sheet(title, () => [msg && el('p', '', msg), row(act(ok, () => { closeSheet(); send(cmd); }))]);
+  const ask = (title, msg, ok, cmd) => sheet(title, () => [...[].concat(msg || []).map(m => el('p', '', m)), row(act(ok, () => { closeSheet(); send(cmd); }))]);
 
   // ── 2.3.4 안내서(docs/research/guide-2.3.4.md 확정): guide.json(맥 LemonDesk/Guide.json 복사본, scripts/guide-export.py)은 처음 열 때 받는다.
   // 시트 안에서 목차(장 → 절) → 절(그림 · 이게 뭐예요 · 왜 해요 · 이렇게 하면 좋아요). 열쇠 '<장>' 또는 '<장>.<절>', 없는 절이면 그 장 처음, 없는 장이면 목차
@@ -2642,12 +2654,13 @@ const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라�
     if (s.strips.some(x => x?.value != null)) p.append(row(act(T.w.sellAll(short(all)), {action: 'sell_farms'}, {cls: 'y', off: !(all > 0)})));
     return p.children.length ? [p] : [];
   }
-  /** 마을 › 직군: 직군 줄 + (관문 전) 뜻 세우기·직군 고르기 / (고른 뒤) 전문 점수 카드·다시 고르기 */
+  /** 마을 › 직군: (관문 전) 직군 줄 + 뜻 세우기·직군 고르기 / (고른 뒤) '내 직군' 카드(주·부·다시 고르기) + 전문 점수 카드 */
   function careerPanel(s) {
     const c = s.career || {}, pts = c.points || {}, job = c.main || c.wish, master = /-(master|solo)$/.test(c.title || '');
-    const p = panel(job ? line(master ? 'career-rosette' : `career-emblem-${job}`, titleText(c.title) || T.careerH, 'px') : el('b', 'px', titleText(c.title) || T.careerH));
+    const p = panel(job ? line(master ? 'career-rosette' : `career-emblem-${job}`, c.main ? T.w.myCareer : titleText(c.title) || T.careerH, 'px') : el('b', 'px', titleText(c.title) || T.careerH));
     p.firstChild.append(qbtn('career', T.careerH));
-    if (c.main) p.append(el('p', 'note num', [T.mainLine(jobName(c.main), pts[c.main] || 0), c.sub && T.subLine(jobName(c.sub), pts[c.sub] || 0)].filter(Boolean).join(' · ')));
+    if (c.main) p.append(c.title && el('p', 'note', titleText(c.title)), el('p', 'num', T.mainLine(jobName(c.main), pts[c.main] || 0)),
+      el('p', 'num', c.sub ? T.subLine(jobName(c.sub), pts[c.sub] || 0) : T.w.subNone), el('p', 'note', T.w.mainAbout), el('p', 'note', T.w.subAbout));
     else { const g = s.strips.find(x => x && !x.open && Array.isArray(x.lock))?.lock; if (g) { const gl = el('p', 'note num', T.gateLine(g.filter(x => x.have >= x.need).length, g.length)); gl.append(qbtn('career.gate', T.careerH)); p.append(gl); } }
     if (c.main || s.wallet > 0) p.append(line('coop-coin', T.wallet(fmt(s.wallet || 0))));
     const out = [p];
@@ -2659,10 +2672,10 @@ const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라�
         out.push(panel(headQ(T.w.wishH, 'career.wish'), g, el('p', 'note', T.w.wishNote)));
       }
     } else {
-      if (c.unspent > 0) out.push(pointPanel(c));
-      if (c.respecCost != null) { const wait = c.respecAt > nowSec();
-        out.push(panel(irow(null, c.respecCost ? T.w.relearn : T.w.firstFree, wait ? T.w.from(day(c.respecAt)) : '', act(T.w.respecDots, () => respecSheet(s), {cls: 'y'})), (() => { const n = el('p', 'note', T.w.respecNote); n.append(qbtn('career.respec', T.w.respec)); return n; })()));
+      if (c.respecCost != null || c.respecFree) { const wait = !c.respecFree && c.respecAt > nowSec(); // 기간(respecFree)이면 대가·날짜 대신 기간 문구
+        p.append(irow(null, c.respecFree ? T.w.freeUntil : c.respecCost ? T.w.relearn : T.w.firstFree, wait ? T.w.from(day(c.respecAt)) : '', act(T.w.respecDots, () => respecSheet(s), {cls: 'y'})), (() => { const n = el('p', 'note', T.w.respecNote); n.append(qbtn('career.respec', T.w.respec)); return n; })());
       }
+      if (c.unspent > 0) out.push(pointPanel(c));
     }
     return out;
   }
@@ -2680,19 +2693,26 @@ const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라�
     return panel(headQ(T.w.pointsH(c.unspent), 'career.points'), !c.sub && el('p', 'note', T.w.subCareer), !c.sub && pickSeg(others.map(k => [k, T.strip[k]]), sub, v => { ui.sub = v; renderWork(); }),
       row(choice(m, true), choice(sub, false)), el('p', 'note', T.w.pointNote));
   }
-  function respecSheet(s) { // 맥 RespecSheet: 주 직군·부 직군·부 직군 점수, 대가와 날짜 → 확인
+  function respecSheet(s) { // 맥 RespecSheet: 주 직군 → [모두]/[나누기](부 직군·점수) → 띠마다 단계·명인, 대가(기간이면 무료) → 확인
     const c = s.career, pts = c.points || {}, spent = Object.values(pts).reduce((a, b) => a + b, 0);
-    const r = {main: c.main, sub: c.sub || null, n: Math.max(1, (c.sub && pts[c.sub]) || 0)};
+    const r = {main: c.main, split: !!(c.sub && pts[c.sub]), sub: c.sub || null, n: Math.max(1, (c.sub && pts[c.sub]) || 0)};
     sheet(T.w.respec, redraw => {
-      const cost = c.respecCost || 0, wait = c.respecAt > nowSec(), poor = cost > (s.wallet || 0);
-      const same = r.main === c.main && r.sub === (c.sub || null) && (!r.sub || r.n === (pts[r.sub] || 0));
-      const sum = [`${T.w.mainCareer} · ${T.strip[r.main]}`, r.sub && `${T.w.subCareer} · ${T.strip[r.sub]} · ${T.w.subPts(r.n)}`, cost ? T.w.cost(short(cost)) : T.w.freeNow].filter(Boolean).join(' · ');
-      return [el('p', 'note', T.w.mainCareer), pickSeg(STRIPS.map(k => [k, T.strip[k]]), r.main, v => { r.main = v; if (r.sub === v) r.sub = null; redraw(); }),
-        el('p', 'note', T.w.subCareer), pickSeg([[null, T.w.none], ...STRIPS.filter(k => k !== r.main).map(k => [k, T.strip[k]])], r.sub, v => { r.sub = v; redraw(); }),
-        r.sub && spent > 0 && stepper(T.w.subPts(r.n), r.n, 1, spent, v => { r.n = v; redraw(); }),
-        el('p', 'num', cost ? T.w.cost(fmt(cost)) : T.w.freeNow),
+      const free = !!c.respecFree, cost = free ? 0 : c.respecCost || 0, wait = !free && c.respecAt > nowSec(), poor = cost > (s.wallet || 0);
+      const subs = STRIPS.filter(k => k !== r.main); if (!subs.includes(r.sub)) r.sub = subs[0];
+      const split = r.split && spent > 0, n = split ? Math.min(r.n, spent) : 0, sub = split ? r.sub : null, np = {[r.main]: spent - n};
+      if (sub) np[sub] = n;
+      const same = r.main === c.main && sub === (c.sub || null) && (!sub || n === (pts[sub] || 0));
+      const price = free ? T.w.free : cost ? T.w.cost(short(cost)) : T.w.freeNow;
+      const sum = [`${T.w.mainCareer} · ${T.strip[r.main]}`, sub && `${T.w.subCareer} · ${T.strip[sub]} · ${T.w.subPts(n)}`, price].filter(Boolean).join(' · ');
+      return [el('p', 'note', T.w.mainCareer), pickSeg(STRIPS.map(k => [k, T.strip[k]]), r.main, v => { r.main = v; redraw(); }),
+        spent > 0 && pickSeg([[false, T.w.allMain], [true, T.w.split]], r.split, v => { r.split = v; redraw(); }),
+        split && el('p', 'note', T.w.subCareer), split && pickSeg(subs.map(k => [k, T.strip[k]]), sub, v => { r.sub = v; redraw(); }),
+        split && stepper(T.w.subPts(n), n, 1, spent, v => { r.n = v; redraw(); }),
+        el('p', 'note num', [...[r.main, r.sub].filter(k => k && np[k]).map(k => T.w.upTo(T.strip[k], capOf(np[k]))),
+          np[r.main] >= MASTER_PTS ? T.w.canMaster : T.w.noMaster].join(' · ')),
+        el('p', 'num', free ? T.w.free : cost ? T.w.cost(fmt(cost)) : T.w.freeNow),
         wait ? el('p', 'why', T.w.from(day(c.respecAt))) : poor ? el('p', 'why', T.w.short(short(cost - (s.wallet || 0)))) : null,
-        row(act(T.w.respec, () => ask(T.w.respecQ, sum, T.w.respec, {action: 'career_respec', main: r.main, sub: r.sub || undefined, subPoints: r.sub ? r.n : 0}), {off: wait || poor || same}))];
+        row(act(T.w.respec, () => ask(T.w.respecQ, [sum, T.w.refundNote], T.w.respec, {action: 'career_respec', main: r.main, sub: sub || undefined, subPoints: n}), {off: wait || poor || same}))];
     });
   }
 

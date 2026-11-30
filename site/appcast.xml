@@ -3,13 +3,13 @@
   <channel>
     <title>Lemon Desk</title>
     <item>
-      <title>2.3.9</title>
-      <pubDate>Mon, 30 Nov 2026 08:22:25 GMT</pubDate>
-      <sparkle:version>66</sparkle:version>
-      <sparkle:shortVersionString>2.3.9</sparkle:shortVersionString>
+      <title>2.3.10</title>
+      <pubDate>Mon, 30 Nov 2026 11:35:06 GMT</pubDate>
+      <sparkle:version>67</sparkle:version>
+      <sparkle:shortVersionString>2.3.10</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.9/languages.webp" alt="일본어·중국어" style="max-width:100%;height:auto;border-radius:8px"></p><p><b>일본어·중국어</b><br>기기 언어를 따라 일본어·간체·번체로 나와요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>일본어와 중국어(간체·번체)로도 즐길 수 있어요. 기기 언어를 따라 관리 창·안내서·폰으로 보기·자랑 게시판이 그 언어로 나와요</li><li>영어가 아닌 다른 언어 설정에서 안내서와 업데이트 내용이 한국어로 나오던 문제를 고쳤어요</li><li>관리 창 사이드바가 큰 글자에서 이름이 단어 중간에 끊기던 문제를 고쳤어요</li></ul><ul><li>Lemon Desk now speaks Japanese and Chinese (Simplified and Traditional). The manage window, guide, phone view, and brag board follow your system language</li><li>Fixed the guide and update notes showing in Korean when the system language was neither Korean nor English</li><li>Fixed sidebar names in the manage window breaking mid-word at larger text sizes</li></ul>]]></description>
-      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.9/LemonDesk-2.3.9.dmg" type="application/octet-stream" sparkle:edSignature="y95nNyN8JVcI0FxC7OOTvE47wfwKX15wlpIzcxyb8eOVW34PGUFFi6kJzu+gylM8mxIuUkZMFiizVfH4ijtyBw==" length="42113161"/>
+      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.10/career.webp" alt="내 직군과 다시 고르기" style="max-width:260px;height:auto;border-radius:8px"></p><p><b>내 직군과 다시 고르기</b><br>주·부 직군을 한눈에, 나누기와 돌려받기를 미리 봐요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>관리 창 사이드바에 &#x27;직군&#x27;이 생겼어요. 내 직군 카드에서 주 직군·부 직군과 그 차이를 한눈에 보고 바로 다시 고를 수 있어요</li><li>다시 고를 때 주 직군에 모두 줄지 두 직군으로 나눌지 고르고, 바뀌는 단계와 돌려받는 것을 미리 볼 수 있어요</li><li>다시 고르면 점수가 모자라게 된 단계에 쓴 코인과 재료를 돌려받아요. 창고 레벨·일꾼·물건은 그대로예요</li><li>12월 30일까지는 직군을 몇 번이든 무료로 다시 고를 수 있어요</li></ul><ul><li>Career now has its own spot in the manage window sidebar. The My Career card shows your main and side careers, what each means, and lets you rechoose right there</li><li>When rechoosing, pick whether to put everything into your main career or split between two, and preview the stages and refunds first</li><li>Rechoosing now refunds the coins and ingredients spent on stages your points no longer cover. Crate levels, workers, and goods stay as they are</li><li>Until December 30, you can rechoose your career as often as you like for free</li></ul>]]></description>
+      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.10/LemonDesk-2.3.10.dmg" type="application/octet-stream" sparkle:edSignature="NFEfS4sG9bryBlehfMZtcCTmjFXE448rXT5IDo7yqaiE94cEYIBoNMlv756wigYAZV+lPHCp9CCHFhge5y4gDg==" length="42467742"/>
     </item>
   </channel>
 </rss>

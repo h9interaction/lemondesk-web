@@ -1,5 +1,58 @@
 [
   {
+    "version": "2.3.9",
+    "date": "2026-11-30",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.9/LemonDesk-2.3.9.dmg",
+    "notes": {
+      "ko": [
+        "일본어와 중국어(간체·번체)로도 즐길 수 있어요. 기기 언어를 따라 관리 창·안내서·폰으로 보기·자랑 게시판이 그 언어로 나와요",
+        "영어가 아닌 다른 언어 설정에서 안내서와 업데이트 내용이 한국어로 나오던 문제를 고쳤어요",
+        "관리 창 사이드바가 큰 글자에서 이름이 단어 중간에 끊기던 문제를 고쳤어요"
+      ],
+      "en": [
+        "Lemon Desk now speaks Japanese and Chinese (Simplified and Traditional). The manage window, guide, phone view, and brag board follow your system language",
+        "Fixed the guide and update notes showing in Korean when the system language was neither Korean nor English",
+        "Fixed sidebar names in the manage window breaking mid-word at larger text sizes"
+      ],
+      "ja": [
+        "日本語と中国語（簡体字・繁体字）でも遊べるようになりました。端末の言語に合わせて、管理ウィンドウ・ガイド・スマホ表示・自慢ボードがその言語で表示されます",
+        "韓国語・英語以外の言語設定で、ガイドとアップデート内容が韓国語で表示されていた問題を直しました",
+        "管理ウィンドウのサイドバーで、大きな文字サイズのとき名前が途中で改行されていた問題を直しました"
+      ],
+      "zh-Hans": [
+        "现在支持日语和中文（简体・繁体）。管理窗口、指南、手机查看和炫耀板会跟随系统语言显示",
+        "修复了系统语言不是韩语或英语时，指南和更新内容显示为韩语的问题",
+        "修复了管理窗口侧边栏在大字号下名称从中间断行的问题"
+      ],
+      "zh-Hant": [
+        "現在支援日文和中文（簡體・繁體）。管理視窗、指南、手機查看和炫耀看板會跟隨系統語言顯示",
+        "修正了系統語言不是韓文或英文時，指南和更新內容顯示為韓文的問題",
+        "修正了管理視窗側邊欄在大字級時名稱從中間斷行的問題"
+      ]
+    },
+    "shots": [
+      {
+        "src": "updates/2.3.9/languages.webp",
+        "w": 2000,
+        "h": 784,
+        "title": {
+          "ko": "일본어·중국어",
+          "en": "Japanese and Chinese",
+          "ja": "日本語・中国語",
+          "zh-Hans": "日语・中文",
+          "zh-Hant": "日文・中文"
+        },
+        "text": {
+          "ko": "기기 언어를 따라 일본어·간체·번체로 나와요.",
+          "en": "Follows your system language in Japanese, Simplified or Traditional Chinese.",
+          "ja": "端末の言語に合わせて日本語・簡体字・繁体字で表示されます。",
+          "zh-Hans": "跟随系统语言显示日语、简体或繁体中文。",
+          "zh-Hant": "跟隨系統語言顯示日文、簡體或繁體中文。"
+        }
+      }
+    ]
+  },
+  {
     "version": "2.3.8",
     "date": "2026-11-30",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.8/LemonDesk-2.3.8.dmg",

@@ -26,6 +26,7 @@
     font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
     word-break: keep-all; -webkit-font-smoothing: antialiased;
   }
+  body:lang(ja), body:lang(zh) { word-break: normal; line-break: strict; } /* keep-all 은 한국어 띄어쓰기용: 일·중은 글자 사이에서 줄을 바꾼다 */
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   h1, h2, h3 { margin: 0; color: var(--ink); letter-spacing: -0.02em; }
   h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; }
@@ -300,10 +301,16 @@
     const home = document.querySelector('.foot a[data-t="home"]');
     if (home) { home.nextSibling?.remove(); home.remove(); } // 뒤의 ' · ' 도
   }
-(() => {
+const MV = '?v=2018'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 꼬리표(폰 V 와 같이 올린다)
+// 언어: 폰 페이지(site/m/index.html)와 같은 판정. 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js)를 먼저 받는다
+((main) => {
+  const lang = (() => { for (const l of navigator.languages || [navigator.language || '']) { const s = l.toLowerCase(); if (/^(ko|en|ja)\b/.test(s)) return s.slice(0, 2); if (/^zh\b/.test(s)) return /hant|-(tw|hk|mo)\b/.test(s) ? 'zh-Hant' : 'zh-Hans'; } return 'en'; })();
+  if (lang === 'ko' || lang === 'en') return main(lang);
+  const l = document.createElement('script'); l.src = `l10n/${lang}.js${MV}`; l.onload = l.onerror = () => main(lang); document.head.append(l);
+})(LANG => {
   // 로컬 확인(brag.py --static site)에서는 같은 서버의 API 를 쓴다
   const API = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? location.origin + '/lemondesk/api/' : 'https://lemongrove.club/lemondesk/api/';
-  const en = (navigator.language || '').toLowerCase().startsWith('en');
+  const en = LANG !== 'ko'; // 한국어가 아니면(서버의 한·영 두 벌 내용은 영어)
   const T = en ? {
     title: 'Orchard Board', lead: 'Orchards grown by Lemon Desk players. Give a star to the ones you like. The most starred orchards make the Highlights of the week.',
     highlights: 'Highlights of the week', week: 'Week', thisWeek: "This week's orchards", new: 'Newest', byStars: 'Most stars', more: 'Show more',
@@ -417,12 +424,14 @@
     hint: {midnight: '모두가 잠든 시간에도 가게는 열려 있어요', mondayblues: '한 주의 시작, 출근하기 전에…', tgif: '한 주의 끝, 퇴근길에…', fullnight: '가득 찬 창고로 하루를 넘겨 보세요', vacation: '도담에게도 쉬는 날이 필요해요',
       lonelytree: '단 한 그루로도 장사는 할 수 있어요', weekend: '토요일과 일요일, 이틀 내리 가게를 열어 보세요', allsky: '하늘을 자주 올려다보세요'},
   };
+  const merge = (a, b) => { for (const k in b) a[k] = b[k] && a[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? merge(a[k], b[k]) : b[k]; return a; };
+  if (en && self.LD_T) merge(T, self.LD_T({fmt: n => fmt(n), T}));
   if (en) {
-    document.documentElement.lang = 'en';
-    document.title = 'Lemon Desk Orchard Board';
+    document.documentElement.lang = LANG;
+    document.title = 'Lemon Desk ' + T.title;
     document.querySelectorAll('[data-t]').forEach(el => { if (typeof T[el.dataset.t] === 'string') el.textContent = T[el.dataset.t]; });
   }
-  const fmt = n => new Intl.NumberFormat(en ? 'en' : 'ko', {notation: 'compact', maximumFractionDigits: 1}).format(n);
+  const fmt = n => new Intl.NumberFormat(LANG, {notation: 'compact', maximumFractionDigits: 1}).format(n);
   const voter = localStorage.getItem('ld-voter') || (() => { const v = crypto.randomUUID().replace(/-/g, ''); localStorage.setItem('ld-voter', v); return v; })();
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -463,7 +472,7 @@
   // ── 1.17 살아 있는 과수원: 폰 장면(site/m)의 그림·움직임 규칙(motion.js)을 그대로 쓰는 작은 띠 ─────────────
   // ponytail: 폰 장면의 일부만(나무 단계·일꾼 일/쉼/걷기·개·소품·테마 색). 창고·하늘·날씨·감정 표시는 뺐다 — 게시물은 '그 과수원의 모습'만.
   // 그림 주소 꼬리표는 site/m/index.html 의 V 와 같이 올린다.
-  const MS = '../m/sprites/', MV = '?v=2017';
+  const MS = '../m/sprites/';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = null;
   let xmasBox = {}; // 크리스마스 장식: 나무 수관 자리(sprites/xmas.json). 보는 사람 기준 Farm.xmasOn(폰 스위치와 같은 localStorage xmas)
@@ -863,7 +872,7 @@
   // 1.18.1 댓글: '댓글 n' 을 누르면 펼쳐서 목록(오래된 것부터) + 앱이 연 표가 있으면 쓰기
   let cmtSeq = 0;
   const ago = sec => {
-    const rtf = new Intl.RelativeTimeFormat(en ? 'en' : 'ko', {numeric: 'auto'}), d = Math.max(0, Date.now() / 1000 - sec);
+    const rtf = new Intl.RelativeTimeFormat(LANG, {numeric: 'auto'}), d = Math.max(0, Date.now() / 1000 - sec);
     for (const [lim, unit, k] of [[60, 'second', 1], [3600, 'minute', 60], [86400, 'hour', 3600], [Infinity, 'day', 86400]]) if (d < lim) return rtf.format(-Math.floor(d / k), unit);
   };
   function comments(p) {
@@ -878,7 +887,7 @@
     const fail = e => e.status === 403 && e.message === 'no_ticket' ? closeForm(T.cmtExpired) : e.status === 409 ? T.cmtFull : e.status === 429 ? T.cmtSlow : e.message === 'bad_comment' ? T.cmtBad : null;
     function row(c) {
       const li = el('li'), meta = el('div', 'cmt-meta'), t = el('time', null, ago(c.created)), d = new Date(c.created * 1000);
-      t.dateTime = d.toISOString(); t.title = d.toLocaleString(en ? 'en' : 'ko');
+      t.dateTime = d.toISOString(); t.title = d.toLocaleString(LANG);
       meta.append(el('b', null, c.name || T.unnamed), t);
       const act = el('button', 'report', c.canDelete ? T.cmtDelete : T.report); act.type = 'button';
       act.onclick = async () => {
@@ -1029,7 +1038,7 @@
     if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
   }), {threshold: 0.4});
   function feat(s) {
-    const pick = o => (o && (o[en ? 'en' : 'ko'] || o.ko)) || '', f = el('figure', 'feat ' + (s.w / s.h > 2 ? 'wide' : 'side'));
+    const pick = o => (o && (o[LANG] || o[en ? 'en' : 'ko'] || o.ko)) || '', f = el('figure', 'feat ' + (s.w / s.h > 2 ? 'wide' : 'side'));
     const stage = el('div', 'stage'), cap = el('figcaption');
     if (s.video) {
       const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
@@ -1059,10 +1068,10 @@
       list.forEach((rel, i) => {
         const a = el('article', 'post release'); a.id = 'v' + rel.version;
         const h = el('header'); h.append(el('h3', null, rel.version));
-        if (rel.date) { const t = el('time', null, new Date(rel.date + 'T00:00:00').toLocaleDateString(en ? 'en' : 'ko', {year: 'numeric', month: 'long', day: 'numeric'})); t.dateTime = rel.date; h.append(t); }
+        if (rel.date) { const t = el('time', null, new Date(rel.date + 'T00:00:00').toLocaleDateString(LANG, {year: 'numeric', month: 'long', day: 'numeric'})); t.dateTime = rel.date; h.append(t); }
         if (i === 0) h.append(el('span', 'latest', T.latest));
         const ul = el('ul', rel.shots ? 'all' : null);
-        ((rel.notes || {})[en ? 'en' : 'ko'] || (rel.notes || {}).ko || []).forEach(n => ul.append(el('li', null, n)));
+        ((rel.notes || {})[LANG] || (rel.notes || {})[en ? 'en' : 'ko'] || (rel.notes || {}).ko || []).forEach(n => ul.append(el('li', null, n)));
         a.append(h);
         if (rel.shots) { const f = el('div', 'feats'); rel.shots.forEach(s => f.append(feat(s))); a.append(f); }
         a.append(ul);
@@ -1191,7 +1200,7 @@
       $('note').textContent = T.loadFail;
     }
   })();
-})();
+});
 </script>
 </body>
 </html>

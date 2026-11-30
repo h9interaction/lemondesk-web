@@ -3,7 +3,7 @@
      상태(RemoteState v2)를 읽어 Mac 띠와 같은 과수원을 그리고, 버튼은 명령을 보낸다. 게임 규칙·가격은 Mac 이 계산해 보낸다.
      옛 앱(v1 상태)이면 과수원 그림·바꿔 심기 없이 숫자만 보인다.
      키는 주소 # 뒤(k=)와 localStorage 에만 둔다. iOS 홈 화면 앱은 저장소가 따로라 주소에 키를 남겨 둔다(그래서 iOS 에는 manifest 를 걸지 않는다).
-     그림: sprites/(scripts/m-sprites.py), 글꼴: fonts/(scripts/m-font.py, 갈무리11 SIL OFL). 문구를 바꾸면 m-font.py 를 다시 돌린다. -->
+     그림: sprites/(scripts/m-sprites.py), 글꼴: fonts/(scripts/m-font.py, 갈무리11·일중 Fusion Pixel, SIL OFL). 문구를 바꾸면 m-font.py 를 다시 돌린다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -18,19 +18,27 @@
 <meta name="theme-color" content="#1A1D12" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../icon.png?v=2">
 <link rel="icon" href="sprites/icon-64.png">
-<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2008" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2018" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2008) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2018) format("woff2"); font-display: swap; }
+  /* 일·중: 갈무리에 없는 가나·한자는 Fusion Pixel 12px(SIL OFL 1.1, Ark Pixel 바탕, 언어별 글자 모양). 그 언어 페이지에서만 받는다(scripts/m-font.py) */
+  @font-face { font-family: "PixJA"; src: url(fonts/fusion-ja.woff2?v=2018) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixSC"; src: url(fonts/fusion-zh-hans.woff2?v=2018) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixTC"; src: url(fonts/fusion-zh-hant.woff2?v=2018) format("woff2"); font-display: swap; }
   :root { --bg: #FFF6D8; --ink: #4A2E14; --soft: #7A5B3A; --page-ink: #4A2E14; --page-soft: #7A5B3A; --leaf: #5E9A12; --track: #E4D3A6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #1A1D12; --page-ink: #F4E9C8; --page-soft: #C2B58E; } }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
          word-break: keep-all; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+  body:lang(ja), body:lang(zh) { word-break: normal; line-break: strict; } /* keep-all 은 한국어 띄어쓰기용: 일·중은 글자 사이에서 줄을 바꾼다 */
   [hidden] { display: none !important; }
   p, h1, h2, h3 { margin: 0; }
   img, .panel, .btn, .tabs, .spr { image-rendering: pixelated; }
   .px { font-family: "Galmuri", -apple-system, "Apple SD Gothic Neo", sans-serif; font-weight: 700; letter-spacing: 0; }
+  :lang(ja) .px { font-family: "Galmuri", "PixJA", -apple-system, sans-serif; }
+  :lang(zh-Hans) .px { font-family: "Galmuri", "PixSC", -apple-system, sans-serif; }
+  :lang(zh-Hant) .px { font-family: "Galmuri", "PixTC", -apple-system, sans-serif; }
   .num { font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 3px solid #2F6FD0; outline-offset: 2px; }
   .wrap { max-width: 480px; margin: 0 auto; padding: 0 12px calc(96px + env(safe-area-inset-bottom));
@@ -139,6 +147,7 @@
   .tabs button { flex: 1; min-width: 0; max-width: 160px; min-height: 56px; background: none; border: 0; color: #FFE9B8; font-size: 14px; display: flex; flex-direction: column;
                  align-items: center; justify-content: center; gap: 2px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .tabs button img { height: 25px; width: auto; }
+  :lang(ja) .tabs button, :lang(zh) .tabs button { word-break: keep-all; } /* 탭 이름(コレクション 등)은 한 줄로 */
   .tabs button[aria-selected="true"] { color: #FFD84A; box-shadow: inset 0 -4px 0 #FFD84A; }
 
   dialog.sheet { margin: auto auto 0; padding: 0; border: 0; background: none; width: 100%; max-width: 480px; }
@@ -414,12 +423,19 @@
 <script src="motion.js?v=1150"></script>
 <script src="farm.js?v=2017"></script>
 <script>
-(() => {
+const V = '?v=2018'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
+// 언어(docs/research/steam-growth.md '확정: 아시아 언어'): 기기 언어 순서대로 ko·en·ja·zh-Hans·zh-Hant 중 처음 맞는 것, 없으면 en.
+// 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js, 빠진 열쇠는 영어)를 먼저 받는다. 게시판(site/brag)도 같은 판정
+((main) => {
+  const lang = (() => { for (const l of navigator.languages || [navigator.language || '']) { const s = l.toLowerCase(); if (/^(ko|en|ja)\b/.test(s)) return s.slice(0, 2); if (/^zh\b/.test(s)) return /hant|-(tw|hk|mo)\b/.test(s) ? 'zh-Hant' : 'zh-Hans'; } return 'en'; })();
+  if (lang === 'ko' || lang === 'en') return main(lang);
+  const l = document.createElement('script'); l.src = `l10n/${lang}.js${V}`; l.onload = l.onerror = () => main(lang); document.head.append(l);
+})(LANG => {
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   if (new URLSearchParams(location.search).has('wide')) document.documentElement.classList.add('wide');
   const API = LOCAL ? location.origin + '/lemondesk/api/relay/' : 'https://lemongrove.club/lemondesk/api/relay/';
   const S = 'sprites/';
-  const en = (navigator.language || '').toLowerCase().startsWith('en');
+  const en = LANG !== 'ko'; // 한국어가 아니면(ko·en 두 벌만 있는 내용은 영어)
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ro = s => { const c = s.charCodeAt(s.length - 1) - 0xAC00, f = c >= 0 && c < 11172 ? c % 28 : 0; return s + (f && f !== 8 ? '으로' : '로'); }; // ㄹ 받침은 '로'
   const obj = s => { const c = s.charCodeAt(s.length - 1) - 0xAC00; return s + (c >= 0 && c < 11172 && c % 28 ? '을' : '를'); };
@@ -903,6 +919,8 @@
         coop_repay: (p, r) => `◎${fmt(r.earned || 0)} 갚았어요`, coop_dismiss: () => '', market_find: () => '', market_list: () => '진열에 올렸어요', market_take: () => '진열에서 내렸어요',
         market_wants: () => '구해요를 바꿨어요', note: () => '쪽지를 보냈어요', note_mute: p => p.on ? '이 이웃의 쪽지를 받지 않아요' : '이 이웃의 쪽지를 다시 받아요'}},
   };
+  const merge = (a, b) => { for (const k in b) a[k] = b[k] && a[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? merge(a[k], b[k]) : b[k]; return a; };
+  if (en && self.LD_T) merge(T, self.LD_T({fmt: n => fmt(n), dur: s => dur(s), roleName: (r, k) => roleName(r, k), T}));
   // 윈도우판(상태의 platform 이 win)이면 연결 뒤 문구의 'Mac' 을 'PC' 로. 맥 앱은 platform 을 보내지 않는다.
   let pc = false;
   const toPC = t => t.replace(/Mac이/g, 'PC가').replace(/Mac을/g, 'PC를').replace(/Mac/g, 'PC');
@@ -913,16 +931,18 @@
   }
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  const fmt = n => new Intl.NumberFormat(en ? 'en' : 'ko').format(n);
-  const short = n => n < 100000 ? fmt(n) : new Intl.NumberFormat(en ? 'en' : 'ko', {notation: 'compact', maximumFractionDigits: 1}).format(n);
-  const dur = s => { const m = Math.ceil(s / 60), h = Math.floor(m / 60), r = m % 60; return en ? (h ? `${h} h` + (r ? ` ${r} min` : '') : `${m} min`) : (h ? `${h}시간` + (r ? ` ${r}분` : '') : `${m}분`); };
+  const fmt = n => new Intl.NumberFormat(LANG).format(n);
+  const short = n => n < 100000 ? fmt(n) : new Intl.NumberFormat(LANG, {notation: 'compact', maximumFractionDigits: 1}).format(n);
+  const UNIT = {ko: ['시간', '분'], en: [' h', ' min'], ja: ['時間', '分'], 'zh-Hans': ['小时', '分钟'], 'zh-Hant': ['小時', '分鐘']}[LANG];
+  const COINS = {ko: '코인', en: 'coins', ja: 'コイン', 'zh-Hans': '金币', 'zh-Hant': '金幣'}[LANG];
+  const dur = s => { const m = Math.ceil(s / 60), h = Math.floor(m / 60), r = m % 60; return h ? `${h}${UNIT[0]}` + (r ? ` ${r}${UNIT[1]}` : '') : `${m}${UNIT[1]}`; };
   // 1.14 앱은 land 가 {plots, cost, seconds, clearing, nextFind}, 1.12~1.13 은 칸 수(숫자)와 따로 clearing
   const landObj = s => s.land && typeof s.land === 'object' ? s.land : {plots: s.land, clearing: s.clearing};
   const landOf = s => landObj(s).plots || s.maxTrees || 10; // 1.12 칸 수. 옛 앱은 land 가 없고 maxTrees 가 10
   if (en) {
-    document.documentElement.lang = 'en';
+    document.documentElement.lang = LANG;
     document.querySelectorAll('[data-t]').forEach(e => { if (typeof T[e.dataset.t] === 'string') e.textContent = T[e.dataset.t]; });
-    $('pan').setAttribute('aria-label', 'Orchard');
+    $('pan').setAttribute('aria-label', {en: 'Orchard', ja: '果樹園', 'zh-Hans': '果园', 'zh-Hant': '果園'}[LANG]);
   }
   $('name-in').placeholder = $('name-in').ariaLabel = T.nameIn; $('code-in').placeholder = $('code-in').ariaLabel = T.codeIn; $('q').placeholder = $('q').ariaLabel = T.qIn;
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -973,7 +993,6 @@
   // ── 과수원 장면: 맥 띠(OrchardView·Worker·Dog)와 같은 그림, 같은 움직임 규칙(motion.js) ─────────────
   // 1pt = 2px(아트 픽셀 1칸 = 1px). 좌표는 아래 가운데 기준(x 는 왼쪽에서, y 는 땅에서 위로). 맥처럼 CSS 애니메이션(WAAPI)을
   // 걸어 두고 동작이 끝날 때만 깨어난다. 동작 줄이기(calm)면 장식은 끄고 일꾼·개는 서 있는다.
-  const V = '?v=2017'; // 그림을 다시 만들면 올린다(브라우저 캐시)
   // 열어 둔 페이지가 옛 판으로 남지 않게: 화면에 돌아올 때(10분에 한 번) 서버의 V 와 다르면 다시 연다
   let vAt = Date.now();
   function fresh() { if (Date.now() - vAt < 6e5) return; vAt = Date.now();
@@ -1728,7 +1747,7 @@
     const s = state(), poor = cost != null && cost > s.coins;
     b.label.textContent = cost == null ? off : label;
     b.price.replaceChildren(...(cost == null ? [] : [coin(), document.createTextNode(short(cost))]));
-    b.setAttribute('aria-label', cost == null ? off : `${label}, ${fmt(cost)} ${en ? 'coins' : '코인'}`);
+    b.setAttribute('aria-label', cost == null ? off : `${label}, ${fmt(cost)} ${COINS}`);
     if (b.getAttribute('aria-busy') !== 'true') b.disabled = cost == null || poor || !canAct();
     if (why) why.textContent = poor ? T.poor : '';
   }
@@ -2006,7 +2025,7 @@
         const d = el('div', 'prop'), h = el('b', 'px num', o.recipe ? T.orderBottle(T.recipes[o.recipe] || o.recipe, fmt(o.count)) : T.orderFruit(kindName(o.fruit), fmt(o.count))), w2 = el('span', 'why');
         h.prepend(o.recipe ? goodPic(o.recipe) : pic(`${S}fruit-${o.fruit}.png`, 'good'));
         const b = buy(T.fillBtn, 'y', bb => send({action: 'fill', order: o.id}, bb));
-        b.price.append(coin(), `+${short(o.reward)}`); b.setAttribute('aria-label', `${T.fillBtn}, +${fmt(o.reward)} ${en ? 'coins' : '코인'}`);
+        b.price.append(coin(), `+${short(o.reward)}`); b.setAttribute('aria-label', `${T.fillBtn}, +${fmt(o.reward)} ${COINS}`);
         const has = o.have != null, lack = o.count - (o.have || 0); // 1.15.2 이하 Mac 은 have 를 안 보낸다
         b.disabled = !o.can || busy();
         if (!o.can) w2.textContent = !has ? T.cantFill : o.recipe ? T.needBottle(T.recipes[o.recipe] || o.recipe, lack) : T.needFruit(kindName(o.fruit), lack);
@@ -2391,7 +2410,7 @@
     p.hidden = !on; if (!on) return;
     const n = el('span', '', short(s.coins || 0)), m = el('span', '', short(s.wallet || 0));
     p.replaceChildren(coin(), n, (() => { const i = el('img'); i.src = `${S}coop-coin.png${V}`; i.alt = ''; return i; })(), m);
-    p.ariaLabel = `${fmt(s.coins || 0)} ${en ? 'coins' : '코인'}, ${T.wallet(fmt(s.wallet || 0))}`;
+    p.ariaLabel = `${fmt(s.coins || 0)} ${COINS}, ${T.wallet(fmt(s.wallet || 0))}`;
   }
   function renderWork() {
     const s = state(), on = !!s && v20(), shown = on ? s.shown : null;
@@ -2453,7 +2472,7 @@
   const capOf = p => p <= 0 ? 0 : Math.min(5, Math.floor((p + 1) / 2)); // 맥 Career.cap(points:) — 점수 줄의 '몇 단계가 열려요' 안내에만
   const itemSrc = c => `${S}item-${YIELD[c] || c}.png${V}`, itemPic = c => pic(itemSrc(c), 'ico');
   const span = t => t >= 86400 ? T.w.days(Math.ceil(t / 86400)) : T.w.hours(Math.max(1, Math.ceil(t / 3600))); // 맥 CoopView.span
-  const day = t => new Date(t * 1000).toLocaleDateString(en ? 'en' : 'ko', {month: 'short', day: 'numeric'});
+  const day = t => new Date(t * 1000).toLocaleDateString(LANG, {month: 'short', day: 'numeric'});
   const wallet = () => state()?.wallet || 0;
   /** 조합 코인 값이 붙은 버튼(맥 FarmBuyButton): 값이 없으면(최고·못 함) 못 누르고, 지갑보다 비싸면 눌리지 않는다 */
   const wbtn = (label, cost, cmd, {cls = 'y', need = canAct} = {}) => {
@@ -2485,7 +2504,7 @@
   // ── 2.3.4 안내서(docs/research/guide-2.3.4.md 확정): guide.json(맥 LemonDesk/Guide.json 복사본, scripts/guide-export.py)은 처음 열 때 받는다.
   // 시트 안에서 목차(장 → 절) → 절(그림 · 이게 뭐예요 · 왜 해요 · 이렇게 하면 좋아요). 열쇠 '<장>' 또는 '<장>.<절>', 없는 절이면 그 장 처음, 없는 장이면 목차
   let guideP = null;
-  const tx = o => o == null ? '' : typeof o === 'string' ? o : (en && o.en) || o.ko || '';
+  const tx = o => o == null ? '' : typeof o === 'string' ? o : o[LANG] || (en && o.en) || o.ko || '';
   const sbtn = (label, fn, off) => { const b = el('button', '', label); b.type = 'button'; b.disabled = !!off; b.onclick = fn; return b; };
   const segOf = (cls, ...bs) => { const g = el('div', cls); g.append(...bs); return g; };
   function openGuide(key) {
@@ -2519,7 +2538,7 @@
   // buy 는 추천 줄 밑에(과수원 buy 는 레몬 추천 = renderSuggest), 나머지는 그 띠 것과 띠 없는 것(전문 점수)을 추천 카드에 제목 + 설명 두 줄
   const tipsOf = s => (Array.isArray(s?.tips) ? s.tips : []).filter(t => t && T.tip[t.kind]);
   const tipLines = (s, t) => { const h = +t.hours || 0;
-    if (t.kind === 'buy') return [el('p', 'note num', h < 48 ? T.tip.buy(new Intl.NumberFormat(en ? 'en' : 'ko', {maximumFractionDigits: 1}).format(h)) : T.tip.buyDays(Math.round(h / 24)))];
+    if (t.kind === 'buy') return [el('p', 'note num', h < 48 ? T.tip.buy(new Intl.NumberFormat(LANG, {maximumFractionDigits: 1}).format(h)) : T.tip.buyDays(Math.round(h / 24)))];
     const [img, title, note] = t.kind === 'insure' ? ['coop-policy', T.tip.insure, T.tip.insureNote]
       : t.kind === 'points' ? [`career-emblem-${s.career?.main || 'orchard'}`, T.tip.points(t.n || 1), T.tip.pointsNote(t.n || 1)] : ['market-sign', T.tip.keep, T.tip.keepNote];
     const d = el('div', 'tip'); d.append(line(img, title, 'num'), el('p', 'note', note));
@@ -2947,7 +2966,7 @@
   addEventListener('online', refresh);
   setInterval(() => { if (document.visibilityState === 'visible') { tick(); syncSky(); } }, 1000);
   refresh();
-})();
+});
 </script>
 </body>
 </html>

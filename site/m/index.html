@@ -233,6 +233,9 @@
   .irow b { font-size: 15px; font-weight: 600; }
   .irow > .btn { flex: 0 0 auto; min-width: 96px; min-height: 44px; font-size: 15px; }
   .irow > .ico { margin: 0; height: 28px; }
+  .qrow { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 6px; }
+  .qrow > .btn { min-width: 48px; min-height: 44px; }
+  .qrow > .field { width: 96px; min-height: 44px; text-align: center; }
   .row:has(> .col) { align-items: flex-start; }
   .row > .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .seg button .st { display: block; font-size: 12px; font-weight: 400; color: #7A5B3A; }
@@ -409,7 +412,7 @@
 </dialog>
 
 <script src="motion.js?v=1150"></script>
-<script src="farm.js?v=2016"></script>
+<script src="farm.js?v=2017"></script>
 <script>
 (() => {
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
@@ -468,7 +471,7 @@
     noNb: 'No neighbors yet. Find one below or share your invite link.', copied: 'Invite link copied', copyThis: u => `Copy this link: ${u}`,
     landH: 'Expand Land', landNow: (n, f) => `${n} plots` + (f ? ` · something is buried at plot ${f}` : ''), clearBtn: t => `Start Clearing · ${t}`, landMax: 'Fill the field first',
     weedsNote: 'Weeds and leaves are piling up in the field.', careBtn: 'Tidy Up', seedHave: k => `A senior sent you a ${k} sapling.`, seedBtn: 'Plant sapling',
-    theme: 'Theme', themes: {sunny: 'Sunny', blossom: 'Blossom', sunset: 'Sunset', moon: 'Moonlight', garden: 'Secret Garden'}, props: 'Props',
+    theme: 'Theme', themes: {sunny: 'Sunny', blossom: 'Blossom', sunset: 'Sunset', moon: 'Moonlight', garden: 'Secret Garden'}, props: 'Props', xmas: 'Christmas decorations', xmasOn: 'On', xmasOff: 'Off', xmasNote: 'Only changes this screen.',
     spots: ['Left', 'Middle', 'Right', 'Put away'], lockedN: n => `${n} more props to unlock (open them on your Mac)`,
     propNames: {'prop-mailbox': 'Mailbox', 'prop-bench': 'Bench', 'prop-flowerpots': 'Row of flowerpots', 'prop-birdhouse': 'Birdhouse', 'prop-giftbasket': 'Gift basket',
       'prop-signpost': 'Village signpost', 'prop-fountain': 'Lemon fountain', 'prop-scarecrow': 'Straw-hat scarecrow', 'prop-sacks': 'Pile of loot sacks',
@@ -635,7 +638,7 @@
       lossH: 'The disaster has passed', lossPaid: 'A co-op clerk brought your payout and stamped it.', lossNone: "Your trees, animals and plots are fine. Here's what was lost.",
       lost: v => `Lost ◎${v}`, nothingLost: 'Nothing was lost; work just paused for a while.', paid: v => `Paid by insurance ◎${v}`, noPay: 'No payout without insurance.', ok: 'OK',
       peddlerH: t => `The peddler is here · leaves in ${t}`, peddlerText: 'Sells a few stage 4–5 items of each kind at a premium. Your fallback when the market has none.',
-      soldOut: 'The peddler is sold out.', leftShelf: (n, p) => `${n} left · ${p} on shelf`, buy1: 'Buy 1',
+      soldOut: 'The peddler is sold out.', leftShelf: (n, p) => `${n} left · ${p} on shelf`, buy1: 'Buy 1', buyN: n => `Buy ${n}`, most: 'Max', less: 'One less', more: 'One more', qty: 'Quantity',
       parts: {browse: 'Browse', mine: 'My stall', coop: 'Co-op store'}, findH: 'What are you looking for?', stallsOf: k => `Stalls selling ${k}`, refresh: 'Refresh', noStalls: 'No stalls yet',
       coopHas: 'You can always buy it at the co-op store, a bit pricier than the market.', coopNot: "The co-op store doesn't carry this. A peddler stops by once a week with a few.",
       toCoop: 'Go to Co-op Store', wantDots: 'Post a Request…', pickFirst: 'Pick an item to see stalls selling it.',
@@ -709,7 +712,7 @@
     noNb: '아직 이웃이 없어요. 아래에서 찾거나 초대 링크를 보내 보세요.', copied: '초대 링크를 복사했어요', copyThis: u => `이 링크를 복사해 보내세요: ${u}`,
     landH: '땅 넓히기', landNow: (n, f) => `지금 ${n}칸` + (f ? ` · ${f}번째 칸에 무언가 묻혀 있어요` : ''), clearBtn: t => `개간 시작 · ${t}`, landMax: '밭을 다 채우면 넓힐 수 있어요',
     weedsNote: '밭에 잡초와 낙엽이 쌓였어요.', careBtn: '밭 치우기', seedHave: k => `선배가 보낸 ${k} 묘목이 있어요.`, seedBtn: '묘목 심기',
-    theme: '테마', themes: {sunny: '햇살', blossom: '봄빛', sunset: '노을', moon: '달밤', garden: '비밀 정원'}, props: '소품',
+    theme: '테마', themes: {sunny: '햇살', blossom: '봄빛', sunset: '노을', moon: '달밤', garden: '비밀 정원'}, props: '소품', xmas: '크리스마스 장식', xmasOn: '켜기', xmasOff: '끄기', xmasNote: '이 화면에만 적용돼요.',
     spots: ['왼쪽', '가운데', '오른쪽', '치우기'], lockedN: n => `아직 열리지 않은 소품 ${n}개(여는 조건은 Mac에서 봐요)`,
     propNames: {'prop-mailbox': '우편함', 'prop-bench': '벤치', 'prop-flowerpots': '화분 줄', 'prop-birdhouse': '새집', 'prop-giftbasket': '선물 바구니',
       'prop-signpost': '동네 길 팻말', 'prop-fountain': '레몬 분수', 'prop-scarecrow': '밀짚모자 허수아비', 'prop-sacks': '서리꾼 자루 더미',
@@ -871,7 +874,7 @@
       lossH: '재해가 지나갔어요', lossPaid: '조합 직원이 보험금을 들고 와서 도장을 쾅 찍었어요.', lossNone: '나무·동물·칸은 그대로예요. 잃은 것만 적어 둘게요.',
       lost: v => `잃은 것 ◎${v}`, nothingLost: '잃은 것은 없고, 잠깐 일이 멈췄어요.', paid: v => `보험으로 받은 것 ◎${v}`, noPay: '보험이 없어서 받은 것이 없어요.', ok: '확인',
       peddlerH: t => `행상이 왔어요 · ${t} 뒤 떠나요`, peddlerText: '4·5단계 물건을 종류마다 몇 개씩 비싸게 팔아요. 장터에 없을 때 기댈 곳이에요.',
-      soldOut: '행상이 가져온 물건이 다 팔렸어요.', leftShelf: (n, p) => `${n}개 남음 · 선반에 ${p}개`, buy1: '1개 사기',
+      soldOut: '행상이 가져온 물건이 다 팔렸어요.', leftShelf: (n, p) => `${n}개 남음 · 선반에 ${p}개`, buy1: '1개 사기', buyN: n => `${n}개 사기`, most: '최대', less: '하나 적게', more: '하나 많게', qty: '개수',
       parts: {browse: '둘러보기', mine: '내 진열', coop: '공판장'}, findH: '어떤 물건을 찾나요?', stallsOf: k => `${k} 파는 가판대`, refresh: '새로 고침', noStalls: '아직 진열한 가판대가 없어요',
       coopHas: '조합 공판장에서 언제든 살 수 있어요. 장터보다 조금 비싸요.', coopNot: '이 물건은 공판장에 없어요. 행상이 일주일에 한 번 들러 몇 개씩 팔아요.',
       toCoop: '공판장으로', wantDots: '구해요 걸기…', pickFirst: '물건을 고르면 그 물건을 파는 가판대가 보여요.',
@@ -970,7 +973,7 @@
   // ── 과수원 장면: 맥 띠(OrchardView·Worker·Dog)와 같은 그림, 같은 움직임 규칙(motion.js) ─────────────
   // 1pt = 2px(아트 픽셀 1칸 = 1px). 좌표는 아래 가운데 기준(x 는 왼쪽에서, y 는 땅에서 위로). 맥처럼 CSS 애니메이션(WAAPI)을
   // 걸어 두고 동작이 끝날 때만 깨어난다. 동작 줄이기(calm)면 장식은 끄고 일꾼·개는 서 있는다.
-  const V = '?v=2016'; // 그림을 다시 만들면 올린다(브라우저 캐시)
+  const V = '?v=2017'; // 그림을 다시 만들면 올린다(브라우저 캐시)
   // 열어 둔 페이지가 옛 판으로 남지 않게: 화면에 돌아올 때(10분에 한 번) 서버의 V 와 다르면 다시 연다
   let vAt = Date.now();
   function fresh() { if (Date.now() - vAt < 6e5) return; vAt = Date.now();
@@ -1401,27 +1404,57 @@
       ? s.weather : Motion.weatherAt(nowSec());
     const day = period !== 'night', W = pan.clientWidth;
     scene.classList.toggle('grey', day && (wx.now === 'cloud' || wx.now === 'rain' || wx.now === 'snow'));
-    const key = [wx.now, wx.rainbow && day, period, W, calm, scene.hidden].join();
+    const flurry = xmasFlurry(), key = [wx.now, wx.rainbow && day, period, W, calm, scene.hidden, flurry].join();
     if (key === wxKey || !index) return;
     wxKey = key; wxEls.forEach(e => e.remove()); wxEls = [];
     if (scene.hidden) return;
     if (wx.rainbow && day) { const r = el('div', 'rainbow'); r.style.left = Math.round(W * 0.55 - 150) + 'px'; sky.prepend(r); wxEls.push(r); } // 구름 뒤
-    const name = {rain: 'fx-rain', snow: 'fx-snow', wind: 'fx-leaf'}[wx.now];
+    const fall = ['rain', 'snow', 'wind'].includes(wx.now) ? wx.now : flurry ? 'snow' : '', name = {rain: 'fx-rain', snow: 'fx-snow', wind: 'fx-leaf'}[fall]; // 크리스마스: 입자 날씨가 없을 때만 잠깐 눈
     if (!name || calm || !index[name]) return; // 동작 줄이기: 입자 없이 하늘색만
-    const n = wx.now === 'rain' ? Math.round(W / 12) : wx.now === 'snow' ? Math.round(W / 22) : Math.max(4, Math.round(W / 70)), dim = day ? 1 : 0.55;
+    const n = fall === 'rain' ? Math.round(W / 12) : fall === 'snow' ? Math.round(W / 22) : Math.max(4, Math.round(W / 70)), dim = day ? 1 : 0.55;
     for (let k = 0; k < n; k++) {
       const e = sp(2, 0, 0, '', sky2); show(e, name, {center: false}); e.style.opacity = dim; wxEls.push(e);
       const x = rnd(-20, W + 20), y = rnd(6, 26);
-      if (wx.now === 'wind') { // 잎은 왼쪽에서 오른쪽으로 흔들리며 날아간다
+      if (fall === 'wind') { // 잎은 왼쪽에서 오른쪽으로 흔들리며 날아간다
         const ys = Array.from({length: 7}, (_, i) => Math.round(rnd(40, 130) + (i % 2 ? 8 : -8))), dur = rnd(3500, 6000);
         e.animate(ys.map((yy, i) => ({transform: `translate(${Math.round(-30 + (W + 60) * i / 6)}px, ${-yy}px) rotate(${i * 60}deg)`})), {duration: dur, iterations: Infinity, delay: -rnd(0, dur)});
       } else { // 비는 비스듬히 빨리, 눈은 천천히 흔들리며 땅까지
-        const dur = wx.now === 'rain' ? rnd(550, 800) : rnd(4500, 7500), dx = wx.now === 'rain' ? -14 : Math.round(rnd(-16, 16));
-        const kf = wx.now === 'rain' ? [{transform: `translate(${Math.round(x)}px, ${-H}px)`}, {transform: `translate(${Math.round(x + dx)}px, ${-y}px)`}]
+        const dur = fall === 'rain' ? rnd(550, 800) : rnd(4500, 7500), dx = fall === 'rain' ? -14 : Math.round(rnd(-16, 16));
+        const kf = fall === 'rain' ? [{transform: `translate(${Math.round(x)}px, ${-H}px)`}, {transform: `translate(${Math.round(x + dx)}px, ${-y}px)`}]
           : [0, 1, 2, 3, 4].map(i => ({transform: `translate(${Math.round(x + (i % 2 ? dx : 0))}px, ${Math.round(-H + (H - y) * i / 4)}px)`}));
-        e.animate(kf, {duration: dur, iterations: Infinity, delay: -rnd(0, dur), easing: wx.now === 'rain' ? 'linear' : 'ease-in-out'});
+        e.animate(kf, {duration: dur, iterations: Infinity, delay: -rnd(0, dur), easing: fall === 'rain' ? 'linear' : 'ease-in-out'});
       }
     }
+  }
+  // ── 크리스마스 장식(맥 OrchardView.syncXmas·Xmas.piece, 계획 docs/research/xmas-2.3.9.md): 폰 화면에만(localStorage xmas) ──
+  // 나무 수관 장식·꼭대기 별은 나무 요소의 자식(나무마다 최대 2개), 창고 옆 꼬마 트리·선물과 가판대 가랜드는 창고 자리(yard)에
+  let xmasBox = {}, xmasEls = [], xmasKey = '';
+  fetch(S + 'xmas.json' + V).then(r => r.json()).then(d => { xmasBox = d; if (data && index) renderScene(); }).catch(() => {});
+  const xmasFlurry = () => !calm && Farm.xmasOn() && Farm.Xmas.snowing(nowSec());
+  /** 조각 하나(아래 가운데가 x·y, pt). 프레임이 둘이면 깜박이고 동작 줄이기면 첫 프레임 */
+  function xmasPiece(host, z, name, x, y, {k = 1, phase = 0} = {}) {
+    if (!index[name]) return null;
+    const e = sp(z, Math.round(x * 2), Math.round(y * 2), '', host);
+    show(e, name, {clip: Motion.even(2, Farm.Xmas.blink), offset: phase % 8 * 0.3});
+    if (k !== 1) Object.assign(e.style, {transformOrigin: '50% 100%', transform: `scale(${k})`});
+    return e;
+  }
+  function xmasTrees() { // 나무 그림·스위치·눈이 바뀔 때만 다시 건다
+    const on = Farm.xmasOn(), snow = on && (wx.now === 'snow' || xmasFlurry()), tag = `|${snow}|${Object.keys(xmasBox).length}`;
+    trees.forEach((t, i) => {
+      const name = `tree-${t.kind}-${t.stage}`, key = on ? name + tag : '';
+      if ((t.xk || '') === key) return;
+      t.xk = key; (t.xm || []).forEach(e => e.remove());
+      t.xm = key ? Farm.Xmas.tree(xmasBox[name], t.stage, i, snow).map(([n, x, y, phase], k) => xmasPiece(t.el, k + 1, n, x, y, {phase})).filter(Boolean) : [];
+    });
+  }
+  function syncXmas() {
+    xmasTrees();
+    const on = Farm.xmasOn(), key = on ? `on|${!!stand}` : '';
+    if (key === xmasKey) return;
+    xmasKey = key; xmasEls.forEach(e => e.remove());
+    xmasEls = !on ? [] : [xmasPiece(yard, 14, 'xmas-fir', O / 2 + 5, 3), xmasPiece(yard, 14, 'xmas-gifts', O / 2 + 51, 2), // 창고(15) 뒤 왼쪽·오른쪽 옆
+      stand && xmasPiece(yard, 14, 'xmas-garland', STAND_X / 2, 4 + (index['prop-stand-0'] || [0, 0])[1] / 2 - 16, {k: 0.7, phase: 2})].filter(Boolean); // 가판대 차양 위
   }
   // 가판대(열었으면)·선반 병(앞 땅에 늘어놓는다, 5병까지)·만드는 중 표시·도담(고용했으면)
   let mgr = null, stand = null, shelfEls = [], shelfSig = '', standBusy = null, crateWas = null;
@@ -1452,13 +1485,13 @@
   const crateH = () => (index['crate-0'] || [0, 50])[1];
   function clearScene() { // 색 보정이 바뀌면 그림을 전부 새로 건다(맥 redrawAll)
     for (const w of crew.values()) w.stop(); for (const d of dogs) d.stop(); if (mgr) mgr.stop();
-    mgr = stand = standBusy = null; shelfEls = []; shelfSig = ''; wxEls = []; wxKey = '';
+    mgr = stand = standBusy = null; shelfEls = []; shelfSig = ''; wxEls = []; wxKey = ''; xmasEls = []; xmasKey = '';
     crew = new Map(); dogs = []; trees = []; decor = []; weeds = new Map(); clouds = []; butterflies = []; lantern = crateEl = sparkle = null; crateIdx = -1; treesBuilt = false; skyStarted = false; laidOut = '';
     world.replaceChildren(ground, yard); yard.replaceChildren(); sky.replaceChildren(); sky2.replaceChildren();
     for (const [k, p] of looks) if (!k.endsWith('|-')) { looks.delete(k); p.then(u => u.startsWith('blob:') && URL.revokeObjectURL(u)); }
   }
   // 2.3.3 띠 장면(farm.js, 맥 FarmScene): 고른 띠의 상태 → 맥 FarmSceneState(물때·장면 단계·예보 구름은 폰이 계산, 계획서 '상태 키')
-  const farm = Farm.create({pan, calm, art, index: () => index, url: f => S + f + V, nowSec, quiet: () => quiet});
+  const farm = Farm.create({pan, calm, art, index: () => index, url: f => S + f + V, nowSec, quiet: () => quiet, xmas: Farm.xmasOn});
   function farmView(s) {
     const k = pick, st = k && k !== 'orchard' && v20() ? stripOf(s, k) : null;
     if (!st || !st.open || !Array.isArray(st.plots)) return null; // 칸 정보가 없는 옛 앱은 과수원 장면
@@ -1498,7 +1531,7 @@
     if (laidOut !== `${n}|${land}|${s.season}|${wild}`) { laidOut = `${n}|${land}|${s.season}|${wild}`; layout(s); }
     if (treesBuilt && landSeen && land > landSeen) puff('fx-sparkle', plotX(land - 1), TREE_Y + 20); // 개간이 끝나 새 칸이 열린 순간
     landSeen = land;
-    syncTrees(s); syncWeeds(s); syncWorkers(s); syncDogs(s); syncCrate(); syncStandScene(s); syncWeather();
+    syncTrees(s); syncWeeds(s); syncWorkers(s); syncDogs(s); syncCrate(); syncStandScene(s); syncWeather(); syncXmas();
     lantern.hidden = period !== 'night';
   }
   function layout(s) { // 땅·계절 소품·밭 끝 풀숲·랜턴(나무 수·칸 수·계절이 바뀔 때만)
@@ -1624,7 +1657,7 @@
   // 밭을 밀면(1.12): 보이는 칸 ± 2칸을 다시 맞추고, 창고는 화면에 붙어 있으니 걸터앉은 일꾼은 내려온다. 민 위치는 다시 열어도 남는다
   let panQueued = false, panSave = 0;
   pan.addEventListener('scroll', () => {
-    if (!panQueued) { panQueued = true; requestAnimationFrame(() => { panQueued = false; const s = state(); if (!treesBuilt || !s || !s.plots) return; syncTrees(s); syncWeeds(s); for (const w of crew.values()) if (w.playing === 'sit') w.interrupt([idle(0.4)]); }); }
+    if (!panQueued) { panQueued = true; requestAnimationFrame(() => { panQueued = false; const s = state(); if (!treesBuilt || !s || !s.plots) return; syncTrees(s); xmasTrees(); syncWeeds(s); for (const w of crew.values()) if (w.playing === 'sit') w.interrupt([idle(0.4)]); }); }
     clearTimeout(panSave); panSave = setTimeout(() => { // 다 밀고 나서: 위치를 적고, 앉으러 가던 일꾼은 지금 창고 자리로 다시 간다(관성 중에 고른 자리는 허공이라)
       if (!farm.on) try { localStorage.setItem('ld-remote-scroll', String(Math.round(pan.scrollLeft))); } catch (e) {} // 띠 장면을 민 자리는 과수원 자리를 덮지 않는다
       for (const w of crew.values()) if (w.steps.some(st => st.anim === 'sit')) w.interrupt([idle(0.4)]);
@@ -1889,7 +1922,7 @@
   function renderDeco() {
     const s = state(); $('deco-sec').hidden = !(s && v14()); if ($('deco-sec').hidden) return;
     const c = s.collections;
-    keep('deco', [s.theme, s.decor, (c.secrets || []).length, en], () => {
+    keep('deco', [s.theme, s.decor, (c.secrets || []).length, en, Farm.xmasSeason() && Farm.xmasOn()], () => {
       const themes = ['sunny', 'blossom', 'sunset', 'moon'];
       if ((c.secrets || []).length >= 20 || s.theme === 'garden') themes.push('garden'); // 비밀 20개를 다 찾으면
       const seg = el('div', 'seg'); seg.append(...themes.map(t => toggle(T.themes[t], (s.theme || 'sunny') === t, {action: 'theme', theme: t})));
@@ -1901,7 +1934,12 @@
         r.append(el('span', '', T.propNames[d.id] || d.id), g); props.append(r);
       }
       if (locked > 0) props.append(el('p', 'note', T.lockedN(locked)));
-      return [panel(el('b', 'px', T.theme), seg), props];
+      const out = [panel(el('b', 'px', T.theme), seg), props];
+      if (Farm.xmasSeason()) { // 크리스마스 장식 스위치(12월에만): 폰 화면에만(localStorage, 맥 설정과 따로)
+        const g = pickSeg([[true, T.xmasOn], [false, T.xmasOff]], Farm.xmasOn(), v => { try { localStorage.setItem('xmas', v ? '1' : '0'); } catch (e) {} renderDeco(); if (index) renderScene(); });
+        g.ariaLabel = T.xmas; out.splice(1, 0, panel(el('b', 'px', T.xmas), g, el('p', 'note', T.xmasNote)));
+      }
+      return out;
     });
   }
   function renderMap() {
@@ -2689,9 +2727,30 @@
     if (!awake() && ui.part !== 'coop') out.push(panel(el('p', 'why', T.awakeOnly)));
     if (ui.part === 'mine') out.push(minePanel(s));
     else if (ui.part === 'coop') out.push(panel(headQ(T.w.coopBuyH, 'coop.store'), stripSeg(), ...C.shop.filter(x => cropStrip(x.item) === ui.strip).map(x =>
-      irow(itemPic(x.item), cropName(x.item), T.w.onShelf((C.pantry || {})[x.item] || 0), wbtn(T.w.buy1, x.price, {action: 'coop_buy', item: x.item, n: 1}))), el('p', 'note', T.w.coopNote)));
+      coopRow(x, (C.pantry || {})[x.item] || 0)), el('p', 'note', T.w.coopNote)));
     else out.push(...browsePanels(s));
     return out;
+  }
+  /** 공판장 한 줄(맥 CoopBuyRow): 개수(- 숫자 +) · [최대] · [N개 사기 ◎합계]. 최대 = 조합 코인 ÷ 값.
+      고른 개수는 qty 에(ui 밖: 다시 그리는 조건에 안 들어가 치는 동안 칸이 안 바뀌고, 다시 그려도 남는다) */
+  const qty = {};
+  function coopRow(x, have) {
+    const most = Math.floor(wallet() / x.price), top = Math.max(1, most), fit = v => Math.min(top, Math.max(1, Math.floor(+v) || 1));
+    const d = el('div', 'buyrow'), q = el('div', 'qrow'), inp = el('input', 'field num');
+    inp.type = 'text'; inp.inputMode = 'numeric'; inp.pattern = '[0-9]*'; inp.autocomplete = 'off'; inp.ariaLabel = `${cropName(x.item)} ${T.w.qty}`; inp.disabled = busy() || most < 1;
+    let buy = el('span');
+    const set = (v, write) => {
+      const n = qty[x.item] = fit(v);
+      if (write) inp.value = n;
+      const b = wbtn(T.w.buyN(fmt(n)), x.price * n, {action: 'coop_buy', item: x.item, n}); buy.replaceWith(b); buy = b;
+    };
+    const step = (label, name, to) => { const b = act(label, () => set(to(qty[x.item]), true), {cls: 'y', off: most < 1}); b.ariaLabel = name; return b; };
+    inp.oninput = () => set(inp.value, false); // 치는 동안은 칸을 고쳐 쓰지 않는다
+    inp.onchange = () => set(inp.value, true);
+    q.append(step('-', T.w.less, n => n - 1), inp, step('+', T.w.more, n => n + 1), step(T.w.most, T.w.most, () => top));
+    d.append(irow(itemPic(x.item), cropName(x.item), `${T.w.onShelf(have)} · ◎${short(x.price)}`, buy), q);
+    set(qty[x.item], true);
+    return d;
   }
   const find = item => { ui.item = item; ui.found = null; renderWork(); send({action: 'market_find', item}); };
   function browsePanels(s) {

@@ -55,6 +55,7 @@
   }
   const PEN_W = 72, LEFT = 64, SEA_LEFT = 152, SEA_YARD = 72, SEA_LIFT = 35, RIGHT = 72, H = 72;
   const SEA_DOCK = 112; // 2.3.3 부두 가운데(폭 110pt, 사다리는 +34), 맥 FarmScene.seaDockX 와 같게
+  const SEA_WALK_END = SEA_DOCK + 6; // 일꾼이 걸어 다니는 오른쪽 끝(부두 데크 위, 오두막 앞), 맥 seaWalkEnd
   const left = strip => strip === 'sea' ? SEA_LEFT : LEFT;
   /** 장면 폭(pt): 왼쪽 마당 + 칸들 + 오른쪽 마당 */
   const width = s => left(s.strip) + Math.max(1, s.pens.length) * PEN_W + RIGHT;
@@ -75,10 +76,40 @@
     young: [A('', {order: blink2, per: 0.12, hold: [2, 4], weight: 2}), A('', {order: [2, 3], per: 0.16, weight: 3, walk: true, hop: 1.5}),
       A('', {order: [0, 2, 3, 0, 2, 3, 0], per: 0.14, weight: 1, emote: 'emote-heart'}), A('', {order: [0], per: 1, weight: 0.6, turn: true})],
   };
+  // ── 크리스마스 장식(맥 Xmas.swift, 계획 docs/research/xmas-2.3.9.md). 폰·게시판이 같이 쓴다 ──
+  const Xmas = {
+    blink: 1.2, // 깜박임: 두 프레임을 1.2초씩, 어긋남은 번호 % 8 × 0.3초
+    crownHeight: {l: 33.5, m: 28.5, s: 14.5}, capHeight: {l: 20, m: 14.5, s: 9.5},
+    /** 장식을 걸지: 12월 && 저장값이 '0' 이 아님. forced(주소 ?xmas=1|0, 확인용)가 있으면 그 값 */
+    on: (month, stored, forced = null) => forced != null ? forced : month === 12 && stored !== '0',
+    /** 잠깐 내리는 눈(모두에게 같은 때): t 유닉스 초 */
+    snowing(t) {
+      t = Math.floor(t);
+      const h = Math.imul(Math.floor(t / 3600), 2654435761) >>> 0;
+      if ((h >>> 8) % 6 !== 0) return false;
+      const minute = Math.floor(t % 3600 / 60), start = (h >>> 16) % 50;
+      return minute >= start && minute < start + 8;
+    },
+    size: w => w >= 52 ? 'l' : w >= 36 ? 'm' : 's',
+    /** 레몬 나무 하나의 조각(맥 OrchardView.syncXmas). box: sprites/xmas.json [가운데 x, 위 끝 y, 폭](pt), stage: 그림 단계, i: 칸 번호.
+     *  돌려주는 것: [[그림, x, y(나무 그림 왼쪽 아래에서, pt), 어긋남 번호]] */
+    tree(box, stage, i, snow) {
+      if (!box || !(stage >= 3)) return [];
+      const [x, top, w] = box, k = Xmas.size(w), out = [[`xmas-crown-${k}`, x, top - (k === 's' ? 14 : 21) - Xmas.crownHeight[k] / 2, i * 3]];
+      if (stage >= 5) out.push(['xmas-star', x, top - 8, i * 3 + 4]);
+      else if (snow) out.push([`xmas-snowcap-${k}`, x, top - Xmas.capHeight[k] + 4, 0]);
+      return out;
+    },
+  };
+  /** 보는 사람 기준 켜짐(폰 스위치가 localStorage `xmas` 에 '0'|'1' 을 적는다). 주소 ?xmas=1|0 이 먼저 */
+  const xmasForced = () => { const m = /[?&]xmas=([01])\b/.exec(location.search); return m ? m[1] === '1' : null; };
+  const xmasOn = () => { let v = null; try { v = localStorage.getItem('xmas'); } catch (e) {} return Xmas.on(new Date().getMonth() + 1, v, xmasForced()); };
+  /** 스위치를 보일지: 12월이거나 주소에 ?xmas= */
+  const xmasSeason = () => new Date().getMonth() === 11 || xmasForced() != null;
   const stamped = new Set(); // 도장을 찍어 보인 피해 카드(페이지를 연 동안 한 번만, 맥 FarmScene.stamped)
 
   // ── 장면(브라우저에서만) ──
-  // ctx: {pan, calm, art(name, dye, lit) → Promise<url>, index() → sprites/index.json, url(file), nowSec(), quiet()}
+  // ctx: {pan, calm, art(name, dye, lit) → Promise<url>, index() → sprites/index.json, url(file), nowSec(), quiet(), xmas(크리스마스 장식을 걸지: 값이나 함수)}
   function create(ctx) {
     const calm = ctx.calm, pan = ctx.pan;
     const P = v => Math.round(v * 2), r2 = v => Math.round(v * 2) / 2;
@@ -101,6 +132,7 @@
     }
 
     let gen = 0, st = null, W = 0, on = false, builtKey = '', lastStrip = '', extra = {};
+    let built = []; // 크리스마스: 지은 소품(맥 그림 이름·자리·z). 장식을 그 자리에 맞춰 얹는다
     let swaying, anchors, held, busyPens, recents, flocks, crewList, working, restSpots, storeX, eaves, touring, lifted, riding, mailbox, notesSeen, stampsSeen = null, peddlerUntil = 0;
     const later = (s, f) => { const g = gen; setTimeout(() => { if (g === gen) f(); }, s * 1000); };
     const penX = i => left(st.strip) + i * PEN_W;
@@ -131,7 +163,9 @@
       const r = res(name); if (!r) return null;
       const e = node('sp', z), [w, h] = paint(e, r[0], r[1], null, lit); x = r2(x);
       Object.assign(e.style, {left: P(x) - w / 2 + 'px', bottom: P(y) + 'px', transformOrigin: '50% 100%'});
-      return {el: e, name: r[0], x, y, w: w / 2, h: h / 2, top: y + h / 2};
+      const l = {el: e, name: r[0], x, y, w: w / 2, h: h / 2, top: y + h / 2};
+      if (built && st.xmas) built.push([name, l, z]);
+      return l;
     }
     const hang = (name, x, top, z) => { const r = res(name); return r ? prop(name, x, r2(top - I()[r[0]][1] / 2), z) : null; };
     /** 가로로 이어 깐다. 하나 걸러 뒤집어 이음새를 맞추고, step 이면 뒤집지 않고 그 간격. part: 그림 아래쪽 이만큼만 */
@@ -261,7 +295,7 @@
 
     // ── 짓기 ──
     function stop() {
-      gen++; root.replaceChildren();
+      gen++; root.replaceChildren(); built = [];
       swaying = []; anchors = new Map(); held = new Set(); busyPens = new Set(); recents = new Map(); flocks = new Map(); crewList = []; working = new Set();
       restSpots = []; storeX = null; eaves = []; touring = false; lifted = 0; riding = new Set(); mailbox = null;
     }
@@ -269,7 +303,7 @@
       stop(); W = width(st);
       root.style.width = P(W) + 'px'; place();
       if (st.strip === 'ranch') ranch(); else if (st.strip === 'field') field(); else if (st.strip === 'sea') sea();
-      trophies(); weather(); postbox(7); coopGuests();
+      trophies(); weather(); xmas(); postbox(7); coopGuests();
       if (!calm && st.disaster !== 'typhoon') cloud(true);
     }
     function place() { // 장면이 화면보다 좁으면 가운데(맥 FarmSceneView.relayout)
@@ -514,8 +548,8 @@
       skiff.face(1); add(skiff, 4.9); skiff.play('', [0], 1);
       if (!calm) skiff.bobA = bob(skiff.el, 0.5, 3);
       const crewOnLand = [];
-      for (const role of st.workers) {
-        const range = [6, SEA_YARD - 10], c = add(new Critter(role, rnd(...range), lift + 1, range, OUTFIT.sea, 'sea'), 19);
+      for (const role of st.workers) { // 2.3.8 부두가 있으면 데크 위(오두막 앞)까지 걸어 다닌다
+        const range = [6, exists('farm-sea2-dock-0') ? SEA_WALK_END : SEA_YARD - 10], c = add(new Critter(role, rnd(...range), lift + 1, range, OUTFIT.sea, 'sea'), 19);
         c.play('idle', null, 0.15); crewOnLand.push(c); crewList.push(c);
         const yardAct = role === 'caretaker' ? 'idle' : role === 'planter' ? (exists('planter-rake-0') ? 'rake' : 'dig') : (exists('harvester-crate-0') ? 'crate' : 'carry');
         later(rnd(0.5, 3), () => work(c, yardAct));
@@ -558,7 +592,7 @@
     function trip(boat, crewOnLand, dock, surface) { // 일꾼이 육지 끝으로 가서 배를 타고 칸 하나 앞으로 가서 일하고 돌아온다
       const c = anyOf(crewOnLand); if (!c || !st.pens.length) return;
       riding.add(c); c.play('walk', null, 0.1);
-      later(c.walk(SEA_YARD - 6, 10), () => {
+      later(c.walk(Math.max(SEA_YARD - 6, c.range[1]), 10), () => { // 부두 데크 끝(배 타는 곳 앞)까지 걸어가 탄다
         c.el.hidden = true;
         const rider = add(new Critter(c.sheet, dock, surface - 3.5, [dock, W], c.dye, c.career), 4.85); rider.face(1); rider.play('idle', null, 0.15);
         const i = Math.floor(Math.random() * st.pens.length), to = r2(penX(i) + PEN_W / 2);
@@ -677,7 +711,48 @@
         prop('farm-fx-heat-0', 24, 50, 0.5);
         if (st.strip !== 'sea') st.pens.forEach((_, i) => { if (i % 2 === 0) prop('farm-fx-crack-0', penX(i) + PEN_W / 2, 0.5, 2.5); });
       }
+      if (st.flurry && !calm && st.disaster !== 'cold' && st.disaster !== 'typhoon') particles('fx-snow'); // 크리스마스: 가끔 잠깐 눈
       if (st.forecast) { const l = prop('farm-fx-forecast-0', W - 22, 54, 0.6); if (l && !calm) bob(l.el, 1, 2); }
+    }
+    // ── 크리스마스 장식(맥 FarmScene.xmas): 지은 소품 자리에 조각을 얹는다(일꾼·움직이는 동물에는 씌우지 않는다) ──
+    // x 는 소품 가운데, y0·top 은 소품 그림의 아래·위(pt). 부표처럼 까딱이는 소품은 그 요소의 자식으로 붙여 같이 움직인다
+    function xmas() {
+      if (!st.xmas) return;
+      let n = 0;
+      const put = (name, x, y, z, k = 1, on = null) => {
+        n++;
+        const s = sheetOf(name); if (!s) return;
+        const e = node('sp', z, on ? on.el : root), [w] = paint(e, s);
+        Object.assign(e.style, {left: P(on ? x : r2(x)) - w / 2 + 'px', bottom: P(y) + 'px', transformOrigin: '50% 100%'});
+        if (k !== 1) e.style.transform = `scale(${k})`;
+        if (I()[s][2] > 1 && !calm) { flipbook(e, s, [0, 1], Xmas.blink); e.fa.currentTime = n * 3 % 8 * 300; }
+      };
+      const right = W - RIGHT;
+      const props = built; built = null; // 장면을 지을 때 한 번만(뒤에 뜨는 감정 표시·효과는 모으지 않는다)
+      for (const [name, l, z] of props) {
+        const x = l.x, y0 = l.y, top = l.top;
+        switch (name) {
+          case 'farm-ranch-tree-0': put('xmas-crown-l', x, top - 37.5, z + 0.1); put('xmas-star', x, top - 14, z + 0.2); break; // 그늘 나무
+          case 'farm-ranch-barn-0': put('xmas-wreath', x, y0 + 26, z + 0.1, 0.5); put('xmas-snowcap-s', x, top - 9, z + 0.1); break;
+          case 'farm-ranch-coop-0': case 'farm-ranch-goosehouse-0': put('xmas-snowcap-s', x - 2, top - 7, z + 0.1); break;
+          case 'farm-ranch-shelter-0': case 'farm-ranch-sty-0': put('xmas-snowstrip', x, top - 5, z + 0.1); break;
+          case 'farm-ranch-haystack-0': put('xmas-hat', x, y0 + 23 - 4, z + 0.1); break; // 건초 더미에 산타 모자. ponytail: 폰 시트 칸은 큰 프레임(haystack-1)에 맞춰져 top 이 맥보다 높다 → 맥 원본 높이 23pt 를 직접(그림을 바꾸면 같이)
+          case 'farm-field-greenhouse-0': put('xmas-snowstrip', x - 4, top - 5, z + 0.1); put('xmas-wreath', x - 6, y0 + 8, z + 0.1, 0.5); break;
+          case 'farm-field-trellis-0': case 'farm-field-trellis-1': case 'farm-field-trellis-2': case 'farm-field-beanteepee-0': // 지주대 고깔
+            put('xmas-crown-m', x, y0 + 6, z + 0.05); put('xmas-star', x, top - 7, z + 0.06); break;
+          case 'farm-sea2-dock-0': // 부두: 난간 가랜드, 오두막 리스·별, 데크 위 꼬마 트리·선물
+            put('xmas-garland', x - 14, lifted - 5, z + 0.1); put('xmas-wreath', x + 19, lifted - 5, z + 0.1, 0.5); put('xmas-star', x + 22, top - 12, z + 0.1);
+            put('xmas-fir', x - 20, lifted, 7.2); put('xmas-gifts', x - 2, lifted, 7.3); break;
+          case 'farm-sea2-buoy-0': put('xmas-hat', l.w / 2, l.h - 7, 1, 0.5, l); break;
+        }
+      }
+      if (st.strip === 'ranch') { // 울타리 가랜드(홀수 칸 경계 앞), 오른쪽 마당 꼬마 트리·선물
+        for (let i = 1; i < st.pens.length; i += 2) put('xmas-garland', penX(i) - 8, 8, 3.1);
+        put('xmas-fir', right + 52, 3, 8); put('xmas-gifts', right + 36, 1, 8.5);
+      } else if (st.strip === 'field') { // 두둑 가랜드(홀수 칸 앞 판자), 비닐하우스 옆 꼬마 트리
+        for (let i = 1; i < st.pens.length; i += 2) put('xmas-garland', penX(i) + PEN_W / 2, 0, 5.5);
+        put('xmas-fir', 64, 2, 8.9);
+      }
     }
     const eave = (l, k) => { if (l) eaves.push({x: l.x, y: r2(l.y + l.h * k)}); };
     function trophies() { // 단계 보상 소품(3·4단계)과 명인 깃발(5단계). 꾸미기만
@@ -1015,6 +1090,8 @@
       get on() { return on; },
       /** 띠 장면을 건다(같은 상태면 그대로 두고 손님·우체통만 본다). s: 맥 FarmSceneState(재해·예보까지 채운 것), x: {key 색 보정, coop, notes}. 장면 폭(px) */
       show(s, x) {
+        const xm = typeof ctx.xmas === 'function' ? !!ctx.xmas() : !!ctx.xmas; // 크리스마스: 켜짐·잠깐 눈(맥 withSky)
+        s = {...s, xmas: xm, flurry: xm && !calm && Xmas.snowing(ctx.nowSec())};
         extra = x; keyExtra = x.key || ''; last = s;
         if (!on) { on = true; root.hidden = false; }
         if (s.strip !== lastStrip) { lastStrip = s.strip; pan.scrollLeft = 0; }
@@ -1027,6 +1104,6 @@
     };
   }
 
-  const Farm = {Interact, motion: MOTION, seaWork, width, create};
+  const Farm = {Interact, motion: MOTION, seaWork, width, create, Xmas, xmasOn, xmasSeason, SEA_WALK_END};
   if (typeof module === 'object' && module.exports) module.exports = Farm; else root.Farm = Farm;
 })(this);

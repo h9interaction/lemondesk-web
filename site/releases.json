@@ -1,5 +1,113 @@
 [
   {
+    "version": "2.3.11",
+    "date": "2026-12-01",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.11/LemonDesk-2.3.11.dmg",
+    "notes": {
+      "ko": [
+        "켜 두기만 해도 과수원이 자라요. 견습 도담이 장에 다녀오며 창고를 팔고 새 나무를 사 와요. 직접 팔면 제값을 받아 더 빨리 커요. 새 과수원은 처음부터, 쓰던 과수원은 일꾼 칸의 '알아서 키우기'를 켜면 돼요",
+        "나이테가 생겼어요. 수확이 쌓일수록 끝없이 늘고, 띠의 깃발에 별·색·문양으로 보여요. 도감에는 종류별 숙련 별이 붙어요",
+        "과수원 펼쳐 보기: 띠에 다 안 보이는 큰 과수원을 언덕 숲처럼 펼쳐 볼 수 있어요",
+        "창고가 레벨에 따라 커지고, 다 커진 뒤에는 장식이 하나씩 늘어요",
+        "조작이 쉬워졌어요. 메뉴바의 레몬을 누르면 바로 관리 창이 열리고(메뉴는 오른쪽 버튼), 어느 앱에서든 단축키로 열 수 있어요. 띠의 빈 곳을 눌러도 열려요",
+        "관리 창을 열면 자리 비운 동안 달라진 것을 한 줄로 알려 줘요. 처음 시작한 분께는 처음 할 일을 보여 줘요"
+      ],
+      "en": [
+        "Your orchard now grows just by staying open. Apprentice Dodam goes to market, sells the crate, and brings back new trees. Selling by hand gets full price and grows faster. New orchards start with it; in an existing orchard, turn on Grow on its own in Workers",
+        "Tree Rings are here. They keep adding up as harvests pile up, and the flag on the strip shows them as stars, colors, and emblems. The collection now shows mastery stars for each tree kind",
+        "Unfold Orchard: spread an orchard too wide for the strip into a hillside forest",
+        "The crate grows with its level, and once it is full-size, each level adds a decoration",
+        "Easier controls. Click the menu bar lemon to open the manage window right away (right-click for the menu), or use a shortcut from any app. Clicking an empty spot on the strip opens it too",
+        "Opening the manage window now tells you in one line what changed while you were away. New players get a short list of first things to do"
+      ],
+      "ja": [
+        "開いておくだけで果樹園が育つようになりました。見習いドダムが市場へ出かけ、倉庫を売って新しい木を買ってきます。自分で売れば定価で売れて、もっと早く育ちます。新しい果樹園は最初から、今の果樹園は働き手の「おまかせで育てる」をオンにしてください",
+        "年輪ができました。収穫が積み重なるほど限りなく増え、帯の旗に星・色・紋章で表示されます。図鑑には種類ごとの熟練の星がつきます",
+        "果樹園を広げて見る：帯に収まりきらない大きな果樹園を、丘の森のように広げて見られます",
+        "倉庫がレベルに合わせて大きくなり、大きくなりきった後は飾りがひとつずつ増えます",
+        "操作がかんたんになりました。メニューバーのレモンをクリックするとすぐ管理ウィンドウが開き（メニューは右クリック）、どのアプリからでもショートカットで開けます。帯の空いているところをクリックしても開きます",
+        "管理ウィンドウを開くと、留守の間に変わったことを一行でお知らせします。始めたばかりの方には最初にやることを表示します"
+      ],
+      "zh-Hans": [
+        "只要开着，果园就会自己长大。学徒多丹会去集市卖掉仓库里的收成，再把新树买回来。自己动手卖能卖原价，长得更快。新果园一开始就有，原来的果园在帮工页打开“自动打理”即可",
+        "新增年轮。收成越攒越多，年轮会一直增加，长条上的旗子用星星、颜色和纹样来显示。图鉴里每种树也有熟练星",
+        "展开果园：长条放不下的大果园，可以像山坡树林一样展开来看",
+        "仓库会随等级变大，长到最大之后每升一级多一件装饰",
+        "操作更方便了。点菜单栏的柠檬直接打开管理窗口（右键是菜单），在任何应用里都能用快捷键打开。点长条的空白处也能打开",
+        "打开管理窗口时，会用一行告诉你离开期间的变化。刚开始的玩家还能看到入门要做的事"
+      ],
+      "zh-Hant": [
+        "只要開著，果園就會自己長大。學徒多丹會去市集賣掉倉庫裡的收成，再把新樹買回來。自己動手賣能賣原價，長得更快。新果園一開始就有，原來的果園在幫工頁打開「自動打理」即可",
+        "新增年輪。收成越攢越多，年輪會一直增加，長條上的旗子用星星、顏色和紋樣來顯示。圖鑑裡每種樹也有熟練星",
+        "展開果園：長條放不下的大果園，可以像山坡樹林一樣展開來看",
+        "倉庫會隨等級變大，長到最大之後每升一級多一件裝飾",
+        "操作更方便了。點選單列的檸檬直接打開管理視窗（右鍵是選單），在任何 App 裡都能用快速鍵打開。點長條的空白處也能打開",
+        "打開管理視窗時，會用一行告訴你離開期間的變化。剛開始的玩家還能看到入門要做的事"
+      ]
+    },
+    "shots": [
+      {
+        "src": "updates/2.3.11/unfold.webp",
+        "dark": "updates/2.3.11/unfold-dark.webp",
+        "w": 2000,
+        "h": 470,
+        "title": {
+          "ko": "과수원 펼쳐 보기",
+          "en": "Unfold Orchard",
+          "ja": "果樹園を広げて見る",
+          "zh-Hans": "展开果园",
+          "zh-Hant": "展開果園"
+        },
+        "text": {
+          "ko": "띠에 다 안 보이는 과수원이 멀리까지 이어진 밭으로 펼쳐져요.",
+          "en": "An orchard too wide for the strip spreads out into rows that fade into the distance.",
+          "ja": "帯に収まりきらない果樹園が、遠くまで続く畑のように広がります。",
+          "zh-Hans": "长条放不下的果园，会展开成一直延伸到远处的果林。",
+          "zh-Hant": "長條放不下的果園，會展開成一直延伸到遠處的果林。"
+        }
+      },
+      {
+        "src": "updates/2.3.11/grow.webp",
+        "dark": "updates/2.3.11/grow-dark.webp",
+        "w": 1498,
+        "h": 1794,
+        "title": {
+          "ko": "켜 두기만 해도 자라요",
+          "en": "It grows while it's open",
+          "ja": "開いておくだけで育ちます",
+          "zh-Hans": "开着就会长大",
+          "zh-Hant": "開著就會長大"
+        },
+        "text": {
+          "ko": "견습 도담이 팔고 사 온 것을, 창을 열면 한 줄로 알려 줘요.",
+          "en": "Open the window to see in one line what Apprentice Dodam sold and bought.",
+          "ja": "見習いドダムが売り買いしたことを、ウィンドウを開くと一行でお知らせします。",
+          "zh-Hans": "打开窗口，就能用一行看到学徒多丹卖了什么、买了什么。",
+          "zh-Hant": "打開視窗，就能用一行看到學徒多丹賣了什麼、買了什麼。"
+        }
+      },
+      {
+        "src": "updates/2.3.11/flag.webp",
+        "w": 1800,
+        "h": 400,
+        "title": {
+          "ko": "나이테 깃발과 커지는 창고",
+          "en": "The Tree Rings flag and a growing crate",
+          "ja": "年輪の旗と大きくなる倉庫",
+          "zh-Hans": "年轮旗与变大的仓库",
+          "zh-Hant": "年輪旗與變大的倉庫"
+        },
+        "text": {
+          "ko": "수확이 쌓일수록 깃발의 별과 색이 바뀌고, 창고는 레벨에 따라 커져요.",
+          "en": "As harvests pile up the flag changes its stars and colors, and the crate grows with its level.",
+          "ja": "収穫が積み重なるほど旗の星と色が変わり、倉庫はレベルに合わせて大きくなります。",
+          "zh-Hans": "收成越多，旗子的星星和颜色就会变化，仓库也会随等级变大。",
+          "zh-Hant": "收成越多，旗子的星星和顏色就會變化，倉庫也會隨等級變大。"
+        }
+      }
+    ]
+  },
+  {
     "version": "2.3.10",
     "date": "2026-11-30",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.10/LemonDesk-2.3.10.dmg",

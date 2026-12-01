@@ -1,5 +1,27 @@
 [
   {
+    "version": "2.3.14",
+    "date": "2026-12-01",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.14/LemonDesk-2.3.14.dmg",
+    "notes": {
+      "ko": [
+        "바닷가와 목장 화면 맨 위 그림을 새로 그렸어요. 바닷가 일꾼이 물속이 아니라 잔교와 배 위에서 일하고, 띠에서 보는 잔교·부표·가두리 모습과 같아졌어요. 목장에는 레몬 나무 대신 그늘나무가 서 있어요"
+      ],
+      "en": [
+        "Redrew the picture at the top of the Seaside and Ranch screens. Seaside workers now work on the pier and in the boat instead of under the water, and the pier, floats and fish cage match what you see on the strip. The Ranch has shade trees instead of lemon trees"
+      ],
+      "ja": [
+        "海辺と牧場の画面いちばん上の絵を描き直しました。海辺の働き手が水の中ではなく桟橋と舟の上で働き、帯で見る桟橋・浮き・いけすと同じ姿になりました。牧場にはレモンの木の代わりに木陰の木が立っています"
+      ],
+      "zh-Hans": [
+        "重新画了海边和牧场画面最上方的图。海边的帮工不再站在水里，而是在栈桥和小船上干活，栈桥、浮球和网箱也和长条里看到的一样了。牧场里的柠檬树换成了遮阴的大树"
+      ],
+      "zh-Hant": [
+        "重新畫了海邊和牧場畫面最上方的圖。海邊的幫工不再站在水裡，而是在棧橋和小船上工作，棧橋、浮球和網箱也和長條裡看到的一樣了。牧場裡的檸檬樹換成了遮蔭的大樹"
+      ]
+    }
+  },
+  {
     "version": "2.3.13",
     "date": "2026-12-01",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.13/LemonDesk-2.3.13.dmg",

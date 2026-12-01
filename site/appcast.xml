@@ -3,13 +3,13 @@
   <channel>
     <title>Lemon Desk</title>
     <item>
-      <title>2.3.13</title>
-      <pubDate>Tue, 01 Dec 2026 11:19:20 GMT</pubDate>
-      <sparkle:version>70</sparkle:version>
-      <sparkle:shortVersionString>2.3.13</sparkle:shortVersionString>
+      <title>2.3.14</title>
+      <pubDate>Tue, 01 Dec 2026 14:14:57 GMT</pubDate>
+      <sparkle:version>71</sparkle:version>
+      <sparkle:shortVersionString>2.3.14</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.13/header.webp" alt="새로 그린 관리 창 그림" style="max-width:100%;height:auto;border-radius:8px"></p><p><b>새로 그린 관리 창 그림</b><br>관리 창 맨 위 그림이 띠와 같은 도트 그림이 됐어요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>추천이 앞으로 며칠을 실제 규칙대로 미리 돌려 보고, 수입이 정말 느는 것만 권해요. 물때·재해·거두는 시간·창고와 보관함이 차는 것까지 따져서, 잘 자라던 칸을 손해 보며 바꾸라고 하지 않아요. 텃밭·목장·바닷가·과수원 공방 모두 같아요</li><li>레몬 과수원 추천도 사도 수입이 늘지 않는 일꾼·나무는 건너뛰어요</li><li>추천 아래 &#x27;본전&#x27; 시간이 추천과 같은 계산으로 나와요</li><li>치어를 기르는 칸을 다른 것으로 바꾸라고 권하던 문제를 고쳤어요</li><li>관리 창 맨 위 그림을 띠와 같은 도트 그림으로 새로 그렸어요(과수원·텃밭·목장·바닷가)</li><li>영어 문구를 더 자연스럽게 다듬었어요</li><li>안내서를 더 읽기 쉽게 정리하고, 텃밭·목장·바닷가 띠 그림의 가장자리와 배치를 다듬었어요</li></ul><ul><li>Suggestions now play the next few days forward by the real rules and only recommend what actually earns more. Tides, disasters, harvest time, and a full crate or keep box are all taken into account, so you are no longer told to swap out a plot at a loss. This applies to the Field, Ranch, Seaside and Orchard Workshop alike</li><li>Lemon orchard suggestions also skip workers and trees that would not raise your income</li><li>The payback time under a suggestion now comes from the same calculation as the suggestion</li><li>Fixed suggestions telling you to replace a plot where you are raising fry</li><li>The pictures at the top of the manage window are redrawn as pixel art that matches the strip (Orchard, Field, Ranch and Seaside)</li><li>Polished the English text throughout the game</li><li>The Guide is easier to read, and the Field, Ranch and Seaside strips have cleaner edges and less repetitive layouts</li></ul>]]></description>
-      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.13/LemonDesk-2.3.13.dmg" type="application/octet-stream" sparkle:edSignature="ZTpoPJpZXp7z6j6AadkHWivSS62JjfbpXmRNnpDr3RjLvWo4Eqf5Xw0+5Ko0sW8lxFG6GZdtLBLPBsGVAp+uBA==" length="37298656"/>
+      <description><![CDATA[<ul><li>바닷가와 목장 화면 맨 위 그림을 새로 그렸어요. 바닷가 일꾼이 물속이 아니라 잔교와 배 위에서 일하고, 띠에서 보는 잔교·부표·가두리 모습과 같아졌어요. 목장에는 레몬 나무 대신 그늘나무가 서 있어요</li></ul><ul><li>Redrew the picture at the top of the Seaside and Ranch screens. Seaside workers now work on the pier and in the boat instead of under the water, and the pier, floats and fish cage match what you see on the strip. The Ranch has shade trees instead of lemon trees</li></ul>]]></description>
+      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.14/LemonDesk-2.3.14.dmg" type="application/octet-stream" sparkle:edSignature="ZaoFAHDm8VHQKYl4WLzr+YXUsG1h+5SLVK+qFtFaNl+A90s9hvaJQxfyiyqv+j5gdUh+Jd4z5V0kvfX4jYQeAQ==" length="37326701"/>
     </item>
   </channel>
 </rss>

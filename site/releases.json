@@ -1,5 +1,79 @@
 [
   {
+    "version": "2.3.13",
+    "date": "2026-12-01",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.13/LemonDesk-2.3.13.dmg",
+    "notes": {
+      "ko": [
+        "추천이 앞으로 며칠을 실제 규칙대로 미리 돌려 보고, 수입이 정말 느는 것만 권해요. 물때·재해·거두는 시간·창고와 보관함이 차는 것까지 따져서, 잘 자라던 칸을 손해 보며 바꾸라고 하지 않아요. 텃밭·목장·바닷가·과수원 공방 모두 같아요",
+        "레몬 과수원 추천도 사도 수입이 늘지 않는 일꾼·나무는 건너뛰어요",
+        "추천 아래 '본전' 시간이 추천과 같은 계산으로 나와요",
+        "치어를 기르는 칸을 다른 것으로 바꾸라고 권하던 문제를 고쳤어요",
+        "관리 창 맨 위 그림을 띠와 같은 도트 그림으로 새로 그렸어요(과수원·텃밭·목장·바닷가)",
+        "영어 문구를 더 자연스럽게 다듬었어요",
+        "안내서를 더 읽기 쉽게 정리하고, 텃밭·목장·바닷가 띠 그림의 가장자리와 배치를 다듬었어요"
+      ],
+      "en": [
+        "Suggestions now play the next few days forward by the real rules and only recommend what actually earns more. Tides, disasters, harvest time, and a full crate or keep box are all taken into account, so you are no longer told to swap out a plot at a loss. This applies to the Field, Ranch, Seaside and Orchard Workshop alike",
+        "Lemon orchard suggestions also skip workers and trees that would not raise your income",
+        "The payback time under a suggestion now comes from the same calculation as the suggestion",
+        "Fixed suggestions telling you to replace a plot where you are raising fry",
+        "The pictures at the top of the manage window are redrawn as pixel art that matches the strip (Orchard, Field, Ranch and Seaside)",
+        "Polished the English text throughout the game",
+        "The Guide is easier to read, and the Field, Ranch and Seaside strips have cleaner edges and less repetitive layouts"
+      ],
+      "ja": [
+        "おすすめが、これから数日を実際のルールどおりに先に回してみて、本当に収入が増えるものだけをすすめるようになりました。潮・災害・収穫にかかる時間・倉庫と保管箱がいっぱいになることまで見るので、よく育っているマスを損してまで替えるようにはすすめません。畑・牧場・海辺・果樹園工房のどれも同じです",
+        "レモン果樹園のおすすめも、買っても収入が増えない働き手・木は飛ばします",
+        "おすすめの下の「元が取れる」時間が、おすすめと同じ計算で出ます",
+        "稚魚を育てているマスを別のものに替えるようすすめていた問題を直しました",
+        "管理ウィンドウ上部の絵を、帯と同じドット絵で描き直しました(果樹園・菜園・牧場・海辺)",
+        "英語の文章をより自然に整えました",
+        "ガイドを読みやすく整え、菜園・牧場・海辺の帯の絵の縁と配置を整えました"
+      ],
+      "zh-Hans": [
+        "推荐会先按真实规则把接下来几天跑一遍，只推荐真的能多赚的东西。潮汐、灾害、收获要花的时间、仓库和保管箱装满都会算进去，不会再让你亏着把长得好好的格子换掉。菜园、牧场、海边、果园工坊都一样",
+        "柠檬果园的推荐也会跳过买了也不增加收入的帮工和树",
+        "推荐下面的“回本”时间现在和推荐用的是同一种算法",
+        "修复了推荐你把养鱼苗的格子换成别的东西的问题",
+        "管理窗口顶部的图片重新绘制成与长条一致的像素画(果园、菜园、牧场、海边)",
+        "润色了英文文本",
+        "指南更易读了，菜园、牧场、海边长条的图片边缘和布局也更精致"
+      ],
+      "zh-Hant": [
+        "推薦會先按真實規則把接下來幾天跑一遍，只推薦真的能多賺的東西。潮汐、災害、收成要花的時間、倉庫和保管箱裝滿都會算進去，不會再讓你虧著把長得好好的格子換掉。菜園、牧場、海邊、果園工坊都一樣",
+        "檸檬果園的推薦也會跳過買了也不增加收入的幫工和樹",
+        "推薦下面的「回本」時間現在和推薦用的是同一種算法",
+        "修正了推薦你把養魚苗的格子換成別的東西的問題",
+        "管理視窗頂部的圖片重新繪製成與長條一致的像素畫(果園、菜園、牧場、海邊)",
+        "潤飾了英文文字",
+        "指南更易讀了，菜園、牧場、海邊長條的圖片邊緣和佈局也更精緻"
+      ]
+    },
+    "shots": [
+      {
+        "src": "updates/2.3.13/header.webp",
+        "dark": "updates/2.3.13/header-dark.webp",
+        "w": 1498,
+        "h": 460,
+        "title": {
+          "ko": "새로 그린 관리 창 그림",
+          "en": "Redrawn manage window art",
+          "ja": "描き直した管理ウィンドウの絵",
+          "zh-Hans": "重绘的管理窗口图片",
+          "zh-Hant": "重繪的管理視窗圖片"
+        },
+        "text": {
+          "ko": "관리 창 맨 위 그림이 띠와 같은 도트 그림이 됐어요.",
+          "en": "The picture at the top of the manage window now matches the pixel art of the strip.",
+          "ja": "管理ウィンドウ上部の絵が、帯と同じドット絵になりました。",
+          "zh-Hans": "管理窗口顶部的图片换成了与长条一致的像素画。",
+          "zh-Hant": "管理視窗頂部的圖片換成了與長條一致的像素畫。"
+        }
+      }
+    ]
+  },
+  {
     "version": "2.3.12",
     "date": "2026-12-01",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.12/LemonDesk-2.3.12.dmg",

@@ -35,7 +35,7 @@ self.LD_T = H => { const {fmt, dur, roleName} = H; return {
     clearing: s => `開墾中 · ${s > 0 ? `残り${dur(s)}` : 'もうすぐ終わります'}`,
     seedling: k => `先輩から届いた${k}の苗木があります。植えるのはMacでします。`,
     guide: 'ガイド', guideSub: 'これは何か、どうするといいかをここで探せます', guideOpen: '開く', guideQ: t => `${t}: ガイドを見る`, guideToc: '目次',
-    guideWhat: 'これは何?', guideWhy: 'なぜやるの', guideHow: 'こうするといいですよ', guidePrev: '前へ', guideNext: '次へ', close: '閉じる',
+    guideHow: 'こうするといいですよ', guidePrev: '前へ', guideNext: '次へ', close: '閉じる',
     guideFail: 'ガイドを読み込めませんでした。しばらくしてからもう一度開いてください。',
     tip: {buy: h => `元が取れるまで約${h}時間`, buyDays: d => `元が取れるまで約${d}日`,
       insure: '災害保険がありません', insureNote: '災害の季節の前に入っておけば、失った分が戻ってきます。', toCoop: '組合で見る',

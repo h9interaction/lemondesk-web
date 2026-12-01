@@ -18,9 +18,9 @@
 <meta name="theme-color" content="#1A1D12" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../icon.png?v=2">
 <link rel="icon" href="sprites/icon-64.png">
-<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2020" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2021" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2020) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2021) format("woff2"); font-display: swap; }
   /* 일·중: 갈무리에 없는 가나·한자는 Fusion Pixel 12px(SIL OFL 1.1, Ark Pixel 바탕, 언어별 글자 모양). 그 언어 페이지에서만 받는다(scripts/m-font.py) */
   @font-face { font-family: "PixJA"; src: url(fonts/fusion-ja.woff2?v=2020) format("woff2"); font-display: swap; }
   @font-face { font-family: "PixSC"; src: url(fonts/fusion-zh-hans.woff2?v=2020) format("woff2"); font-display: swap; }
@@ -270,8 +270,10 @@
   .gch + .seg { margin-top: 4px; }
   .seg + .gch { margin-top: 14px; }
   .gshot { display: block; width: 100%; height: auto; border: 2px solid #C9A56B; }
-  .gbox b { display: block; font-size: 15px; }
-  .gbox p { margin: 2px 0 0; }
+  .gp { margin: 0; }
+  .gtip { padding: 10px 12px; border: 2px dashed #C9A56B; font-size: 14px; }
+  .gtip b { display: block; font-size: 12px; color: var(--page-soft); }
+  .gtip p { margin: 2px 0 0; }
   #plots.gform > b.px { display: block; margin-top: 14px; }
   .tip { margin-top: 8px; }
   .tip > p { margin: 0; }
@@ -423,7 +425,7 @@
 <script src="motion.js?v=1150"></script>
 <script src="farm.js?v=2017"></script>
 <script>
-const V = '?v=2020'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
+const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
 // 언어(docs/research/steam-growth.md '확정: 아시아 언어'): 기기 언어 순서대로 ko·en·ja·zh-Hans·zh-Hant 중 처음 맞는 것, 없으면 en.
 // 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js, 빠진 열쇠는 영어)를 먼저 받는다. 게시판(site/brag)도 같은 판정
 ((main) => {
@@ -475,7 +477,7 @@ const V = '?v=2020'; // 그림·문구 표를 다시 만들면 올린다(브라�
     clearing: s => `Clearing land · ${s > 0 ? `${dur(s)} left` : 'almost done'}`,
     seedling: k => `A senior sent you a ${k} sapling. Plant it on your Mac.`,
     guide: 'Guide', guideSub: 'What everything is and how to make the most of it', guideOpen: 'Open', guideQ: t => `${t}: open the guide`, guideToc: 'Contents',
-    guideWhat: 'What is it?', guideWhy: 'Why do it?', guideHow: 'Good to know', guidePrev: 'Previous', guideNext: 'Next', close: 'Close',
+    guideHow: 'Tips', guidePrev: 'Previous', guideNext: 'Next', close: 'Close',
     guideFail: "Couldn't load the guide. Try again in a moment.",
     tip: {buy: h => `Pays for itself in about ${h} h`, buyDays: d => `Pays for itself in about ${d} ${d === 1 ? 'day' : 'days'}`,
       insure: 'No disaster insurance', insureNote: 'Get it before disaster season and you get back what you lose.', toCoop: 'See the co-op',
@@ -722,7 +724,7 @@ const V = '?v=2020'; // 그림·문구 표를 다시 만들면 올린다(브라�
     clearing: s => `개간 중 · ${s > 0 ? `${dur(s)} 남음` : '곧 끝나요'}`,
     seedling: k => `선배가 보낸 ${k} 묘목이 있어요. 심기는 Mac에서 해요.`,
     guide: '안내서', guideSub: '이게 뭔지, 어떻게 하면 좋은지 여기서 찾아요', guideOpen: '열기', guideQ: t => `${t}: 안내서 보기`, guideToc: '목차',
-    guideWhat: '이게 뭐예요', guideWhy: '왜 해요', guideHow: '이렇게 하면 좋아요', guidePrev: '이전', guideNext: '다음', close: '닫기',
+    guideHow: '이렇게 하면 좋아요', guidePrev: '이전', guideNext: '다음', close: '닫기',
     guideFail: '안내서를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.',
     tip: {buy: h => `본전까지 약 ${h}시간`, buyDays: d => `본전까지 약 ${d}일`,
       insure: '재해 보험이 없어요', insureNote: '재해 철 전에 들어 두면 잃은 만큼 돌려받아요.', toCoop: '조합에서 보기',
@@ -2514,9 +2516,9 @@ const V = '?v=2020'; // 그림·문구 표를 다시 만들면 올린다(브라�
   const ask = (title, msg, ok, cmd) => sheet(title, () => [...[].concat(msg || []).map(m => el('p', '', m)), row(act(ok, () => { closeSheet(); send(cmd); }))]);
 
   // ── 2.3.4 안내서(docs/research/guide-2.3.4.md 확정): guide.json(맥 LemonDesk/Guide.json 복사본, scripts/guide-export.py)은 처음 열 때 받는다.
-  // 시트 안에서 목차(장 → 절) → 절(그림 · 이게 뭐예요 · 왜 해요 · 이렇게 하면 좋아요). 열쇠 '<장>' 또는 '<장>.<절>', 없는 절이면 그 장 처음, 없는 장이면 목차
+  // 시트 안에서 목차(장 → 절) → 절(그림 · 본문 두 문단 · 있으면 팁 상자). 열쇠 '<장>' 또는 '<장>.<절>', 없는 절이면 그 장 처음, 없는 장이면 목차
   let guideP = null;
-  const tx = o => o == null ? '' : typeof o === 'string' ? o : o[LANG] || (en && o.en) || o.ko || '';
+  const tx = o => o == null ? '' : typeof o === 'string' ? o : o[LANG] ?? (en ? o.en : null) ?? o.ko ?? ''; // 빈 글('')은 그 언어에서 일부러 비운 것(한국어로 넘어가지 않는다)
   const sbtn = (label, fn, off) => { const b = el('button', '', label); b.type = 'button'; b.disabled = !!off; b.onclick = fn; return b; };
   const segOf = (cls, ...bs) => { const g = el('div', cls); g.append(...bs); return g; };
   function openGuide(key) {
@@ -2539,7 +2541,8 @@ const V = '?v=2020'; // 그림·문구 표를 다시 만들면 올린다(브라�
       const [i, j] = at, c = chs[i], x = c.sections[j], n = flat.findIndex(([a, b]) => a === i && b === j);
       $('sheet-title').textContent = tx(c.title);
       return [segOf('seg', sbtn(`‹ ${T.guideToc}`, () => go(null))), el('b', 'px', tx(x.title)), x.image && shot(x.image),
-        ...[['what', T.guideWhat], ['why', T.guideWhy], ['how', T.guideHow]].filter(([k]) => tx(x[k])).map(([k, h]) => { const d = el('div', 'gbox'); d.append(el('b', 'px', h), el('p', '', tx(x[k]))); return d; }),
+        ...['what', 'why'].filter(k => tx(x[k])).map(k => el('p', 'gp', tx(x[k]))), // 2.3.13 세 머리 틀 대신 본문 두 문단 + 있으면 작은 팁 상자(맥 GuideView)
+        tx(x.how) && (() => { const d = el('div', 'gtip'); d.append(el('b', '', T.guideHow), el('p', '', tx(x.how))); return d; })(),
         segOf('seg', sbtn(`‹ ${T.guidePrev}`, () => go(flat[n - 1]), n <= 0), sbtn(`${T.guideNext} ›`, () => go(flat[n + 1]), n >= flat.length - 1))];
     });
   }

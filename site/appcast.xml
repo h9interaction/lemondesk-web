@@ -3,13 +3,13 @@
   <channel>
     <title>Lemon Desk</title>
     <item>
-      <title>2.3.12</title>
-      <pubDate>Mon, 30 Nov 2026 18:19:04 GMT</pubDate>
-      <sparkle:version>69</sparkle:version>
-      <sparkle:shortVersionString>2.3.12</sparkle:shortVersionString>
+      <title>2.3.13</title>
+      <pubDate>Tue, 01 Dec 2026 11:19:20 GMT</pubDate>
+      <sparkle:version>70</sparkle:version>
+      <sparkle:shortVersionString>2.3.13</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li>직군을 다시 고르면 주 직군과 부 직군 띠만 남아요. 빠지는 띠에 들인 해금·심은 값과 남은 보험은 조합 코인으로, 창고 물건은 재료 선반으로 돌려받아요. 창고 레벨과 기록은 남아서 다시 고르면 돌아와요. 예전에 다시 고르고 쉬던 띠도 같은 방법으로 정리돼요</li><li>관리 창이 다른 데스크톱에 있으면 메뉴바의 레몬을 눌러도 안 보이던 문제를 고쳤어요</li><li>계절이 바뀔 무렵 흉작이 &#x27;보험 없음&#x27; 알림으로 뜨던 문제를 고쳤어요(흉작은 보험이 아니라 다른 것을 심어 피해요)</li></ul><ul><li>When you rechoose your career, only your main and side career strips remain. What you spent unlocking and planting on a strip you leave, plus any insurance left on it, comes back as co-op coins, and its crate goes to the ingredient shelf. Its crate level and records stay, so it comes back if you pick it again. Strips left resting by an earlier rechoose are tidied up the same way</li><li>Fixed the manage window not showing when you clicked the menu bar lemon while it was on another desktop</li><li>Fixed poor harvests showing up as &#x27;not insured&#x27; alerts around the change of season (insurance doesn&#x27;t cover poor harvests; plant something else instead)</li></ul>]]></description>
-      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.12/LemonDesk-2.3.12.dmg" type="application/octet-stream" sparkle:edSignature="QfTs3on8KXRVO6CUYo+CUtVgV9TijqgtV+6+Z8h1LylBSVHTvyuqzDMukX8HqvGB8arOytG2m6KvNXqZb/W1BQ==" length="42770653"/>
+      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.13/header.webp" alt="새로 그린 관리 창 그림" style="max-width:100%;height:auto;border-radius:8px"></p><p><b>새로 그린 관리 창 그림</b><br>관리 창 맨 위 그림이 띠와 같은 도트 그림이 됐어요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>추천이 앞으로 며칠을 실제 규칙대로 미리 돌려 보고, 수입이 정말 느는 것만 권해요. 물때·재해·거두는 시간·창고와 보관함이 차는 것까지 따져서, 잘 자라던 칸을 손해 보며 바꾸라고 하지 않아요. 텃밭·목장·바닷가·과수원 공방 모두 같아요</li><li>레몬 과수원 추천도 사도 수입이 늘지 않는 일꾼·나무는 건너뛰어요</li><li>추천 아래 &#x27;본전&#x27; 시간이 추천과 같은 계산으로 나와요</li><li>치어를 기르는 칸을 다른 것으로 바꾸라고 권하던 문제를 고쳤어요</li><li>관리 창 맨 위 그림을 띠와 같은 도트 그림으로 새로 그렸어요(과수원·텃밭·목장·바닷가)</li><li>영어 문구를 더 자연스럽게 다듬었어요</li><li>안내서를 더 읽기 쉽게 정리하고, 텃밭·목장·바닷가 띠 그림의 가장자리와 배치를 다듬었어요</li></ul><ul><li>Suggestions now play the next few days forward by the real rules and only recommend what actually earns more. Tides, disasters, harvest time, and a full crate or keep box are all taken into account, so you are no longer told to swap out a plot at a loss. This applies to the Field, Ranch, Seaside and Orchard Workshop alike</li><li>Lemon orchard suggestions also skip workers and trees that would not raise your income</li><li>The payback time under a suggestion now comes from the same calculation as the suggestion</li><li>Fixed suggestions telling you to replace a plot where you are raising fry</li><li>The pictures at the top of the manage window are redrawn as pixel art that matches the strip (Orchard, Field, Ranch and Seaside)</li><li>Polished the English text throughout the game</li><li>The Guide is easier to read, and the Field, Ranch and Seaside strips have cleaner edges and less repetitive layouts</li></ul>]]></description>
+      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.13/LemonDesk-2.3.13.dmg" type="application/octet-stream" sparkle:edSignature="ZTpoPJpZXp7z6j6AadkHWivSS62JjfbpXmRNnpDr3RjLvWo4Eqf5Xw0+5Ko0sW8lxFG6GZdtLBLPBsGVAp+uBA==" length="37298656"/>
     </item>
   </channel>
 </rss>

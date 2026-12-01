@@ -35,7 +35,7 @@ self.LD_T = H => { const {fmt, dur, roleName} = H; return {
   clearing: s => `開荒中 · ${s > 0 ? `還剩${dur(s)}` : '快好了'}`,
   seedling: k => `有前輩送的${k}樹苗，請在 Mac 上種下。`,
   guide: '指南', guideSub: '這是什麼、怎麼玩更好，都在這裡找', guideOpen: '開啟', guideQ: t => `${t}：查看指南`, guideToc: '目錄',
-  guideWhat: '這是什麼', guideWhy: '為什麼要做', guideHow: '這樣做更好', guidePrev: '上一步', guideNext: '下一步', close: '關閉',
+  guideHow: '這樣做更好', guidePrev: '上一步', guideNext: '下一步', close: '關閉',
   guideFail: '沒能載入指南，請稍後再開。',
   tip: {buy: h => `約${h}小時回本`, buyDays: d => `約${d}天回本`,
     insure: '沒有災害險', insureNote: '在災害季前投保，損失多少就賠多少。', toCoop: '在合作社查看',

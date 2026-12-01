@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lemon Desk 자랑 게시판">
 <meta property="og:description" content="서로 키운 레몬 과수원을 구경하고 별을 주는 곳.">
-<meta property="og:image" content="https://lemongrove.club/lemondesk/og.jpg?v=1">
+<meta property="og:image" content="https://lemongrove.club/lemondesk/og.jpg?v=3">
 <link rel="icon" href="../icon.png?v=2">
 <style>
   :root {
@@ -301,7 +301,7 @@
     const home = document.querySelector('.foot a[data-t="home"]');
     if (home) { home.nextSibling?.remove(); home.remove(); } // 뒤의 ' · ' 도
   }
-const MV = '?v=2018'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 꼬리표(폰 V 와 같이 올린다)
+const MV = '?v=2019'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 꼬리표(폰 V 와 같이 올린다)
 // 언어: 폰 페이지(site/m/index.html)와 같은 판정. 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js)를 먼저 받는다
 ((main) => {
   const lang = (() => { for (const l of navigator.languages || [navigator.language || '']) { const s = l.toLowerCase(); if (/^(ko|en|ja)\b/.test(s)) return s.slice(0, 2); if (/^zh\b/.test(s)) return /hant|-(tw|hk|mo)\b/.test(s) ? 'zh-Hant' : 'zh-Hans'; } return 'en'; })();
@@ -513,6 +513,10 @@ const MV = '?v=2018'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     if (!looks.has(key)) looks.set(key, load(url).then(im => recolor(im, colors, dye, g)).catch(() => url));
     return looks.get(key);
   }
+  // 직군 띠 그림은 페이지를 열자마자 받아 둔다: farm.js 는 띠가 화면에 들어온 뒤 그 띠 그림(160장쯤)을 다 받고서야 장면을 지어, 처음엔 하늘만 잠깐 비어 보였다.
+  // 같은 art·load 캐시를 쓰므로 farm.js prepare 는 받아 둔 것으로 바로 끝난다
+  idxReady.then(() => idx && fetch(MS + 'farm.json' + MV).then(r => r.json())
+    .then(f => ['common', 'ranch', 'sea', 'field'].forEach(g => (f.groups[g] || []).forEach(n => art(n).catch(() => {}))))).catch(() => {});
   const frames = name => idx[name] ? idx[name][2] : 0;
   /** 그림(시트)을 요소에 건다. clip 이 있으면 프레임을 넘긴다(폰 show 와 같다). 동작 줄이기면 첫 프레임에 멈춘다 */
   function show(e, name, {clip = null, once = false, frame = 0, offset = 0, dye = null, theme = '', center = true} = {}) {

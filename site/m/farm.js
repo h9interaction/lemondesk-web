@@ -379,6 +379,10 @@
       });
     }
 
+    // 2.3.13 되풀이 깨기: 순번 n 마다 정해진 변형(좌우 뒤집기·조금 옮기기, 그릴 때 무작위 없음). 맥 FarmScene.vary·윈도우 SceneFarm.Vary 와 같은 표
+    const vary = n => { const k = n % 5; return {mirror: k === 1 || k === 2 || k === 4, dx: [0, 1.5, -1, 1, -1.5][k], dy: [0, -1, 0.5, -0.5, -1][k]}; };
+    const mirror = (l, on) => { if (l && on) { l.el.style.transform = 'scaleX(-1)'; l.flip = true; } return l; };
+
     // ── 목장: 언덕·울타리·건초 마당, 칸마다 우리 하나 ──
     function ranch() {
       tile('farm-ranch-far-0', 18, 0.5); tile('farm-ranch-hills-0', 13, 1); tile('farm-ranch-ground-0', 0, 2);
@@ -386,13 +390,18 @@
       prop('farm-ranch-haystack-0', 22, 7, 4); prop('farm-ranch-crate-0', 46, 3, 9); storeX = 46;
       const stage = Math.min(Math.max(st.stage, 1), 5);
       if (stage >= 3) prop('farm-ranch-windmill-0', 40, 10, 2.5);
-      for (let i = 1; i < st.pens.length; i += 2) { prop('farm-ranch-tree-0', penX(i + 1) - 2, 10, 2.5); restSpots.push(penX(i + 1) - 2); }
+      for (let i = 1; i < st.pens.length; i += 2) { // 2.3.13 나무마다 뒤집기·자리·키 조금씩
+        const v = vary(i >> 1), x = penX(i + 1) - 2 + v.dx;
+        mirror(prop('farm-ranch-tree-0', x, 10 + v.dy, 2.5), v.mirror); restSpots.push(x);
+      }
+      const houses = new Map(); // 2.3.13 같은 우리 집이 또 나오면 순번대로 뒤집는다
+      const house = (name, x) => { const n = houses.get(name) || 0; houses.set(name, n + 1); return mirror(prop(name, x, 6, 5), vary(n).mirror); };
       let mother = null;
       st.pens.forEach((kind, i) => {
         const x0 = penX(i), x1 = x0 + PEN_W;
         switch (kind) {
           case 'chicken':
-            eave(prop('farm-ranch-coop-0', x0 + 22, 6, 5), 0.53);
+            eave(house('farm-ranch-coop-0', x0 + 22), 0.53);
             if (i === 0) prop('farm-ranch-trough-0', x0 + 52, 6, 6);
             for (let k = 0; k < 2; k++) {
               const c = add(new Critter('farm-ranch-chicken', x0 + 34 + k * 18, [4, 2.5][k], [x0 + 30, x1 - 4]));
@@ -414,12 +423,12 @@
             later(rnd(0, 2), () => duck(d, kids));
             break;
           }
-          case 'cow': eave(prop('farm-ranch-barn-0', x0 + 26, 6, 5), 0.5); anchors.set(i, animal('farm-ranch-cow', x0 + 52, 2, [x0 + 44, x1 - 6], ACTS.cow)); break;
+          case 'cow': eave(house('farm-ranch-barn-0', x0 + 26), 0.5); anchors.set(i, animal('farm-ranch-cow', x0 + 52, 2, [x0 + 44, x1 - 6], ACTS.cow)); break;
           case 'calf': prop('farm-ranch-haybale-0', x0 + 16, 6, 5); prop('farm-ranch-milkcan-0', x0 + 32, 5, 6); anchors.set(i, animal('farm-ranch-calf', x0 + 50, 2, [x0 + 24, x1 - 6], ACTS.young)); break;
-          case 'sheep': prop('farm-ranch-shelter-0', x0 + 20, 6, 5); prop('farm-ranch-woolbasket-0', x0 + 40, 4, 7); anchors.set(i, animal('farm-ranch-sheep', x0 + 56, 2, [x0 + 50, x1 - 8], ACTS.sheep)); break;
-          case 'lamb': prop('farm-ranch-shelter-0', x0 + 20, 6, 5); anchors.set(i, animal('farm-ranch-lamb', x0 + 50, 2, [x0 + 24, x1 - 6], ACTS.young)); break;
-          case 'pig': prop('farm-ranch-sty-0', x0 + 24, 6, 5); prop('farm-ranch-compost-0', x0 + 62, 6, 5); anchors.set(i, animal('farm-ranch-pig', x0 + 46, 2, [x0 + 36, x1 - 14], ACTS.pig)); break;
-          case 'goose': eave(prop('farm-ranch-goosehouse-0', x0 + 18, 6, 5), 0.6); anchors.set(i, animal('farm-ranch-goose', x0 + 48, 2, [x0 + 34, x1 - 4], ACTS.goose)); break;
+          case 'sheep': house('farm-ranch-shelter-0', x0 + 20); prop('farm-ranch-woolbasket-0', x0 + 40, 4, 7); anchors.set(i, animal('farm-ranch-sheep', x0 + 56, 2, [x0 + 50, x1 - 8], ACTS.sheep)); break;
+          case 'lamb': house('farm-ranch-shelter-0', x0 + 20); anchors.set(i, animal('farm-ranch-lamb', x0 + 50, 2, [x0 + 24, x1 - 6], ACTS.young)); break;
+          case 'pig': house('farm-ranch-sty-0', x0 + 24); prop('farm-ranch-compost-0', x0 + 62, 6, 5); anchors.set(i, animal('farm-ranch-pig', x0 + 46, 2, [x0 + 36, x1 - 14], ACTS.pig)); break;
+          case 'goose': eave(house('farm-ranch-goosehouse-0', x0 + 18), 0.6); anchors.set(i, animal('farm-ranch-goose', x0 + 48, 2, [x0 + 34, x1 - 4], ACTS.goose)); break;
           case 'bee': {
             prop('farm-ranch-flowers-0', x0 + 46, 4, 6); prop('farm-ranch-flowers-0', x0 + 62, 3, 7);
             const hive = prop('farm-ranch-beehive-0', x0 + 24, 5, 5);
@@ -446,13 +455,14 @@
       prop('farm-field-can-0', 60, 3, 9);
       const dry = st.disaster === 'drought';
       const tall = ['farm-field-sunflower-0', 'farm-field-corn-0', 'farm-field-hollyhock-0', 'farm-field-beanteepee-0', 'farm-field-birdpole-0', 'farm-field-pinwheel-0'].filter(exists);
+      let vines = 0; // 2.3.13 덩굴 지지대 순번(나란히 서도 똑같지 않게)
       st.pens.forEach((kind, i) => {
         const x0 = penX(i), bed = wide('farm-field-bed-0', x0 + PEN_W / 2, 3, 4, PEN_W - 6, 14);
         if (!kind) return;
         const g = growth(i);
-        if (['tomato', 'cucumber', 'pepper'].includes(kind)) prop(`farm-field-trellis-${g}`, x0 + PEN_W / 2, 6, 3.5);
+        if (['tomato', 'cucumber', 'pepper'].includes(kind)) { const v = vary(vines++); mirror(prop(`farm-field-trellis-${g}`, x0 + PEN_W / 2 + v.dx, 6, 3.5), v.mirror); }
         else if (g > 0 && tall.length) { const name = tall[i % tall.length], l = prop(name, x0 + PEN_W / 2, 6, 3.5); if (l && name !== 'farm-field-birdpole-0') swaying.push(l); }
-        if (i % 2 === 0) { const l = prop('farm-field-cosmos-0', x0 + 1, 2, 4.6); if (l) swaying.push(l); }
+        if (i % 2 === 0) { const l = prop('farm-field-cosmos-0', x0 + 1 + vary(i >> 1).dx, 2, 4.6); if (l) swaying.push(l); } // 태풍에 기울어 뒤집지 않고 자리만
         if (i === 1) prop('farm-guest-ladybug-0', x0 + 14, 6.5, 6);
         if (i === 3) prop('farm-guest-rabbit-0', x0 + PEN_W - 6, 2, 8);
         const top = (bed ? bed.top : 9) - 4.5;
@@ -498,28 +508,26 @@
         const c = prop(`farm-sea2-coral-${i % 6}`, x, 2, 3.4); if (c && !still && (i % 6 === 3 || i % 6 === 5)) waver(c.el);
         if (i < st.pens.length) { prop(`farm-sea2-bit-${(i * 2) % 6}`, x + 26, 2, 3.5); if (i % 2 === 1) prop(`farm-sea2-bit-${(i * 2 + 1) % 6}`, x + 46, 2, 3.5); }
       }
-      if (!red) for (let x = penX(0) + 60, k = 0; x < right; x += 230, k++) { // 햇살 줄기
-        const b = hang(`farm-sea2-beam-${k % 2}`, x, surface, 2.2);
-        if (b) { b.el.style.opacity = 0.25; if (!still) pulse(b.el, 0.18, 0.38, 5); }
-      }
+      // 2.3.13 반투명 햇살 줄기는 뺐다(ART-DIRECTION: 반투명·매끈한 그라데이션 금지)
       const perches = [];
       st.pens.forEach((kind, i) => {
-        const x0 = penX(i), mid = x0 + PEN_W / 2, g = growth(i);
+        // 2.3.13 칸마다 줄·가두리 묶음을 조금씩 옮겨(가로 ±1.5, 물 높이 ±1) 같은 박자로 줄 서지 않게. 배는 칸 가운데로 가서 일한다
+        const v = vary(i), x0 = penX(i), mid = x0 + PEN_W / 2 + v.dx, sea = surface + v.dy, g = growth(i);
         if (!kind) return;
         const sign = exists(`farm-sea-sign-${kind}`) ? `farm-sea-sign-${kind}` : 'farm-sea-sign-blank';
         if (ROPE.has(kind)) {
-          const rope = hang('farm-sea2-rope-0', mid, surface + 15, 4.9);
+          const rope = hang('farm-sea2-rope-0', mid, sea + 15, 4.9);
           if (rope) { rope.el.style.transform = 'scaleX(-1)'; if (!still) bob(rope.el, 0.5, 2.6); }
           const shell = ['oyster', 'abalone', 'pearl'].includes(kind);
-          if (shell || g > 0) for (const dx of [-12, 12]) { const l = hang(`crop2-${kind}-${shell ? (g === 2 ? 2 : 1) : g}`, mid + dx, surface - 0.5, 4.8); if (l && !still) bob(l.el, 0.5, 2.4); }
-          prop(sign, mid - 24, surface + 2.5, 5.0);
+          if (shell || g > 0) for (const dx of [-12, 12]) { const l = hang(`crop2-${kind}-${shell ? (g === 2 ? 2 : 1) : g}`, mid + dx, sea - 0.5, 4.8); if (l && !still) bob(l.el, 0.5, 2.4); }
+          prop(sign, mid - 24, sea + 2.5, 5.0);
         } else if (kind === 'giftSet') {
-          const l = prop('farm-sea-giftraft-0', mid, surface - 2, 4.6); if (l && !still) bob(l.el, 0.5, 2.8);
+          const l = prop('farm-sea-giftraft-0', mid, sea - 2, 4.6); if (l && !still) bob(l.el, 0.5, 2.8);
         } else if (PEN.has(kind)) {
-          const cage = hang(kind === 'fry' ? 'farm-sea2-nursery-0' : 'farm-sea2-pen-0', mid, surface + 4, 4.5);
+          const cage = mirror(hang(kind === 'fry' ? 'farm-sea2-nursery-0' : 'farm-sea2-pen-0', mid, sea + 4, 4.5), v.mirror);
           if (cage && !still) bob(cage.el, 0.5, 2.8);
-          prop(sign, mid - 26, surface + 1, 5.0);
-          const h = cage ? cage.h : 20, half = (cage ? cage.w : 40) / 2 - 7, cageTop = (cage ? cage.top : surface + 4) - 4, tight = red ? 0.4 : 1;
+          prop(sign, mid - 26, sea + 1, 5.0);
+          const h = cage ? cage.h : 20, half = (cage ? cage.w : 40) / 2 - 7, cageTop = (cage ? cage.top : sea + 4) - 4, tight = red ? 0.4 : 1;
           const sheet = kind === 'fry' ? 'farm-sea2-school' : kind === 'seabream' ? 'farm-sea2-bream' : `farm-sea-${kind}`;
           for (let k = 0; k < (kind === 'fry' ? 1 : 2); k++) {
             const fy = Math.round((cageTop - h * (0.4 + 0.25 * k)) * 2) / 2;
@@ -527,7 +535,7 @@
             later(rnd(0, 1.5), () => swim(f));
           }
         }
-        if (i % 3 === 2 && i + 1 < st.pens.length) { // 칸 경계 몇 곳에 깃발 부표(갈매기 쉼터)
+        if ([2, 4, 7].includes(i % 8) && i + 1 < st.pens.length) { // 칸 경계 몇 곳에 깃발 부표(갈매기 쉼터). 2.3.13 간격을 고르지 않게
           const buoy = prop('farm-sea2-buoy-0', penX(i + 1), surface - 5, 5.2);
           if (buoy) { if (!still) bob(buoy.el, 0.5, 2.2); perches.push([buoy.x, buoy.top - 1]); }
         }
@@ -734,7 +742,7 @@
         switch (name) {
           case 'farm-ranch-tree-0': put('xmas-crown-l', x, top - 37.5, z + 0.1); put('xmas-star', x, top - 14, z + 0.2); break; // 그늘 나무
           case 'farm-ranch-barn-0': put('xmas-wreath', x, y0 + 26, z + 0.1, 0.5); put('xmas-snowcap-s', x, top - 9, z + 0.1); break;
-          case 'farm-ranch-coop-0': case 'farm-ranch-goosehouse-0': put('xmas-snowcap-s', x - 2, top - 7, z + 0.1); break;
+          case 'farm-ranch-coop-0': case 'farm-ranch-goosehouse-0': put('xmas-snowcap-s', l.flip ? x + 2 : x - 2, top - 7, z + 0.1); break; // 2.3.13 뒤집힌 집은 반대쪽
           case 'farm-ranch-shelter-0': case 'farm-ranch-sty-0': put('xmas-snowstrip', x, top - 5, z + 0.1); break;
           case 'farm-ranch-haystack-0': put('xmas-hat', x, y0 + 23 - 4, z + 0.1); break; // 건초 더미에 산타 모자. ponytail: 폰 시트 칸은 큰 프레임(haystack-1)에 맞춰져 top 이 맥보다 높다 → 맥 원본 높이 23pt 를 직접(그림을 바꾸면 같이)
           case 'farm-field-greenhouse-0': put('xmas-snowstrip', x - 4, top - 5, z + 0.1); put('xmas-wreath', x - 6, y0 + 8, z + 0.1, 0.5); break;

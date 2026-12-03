@@ -3,13 +3,13 @@
   <channel>
     <title>Lemon Desk</title>
     <item>
-      <title>2.3.16</title>
-      <pubDate>Thu, 03 Dec 2026 09:48:49 GMT</pubDate>
-      <sparkle:version>73</sparkle:version>
-      <sparkle:shortVersionString>2.3.16</sparkle:shortVersionString>
+      <title>2.3.17</title>
+      <pubDate>Thu, 03 Dec 2026 10:01:15 GMT</pubDate>
+      <sparkle:version>74</sparkle:version>
+      <sparkle:shortVersionString>2.3.17</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li>과수원·텃밭·목장·바닷가 관리 창 맨 위 그림을 띠에서 실제로 보이는 모습 그대로 바꿨어요</li></ul><ul><li>The picture at the top of the Orchard, Field, Ranch and Seaside screens is now exactly what you see on the strip</li></ul>]]></description>
-      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.16/LemonDesk-2.3.16.dmg" type="application/octet-stream" sparkle:edSignature="wWh87BwIiQzObBYXazSmdKHzuPL4G/8u7Qz6MbwlE+zZ40A+RxatlufWQRN9QFkTFhL6HjjyYByYdgXxAsIABw==" length="37311902"/>
+      <description><![CDATA[<ul><li>관리 창 맨 위 그림의 왼쪽 끝이 미세하게 어긋나 보이던 것을 고쳤어요</li></ul><ul><li>Fixed the left edge of the picture at the top of the manage window looking slightly off</li></ul>]]></description>
+      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.17/LemonDesk-2.3.17.dmg" type="application/octet-stream" sparkle:edSignature="bqRsYH+wrAkcwbd+LfuTFS8YN6P3BpX6DX5wB3mR+umd4UKWwG+tpg6x0cPj5KA1pILer9bXzfXKvLP1/+sNAg==" length="37311620"/>
     </item>
   </channel>
 </rss>

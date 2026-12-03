@@ -1,5 +1,27 @@
 [
   {
+    "version": "2.3.17",
+    "date": "2026-12-03",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.17/LemonDesk-2.3.17.dmg",
+    "notes": {
+      "ko": [
+        "관리 창 맨 위 그림의 왼쪽 끝이 미세하게 어긋나 보이던 것을 고쳤어요"
+      ],
+      "en": [
+        "Fixed the left edge of the picture at the top of the manage window looking slightly off"
+      ],
+      "ja": [
+        "管理ウィンドウいちばん上の絵の左端が少しずれて見えていたのを直しました"
+      ],
+      "zh-Hans": [
+        "修正了管理窗口顶部图片左边缘看起来略微错位的问题"
+      ],
+      "zh-Hant": [
+        "修正了管理視窗頂部圖片左邊緣看起來略微錯位的問題"
+      ]
+    }
+  },
+  {
     "version": "2.3.16",
     "date": "2026-12-03",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.16/LemonDesk-2.3.16.dmg",

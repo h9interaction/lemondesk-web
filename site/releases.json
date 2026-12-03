@@ -1,5 +1,85 @@
 [
   {
+    "version": "2.3.15",
+    "date": "2026-12-03",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.15/LemonDesk-2.3.15.dmg",
+    "notes": {
+      "ko": [
+        "과수원 띠의 땅을 풀밭으로 바꿨어요. 나무와 덤불이 풀 사이에서 자라나고, 나무 뒤에 낮은 덤불과 울타리, 나무 사이에 사다리·바구니·들꽃이 생겨 띠에 깊이가 생겼어요. 막 시작한 과수원의 빈 땅도 들꽃과 말뚝으로 채웠어요",
+        "밤에는 등불 기둥과 랜턴 불빛이 켜져요. 눈은 작고 하얀 눈송이로 바꾸고, 보랏빛이 돌던 밤 색과 나비 색을 고쳤어요. 일꾼들이 한자리에 겹쳐 서지 않게 했어요",
+        "클릭 통과를 켜 둔 채 마우스를 띠 위에 잠깐 올려 두면 띠가 옅어져서 아래 창의 버튼과 글자가 잘 보여요. 설정에서 끌 수 있어요",
+        "관리 창 맨 위 과수원 그림, 이웃 엽서, 공방 미리보기도 새 풀밭으로 바꿨어요"
+      ],
+      "en": [
+        "The orchard strip now grows on a meadow. Trees and bushes rise out of the grass, low hedges and fences sit behind the trees, and ladders, baskets and wildflowers fill the gaps, so the strip has some depth. A brand-new orchard's empty ground has wildflowers and stakes too",
+        "Lamp posts and lantern glow come on at night. Snow now falls as small white flakes, and the purple tint on the night colors and some butterflies is gone. Workers no longer bunch up in one spot",
+        "With Click-Through on, rest the pointer on the strip for a moment and it fades, so you can see the buttons and text underneath. You can turn this off in Settings",
+        "The orchard picture at the top of the manage window, neighbor postcards and the workshop preview use the new meadow too"
+      ],
+      "ja": [
+        "果樹園の帯の地面を草原にしました。木や茂みが草のあいだから伸び、木の後ろに低い茂みと柵、木のあいだにはしご・かご・野の花が並んで、帯に奥行きが出ました。始めたばかりの果樹園の空き地も野の花と杭で埋めました",
+        "夜は街灯とランタンの明かりがともります。雪は小さな白い雪片になり、紫がかっていた夜の色とチョウの色を直しました。働き手が一か所に重なって立たないようにしました",
+        "クリック透過をオンにしたまま、ポインタを帯の上に少し置いておくと帯が薄くなり、下のウィンドウのボタンや文字が見やすくなります。設定でオフにできます",
+        "管理ウィンドウいちばん上の果樹園の絵、お隣さんのはがき、工房のプレビューも新しい草原になりました"
+      ],
+      "zh-Hans": [
+        "果园长条的地面换成了草地。树和灌木从草丛中长出，树后有矮树篱和栅栏，树与树之间有梯子、篮子和野花，长条更有层次了。刚开始的果园空地也添上了野花和木桩",
+        "夜里会亮起路灯和灯笼的光。雪改成了小小的白色雪花，修正了夜晚和部分蝴蝶偏紫的颜色。帮工们不会再挤在同一个地方",
+        "开启点击穿透时，把指针在长条上停留片刻，长条就会变淡，下面窗口的按钮和文字更容易看清。可以在设置中关闭",
+        "管理窗口顶部的果园图片、邻居明信片和工坊预览也换成了新的草地"
+      ],
+      "zh-Hant": [
+        "果園長條的地面換成了草地。樹和灌木從草叢中長出，樹後有矮樹籬和柵欄，樹與樹之間有梯子、籃子和野花，長條更有層次了。剛開始的果園空地也添上了野花和木樁",
+        "夜裡會亮起路燈和燈籠的光。雪改成了小小的白色雪花，修正了夜晚和部分蝴蝶偏紫的顏色。幫工們不會再擠在同一個地方",
+        "開啟點擊穿透時，把指標在長條上停留片刻，長條就會變淡，下方視窗的按鈕和文字更容易看清。可以在設定中關閉",
+        "管理視窗頂部的果園圖片、鄰居明信片和工坊預覽也換成了新的草地"
+      ]
+    },
+    "shots": [
+      {
+        "video": "updates/2.3.15/meadow.mp4",
+        "src": "updates/2.3.15/meadow.webp",
+        "dark": "updates/2.3.15/meadow-dark.webp",
+        "w": 760,
+        "h": 144,
+        "title": {
+          "ko": "풀밭에서 자라는 과수원",
+          "en": "An orchard on a meadow",
+          "ja": "草原で育つ果樹園",
+          "zh-Hans": "长在草地上的果园",
+          "zh-Hant": "長在草地上的果園"
+        },
+        "text": {
+          "ko": "나무와 덤불이 풀에서 자라고, 나무 사이에 사다리와 바구니, 들꽃이 놓였어요.",
+          "en": "Trees and bushes grow out of the grass, with ladders, baskets and wildflowers in between.",
+          "ja": "木と茂みが草から育ち、木のあいだにはしごやかご、野の花が置かれました。",
+          "zh-Hans": "树和灌木从草地里长出来，树间摆着梯子、篮子和野花。",
+          "zh-Hant": "樹和灌木從草地裡長出來，樹間擺著梯子、籃子和野花。"
+        }
+      },
+      {
+        "src": "updates/2.3.15/fade.webp",
+        "dark": "updates/2.3.15/fade-dark.webp",
+        "w": 1200,
+        "h": 610,
+        "title": {
+          "ko": "마우스를 올리면 띠를 옅게",
+          "en": "Fade the strip under the pointer",
+          "ja": "ポインタを重ねたら帯を薄く",
+          "zh-Hans": "指针停留时淡化长条",
+          "zh-Hant": "指標停留時淡化長條"
+        },
+        "text": {
+          "ko": "클릭 통과를 켠 채 마우스를 띠 위에 잠깐 두면 띠가 옅어져 아래 창이 보여요.",
+          "en": "With Click-Through on, rest the pointer on the strip and it fades so the window underneath shows through.",
+          "ja": "クリック透過をオンにしたままポインタを帯に置くと、帯が薄くなって下のウィンドウが見えます。",
+          "zh-Hans": "开启点击穿透时，指针在长条上停留片刻，长条会变淡，露出下面的窗口。",
+          "zh-Hant": "開啟點擊穿透時，指標在長條上停留片刻，長條會變淡，露出下方的視窗。"
+        }
+      }
+    ]
+  },
+  {
     "version": "2.3.14",
     "date": "2026-12-01",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.14/LemonDesk-2.3.14.dmg",

@@ -1,5 +1,27 @@
 [
   {
+    "version": "2.3.16",
+    "date": "2026-12-03",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.16/LemonDesk-2.3.16.dmg",
+    "notes": {
+      "ko": [
+        "과수원·텃밭·목장·바닷가 관리 창 맨 위 그림을 띠에서 실제로 보이는 모습 그대로 바꿨어요"
+      ],
+      "en": [
+        "The picture at the top of the Orchard, Field, Ranch and Seaside screens is now exactly what you see on the strip"
+      ],
+      "ja": [
+        "果樹園・畑・牧場・海辺の管理画面いちばん上の絵を、帯で実際に見える姿そのままにしました"
+      ],
+      "zh-Hans": [
+        "果园、菜园、牧场和海边管理画面最上方的图片，换成了长条里实际看到的样子"
+      ],
+      "zh-Hant": [
+        "果園、菜園、牧場和海邊管理畫面最上方的圖片，換成了長條裡實際看到的樣子"
+      ]
+    }
+  },
+  {
     "version": "2.3.15",
     "date": "2026-12-03",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.15/LemonDesk-2.3.15.dmg",

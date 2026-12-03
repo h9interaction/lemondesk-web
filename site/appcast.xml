@@ -3,13 +3,13 @@
   <channel>
     <title>Lemon Desk</title>
     <item>
-      <title>2.3.15</title>
-      <pubDate>Thu, 03 Dec 2026 09:31:02 GMT</pubDate>
-      <sparkle:version>72</sparkle:version>
-      <sparkle:shortVersionString>2.3.15</sparkle:shortVersionString>
+      <title>2.3.16</title>
+      <pubDate>Thu, 03 Dec 2026 09:48:49 GMT</pubDate>
+      <sparkle:version>73</sparkle:version>
+      <sparkle:shortVersionString>2.3.16</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p><img src="https://lemongrove.club/lemondesk/updates/2.3.15/meadow.webp" alt="풀밭에서 자라는 과수원" style="max-width:100%;height:auto;border-radius:8px"></p><p><b>풀밭에서 자라는 과수원</b><br>나무와 덤불이 풀에서 자라고, 나무 사이에 사다리와 바구니, 들꽃이 놓였어요.</p><p><img src="https://lemongrove.club/lemondesk/updates/2.3.15/fade.webp" alt="마우스를 올리면 띠를 옅게" style="max-width:260px;height:auto;border-radius:8px"></p><p><b>마우스를 올리면 띠를 옅게</b><br>클릭 통과를 켠 채 마우스를 띠 위에 잠깐 두면 띠가 옅어져 아래 창이 보여요.</p><p><a href="https://lemongrove.club/lemondesk/brag/#updates">업데이트 소식에서 움직이는 모습 보기 · See it in motion</a></p><ul><li>과수원 띠의 땅을 풀밭으로 바꿨어요. 나무와 덤불이 풀 사이에서 자라나고, 나무 뒤에 낮은 덤불과 울타리, 나무 사이에 사다리·바구니·들꽃이 생겨 띠에 깊이가 생겼어요. 막 시작한 과수원의 빈 땅도 들꽃과 말뚝으로 채웠어요</li><li>밤에는 등불 기둥과 랜턴 불빛이 켜져요. 눈은 작고 하얀 눈송이로 바꾸고, 보랏빛이 돌던 밤 색과 나비 색을 고쳤어요. 일꾼들이 한자리에 겹쳐 서지 않게 했어요</li><li>클릭 통과를 켜 둔 채 마우스를 띠 위에 잠깐 올려 두면 띠가 옅어져서 아래 창의 버튼과 글자가 잘 보여요. 설정에서 끌 수 있어요</li><li>관리 창 맨 위 과수원 그림, 이웃 엽서, 공방 미리보기도 새 풀밭으로 바꿨어요</li></ul><ul><li>The orchard strip now grows on a meadow. Trees and bushes rise out of the grass, low hedges and fences sit behind the trees, and ladders, baskets and wildflowers fill the gaps, so the strip has some depth. A brand-new orchard&#x27;s empty ground has wildflowers and stakes too</li><li>Lamp posts and lantern glow come on at night. Snow now falls as small white flakes, and the purple tint on the night colors and some butterflies is gone. Workers no longer bunch up in one spot</li><li>With Click-Through on, rest the pointer on the strip for a moment and it fades, so you can see the buttons and text underneath. You can turn this off in Settings</li><li>The orchard picture at the top of the manage window, neighbor postcards and the workshop preview use the new meadow too</li></ul>]]></description>
-      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.15/LemonDesk-2.3.15.dmg" type="application/octet-stream" sparkle:edSignature="vMMIc/01RWYo+UvkDZ+iT51L9e3hQ+WkW9qOzu71aE/1GYWjY/vN4czf+IXEpyQrzOflIrgSthBa803bt1eUAw==" length="37383713"/>
+      <description><![CDATA[<ul><li>과수원·텃밭·목장·바닷가 관리 창 맨 위 그림을 띠에서 실제로 보이는 모습 그대로 바꿨어요</li></ul><ul><li>The picture at the top of the Orchard, Field, Ranch and Seaside screens is now exactly what you see on the strip</li></ul>]]></description>
+      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.16/LemonDesk-2.3.16.dmg" type="application/octet-stream" sparkle:edSignature="wWh87BwIiQzObBYXazSmdKHzuPL4G/8u7Qz6MbwlE+zZ40A+RxatlufWQRN9QFkTFhL6HjjyYByYdgXxAsIABw==" length="37311902"/>
     </item>
   </channel>
 </rss>

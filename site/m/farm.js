@@ -776,16 +776,21 @@
     }
     /** 비·눈(맥 CAEmitterLayer 와 같은 양·빠르기): 떨어지는 알갱이를 되풀이 애니메이션으로. 동작 줄이기면 4분의 1 */
     function particles(name) {
-      const r = res(name); if (!r) return;
-      const rain = name === 'fx-rain', life = rain ? 1.6 : 5.5, rate = W * (rain ? 0.08 : 0.025) * (calm ? 0.25 : 1);
-      const n = Math.min(150, Math.round(rate * life)); // ponytail: 알갱이 150개 상한(아주 긴 띠에서 맥보다 성김), 모자라 보이면 올린다
-      const box = node('sp', 35); Object.assign(box.style, {left: 0, bottom: 0, width: P(W) + 'px', height: P(H) + 'px'});
+      // 2.3.15 눈: 작은 눈송이 세 가지(fx-flake-0…2)를 같은 비율로, 돌리지 않고, 뒤 층(먼 배경 앞) 7 : 앞 층 3(맥 FarmScene.snow·OrchardLook)
+      if (name === 'fx-snow') { const rs = [0, 1, 2].map(k => res('fx-flake-' + k)).filter(Boolean); for (const [share, z] of [[0.7, 2.4], [0.3, 35]]) fall(rs, false, 0.024 * share, z, share); return; }
+      const r = res(name); if (r) fall([r], true, 0.08, 35, 1);
+    }
+    function fall(rs, rain, density, z, share) {
+      if (!rs.length) return;
+      const life = rain ? 1.6 : 5.5, rate = W * density * (calm ? 0.25 : 1);
+      const n = Math.min(Math.round(150 * share), Math.round(rate * life)); // ponytail: 알갱이 150개 상한(아주 긴 띠에서 맥보다 성김), 모자라 보이면 올린다
+      const box = node('sp', z); Object.assign(box.style, {left: 0, bottom: 0, width: P(W) + 'px', height: P(H) + 'px', pointerEvents: 'none'});
       for (let k = 0; k < n; k++) {
-        const e = node('sp', 0, box); paint(e, r[0], r[1]);
+        const e = node('sp', 0, box), r = rs[k % rs.length]; paint(e, r[0], r[1]);
         const v = rain ? 60 + rnd(-8, 8) : 16 + rnd(-2.4, 2.4), a = rain ? 0.35 : rnd(-0.175, 0.175), x = rnd(-20, W + 20), dur = rain ? life : (H + 10) / (v * Math.cos(a));
-        const dx = v * Math.sin(a) * dur, dy = v * Math.cos(a) * dur, spin = rain ? 0 : (0.4 + rnd(-0.5, 0.5)) * dur;
+        const dx = v * Math.sin(a) * dur, dy = v * Math.cos(a) * dur;
         e.style.left = P(x) + 'px'; e.style.bottom = P(H + 6) + 'px';
-        e.animate([{transform: 'translate(0, 0) rotate(0rad)'}, {transform: `translate(${P(dx)}px, ${P(dy)}px) rotate(${spin}rad)`}], {duration: dur * 1000, iterations: Infinity, delay: -rnd(0, dur) * 1000});
+        e.animate([{transform: 'translate(0, 0)'}, {transform: `translate(${P(dx)}px, ${P(dy)}px)`}], {duration: dur * 1000, iterations: Infinity, delay: -rnd(0, dur) * 1000});
       }
     }
     function storm(y, start) { // 먹구름이 천천히 지나간다

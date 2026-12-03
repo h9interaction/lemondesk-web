@@ -425,7 +425,7 @@
 <script src="motion.js?v=1150"></script>
 <script src="farm.js?v=2017"></script>
 <script>
-const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
+const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
 // 언어(docs/research/steam-growth.md '확정: 아시아 언어'): 기기 언어 순서대로 ko·en·ja·zh-Hans·zh-Hant 중 처음 맞는 것, 없으면 en.
 // 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js, 빠진 열쇠는 영어)를 먼저 받는다. 게시판(site/brag)도 같은 판정
 ((main) => {
@@ -1017,8 +1017,17 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
   const plotX = i => O + 300 + i * 120;
   const ROLES = ['planter', 'caretaker', 'harvester'], TOWARD = new Set(['water', 'pick', 'dig', 'seed', 'tamp']);
   const ANIMS = ['idle', 'walk', 'carry', 'dig', 'seed', 'tamp', 'water', 'pick', 'wipe', 'wave', 'habit', 'yawn', 'sniff', 'sit'];
-  const DYE_HUES = [null, 355, 25, 125, 200, 275, 325], BUTTERFLY_HUES = [null, 200, 330, 25, 280]; // 맥 Palette.dyeHues, 나비 날개 색
-  const world = $('world'), scene = $('scene'), pan = $('pan'), yard = $('yard'), sky = $('sky'), sky2 = $('sky2'), ground = world.querySelector('.ground');
+  const DYE_HUES = [null, 355, 25, 125, 200, 275, 325], BUTTERFLY_HUES = [null, 200, 8, 25, 165]; // 맥 Palette.dyeHues, 나비 날개 색(2.3.15 보라·자주 빼고 산호·민트)
+  // 2.3.15 과수원 깊이: 맥 OrchardLook 과 같은 표(단위 pt = 2px, 모두 번호 % 표 길이, 난수 없음)
+  const LOOK = {treeDX: [0, 2, -1, 1, -2, 0, 3, -1, 2, -3, 1], treeDY: [0, 0, 0, 0, 0, 0, 0], treeFlip: [0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1],
+    backSeq: [5, -1, 3, -1, -1, 0, -1, 4, 1, -1, 2], backDX: [0, 6, -4, 3, -7, 2, 5], backNight: [.5, .56, .62, 0, 0, 0], cloudNight: [.42, .46, .54, 0, 0, 0],
+    propSeq: ['flowers', '', '', 'basket', 'grass', '', 'ladder', '', '', '', 'can', 'feeder', '', 'crates', '', 'grass', ''], propDX: [0, -5, 4, 7, -3, 2, -6], propBehind: ['ladder', 'feeder'], propClear: 18,
+    sproutSeq: [[['stake', 0], ['grass', 15]], [['stake', 1], ['flowers', -15], ['grass', 17]], [['stake', -1], ['flowers', 14]]], lampGaps: [1, 8, 12], lampDX: 3,
+    snowDensity: 0.024, snowBack: 0.7, elbow: 12, sidesteps: [0, -12, 10, -22]};
+  const world = $('world'), scene = $('scene'), pan = $('pan'), yard = $('yard'), sky = $('sky'), sky2 = $('sky2'), ground = world.querySelector('.ground'), lip = el('div', 'ground');
+  // 2.3.15 잔디 땅(맥 OrchardLook.lift·lipZ): 같은 타일을 나무 앞에 한 번 더 깐 앞 풀. 겹침은 뒤 층 1 < 뒤 눈 2 < 나무·끝 풀숲 3 < 잡초 4 < 앞 풀 5 < 계절 소품 6 < 소품·일꾼
+  Object.assign(lip.style, {zIndex: 5, pointerEvents: 'none'}); world.append(lip);
+  const LIFT = 4;
   const rnd = (a, b) => a + Math.random() * (b - a), anyOf = a => a[Math.floor(Math.random() * a.length)];
   // 1.12 끝없는 땅: 밭이 화면보다 넓으면 민다. 좌표는 밭(world) 기준이고, 화면에 보이는 구간은 [l, r]
   const view = () => ({l: pan.scrollLeft, r: pan.scrollLeft + pan.clientWidth});
@@ -1036,7 +1045,7 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
 
   // 색 보정(맥 Palette.grade: 테마 → 시간대 빛)과 옷 염색을 그림을 불러올 때 한 번 입혀 둔다(맥 Sprite.image 처럼)
   const THEME = {blossom: [1.02, .97, 1.02, 10, 0, 6], sunset: [1.05, .95, .86, 4, 0, 0], moon: [.86, .90, 1.04, 0, 0, 8], garden: [.97, 1.04, .93, 4, 8, 0]};
-  const PERIOD = {dawn: [1.04, .97, .93, 6, 0, 0], dusk: [1.06, .90, .80, 8, 0, 0], night: [.60, .68, .92, 0, 4, 16]};
+  const PERIOD = {dawn: [1.04, .97, .93, 6, 0, 0], dusk: [1.06, .90, .80, 8, 0, 0], night: [.56, .70, .88, 0, 6, 12]}; // 2.3.15 밤은 남색·청록 쪽으로(맥 Palette)
   const then = (a, o) => !a ? o || null : !o ? a : [a[0] * o[0], a[1] * o[1], a[2] * o[2], a[3] * o[0] + o[3], a[4] * o[1] + o[4], a[5] * o[2] + o[5]];
   const periodOf = h => h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night';
   let tint = null, tintKey = '', period = 'day', quiet = false; // quiet: Mac 이 잠들어 일꾼들도 존다
@@ -1064,19 +1073,19 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
     return new Promise(ok => c.toBlob(bl => ok(bl ? URL.createObjectURL(bl) : c.toDataURL())));
   }
   /** 그림 주소(불러온 뒤에 돌려줘서 바꿔 끼울 때 빈 칸이 안 보인다). dye: 색상(도), lit: 빛나는 것(랜턴·감정 표시)은 보정하지 않는다 */
-  function art(name, dye = null, lit = false) {
-    const url = S + name + '.png' + V, colors = dye != null && index[name] ? index[name][3] : null, g = lit ? null : tint;
+  function art(name, dye = null, lit = false, pre = null) { // pre: 띠 색 보정보다 먼저 거는 보정(밤의 뒤 층·구름)
+    const url = S + name + '.png' + V, colors = dye != null && index[name] ? index[name][3] : null, g = lit ? null : then(pre, tint);
     if (!g && !colors) return load(url).then(() => url, () => url);
-    const key = `${name}|${colors ? dye : '-'}|${g ? tintKey : '-'}`;
+    const key = `${name}|${colors ? dye : '-'}|${g ? tintKey + (pre ? '+' + pre.join() : '') : '-'}`;
     if (!looks.has(key)) looks.set(key, load(url).then(im => recolor(im, colors, dye, g)).catch(() => url));
     return looks.get(key);
   }
   /** 그림(또는 시트)을 요소에 건다. clip 이 있으면 프레임을 넘긴다(맥 CAKeyframeAnimation contents, discrete).
    *  once: 한 번 재생하고 마지막 프레임에 머문다, frame: 멈춘 그림의 프레임, offset: 되풀이의 시작 시각(초) */
-  function show(e, name, {clip = null, once = false, frame = 0, offset = 0, dye = null, lit = false, center = true} = {}) {
+  function show(e, name, {clip = null, once = false, frame = 0, offset = 0, dye = null, lit = false, center = true, grade = null} = {}) {
     const info = index[name]; if (!info) return;
     const tok = e.tok = (e.tok || 0) + 1, [w, h, n] = info;
-    art(name, dye, lit).then(u => {
+    art(name, dye, lit, grade).then(u => {
       if (e.tok !== tok) return;
       if (e.frames) { e.frames.cancel(); e.frames = null; }
       Object.assign(e.style, {width: w + 'px', height: h + 'px', backgroundImage: `url("${u}")`, backgroundPosition: `${-(once ? n - 1 : frame) * w}px 0`});
@@ -1106,11 +1115,11 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
     return total;
   }
   /** 일정한 빠르기로 흘러가며 양 끝에서 나타났다 사라진다(맥 drift). 걸린 시간(초) */
-  function drift(e, from, to, speed, opacity = 1) {
+  function drift(e, from, to, speed, fade = true) { // fade 가 false 면 그대로 불투명(구름: 디더링 프레임으로 나타나고 사라진다)
     const dist = Math.abs(to - from), ms = dist / speed * 1000;
-    e.style.transform = `translateX(${to}px)`; e.style.opacity = 0;
+    e.style.transform = `translateX(${to}px)`;
     e.animate([{transform: `translateX(${from}px)`}, {transform: `translateX(${to}px)`}], {duration: ms, easing: `steps(${Math.max(1, Math.round(dist))}, end)`});
-    e.animate([{opacity: 0}, {opacity, offset: .06}, {opacity, offset: .94}, {opacity: 0}], {duration: ms});
+    if (fade) { e.style.opacity = 0; e.animate([{opacity: 0}, {opacity: 1, offset: .06}, {opacity: 1, offset: .94}, {opacity: 0}], {duration: ms}); }
     return ms / 1000;
   }
   const discrete = (values, prop, fmt) => values.map((v, i) => ({[prop]: fmt(v), offset: i / values.length, easing: 'steps(1, end)'})).concat({[prop]: fmt(values[values.length - 1]), offset: 1});
@@ -1125,7 +1134,7 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
   }
   function shake(i) { // 일꾼이 건드린 나무가 1px 씩 떨리고, 다 큰 나무는 흔들림 그림이 잠깐 보인다
     const t = trees[i]; if (calm || !t) return;
-    t.el.animate(discrete([1, -1, 1, 0], 'transform', v => `translateX(${v}px)`), {duration: 280});
+    t.el.animate(discrete([1, -1, 1, 0], 'transform', v => `translateX(${v}px)${t.flip ? ' scaleX(-1)' : ''}`), {duration: 280});
     if (t.swayable) { t.a.animate([{opacity: 0, easing: 'steps(1, end)'}, {opacity: 1, offset: .7}, {opacity: 1}], {duration: 300}); t.b.animate([{opacity: 1, easing: 'steps(1, end)'}, {opacity: 0, offset: .7}, {opacity: 0}], {duration: 300}); }
   }
   function bumpCrate() { if (!calm && crateEl) crateEl.animate(discrete([1, -2, -1, 0], 'transform', v => `translateY(${v}px)`), {duration: 240}); }
@@ -1289,6 +1298,16 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
       night: period === 'night', season: s.season, streak: w.streak, last: rel(w.last), lastTree: w.lastTree == null ? null : w.lastTree - a, has, rain: wx.now === 'rain'});
     if (c.tree != null) c.tree += a;
     w.remember(c);
+    return c.kind === 'sit' ? stepsOf(w, c) : spread(stepsOf(w, c), w); // 앉는 자리는 창고에 맞춰 둔다
+  }
+  /** 2.3.15 일꾼 겹침(맥 spread, 화면에서만): 첫 걸음의 목표가 다른 일꾼·도담이 서 있는(가고 있는) 자리와 겹치면 sidesteps 순서로 비켜 선다 */
+  function spread(steps, w) {
+    const st = steps[0]; if (!st || st.t !== 'walk' || typeof st.x !== 'number') return steps;
+    const others = [...crew.values()].filter(o => o !== w).map(o => o.x).concat(mgr ? [view().l + mgr.x] : []);
+    const free = LOOK.sidesteps.map(d => st.x + d * 2).find(c => others.every(o => Math.abs(o - c) >= LOOK.elbow * 2)) ?? st.x;
+    return [{...st, x: free}, ...steps.slice(1)];
+  }
+  function stepsOf(w, c) {
     switch (c.kind) {
       case 'work':
         if (c.anim === 'pick') return [{t: 'walk', x: plotX(c.tree) - 28, anim: 'walk'}, {t: 'clip', anim: 'pick', cues: {pluck: () => { shake(c.tree); dropFruit(c.tree, w); }}},
@@ -1384,7 +1403,7 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
     if (calm || resting() || !s || !s.plots || !s.plots.length || !index) return;
     const W = pan.clientWidth; // 구름·새는 화면 기준(1.12: 밭을 밀어도 하늘은 그대로)
     const dull = wx.now === 'cloud' || wx.now === 'rain' || wx.now === 'snow';
-    if (clouds.length < Math.max(1, Math.floor(W / 440)) * (dull ? 3 : 1)) addCloud(skyStarted ? -28 : rnd(0, W - 80), W);
+    if (clouds.length < Math.max(1, Math.floor(W / 440)) * (dull ? 3 : 1)) addCloud(skyStarted ? 0 : rnd(0, W - 80), W);
     skyStarted = true;
     if (period === 'night' || wx.now === 'rain' || wx.now === 'snow') return;
     if (Date.now() > nextBird) { nextBird = Date.now() + rnd(18000, 45000); flyBirds(W); }
@@ -1393,8 +1412,12 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
   }
   function addCloud(x, W) {
     const name = 'cloud-' + Math.floor(rnd(0, 3)); if (!index[name]) return;
-    const top = H - index[name][1] - 2, e = sp(3, 0, Math.round(rnd(top - 20, top)), '', sky); show(e, name);
-    const s = drift(e, Math.round(x), W + 28, rnd(2.8, 5.2), period === 'night' ? 0.35 : 0.92);
+    // 2.3.15 구름은 불투명 그대로(전에는 낮 0.92·밤 0.35). 하늘 안(반폭 ~ 하늘 끝 − 반폭)에서 디더링 프레임(-half)으로 나타나고 사라진다. 밤에는 색으로 한 번 더 어둡게
+    const half = index[name + '-half'] ? name + '-half' : name, grade = period === 'night' ? LOOK.cloudNight : null, w2 = index[name][0] / 2;
+    const from = Math.max(Math.round(x), w2), to = Math.min(W, groundEnd - pan.scrollLeft) - w2; if (to - from < 16) return; // 하늘이 구름보다 좁다
+    const top = H - index[name][1] - 2, e = sp(3, 0, Math.round(rnd(top - 20, top)), '', sky), full = el('div', 'tl'); show(e, half, {grade}); show(full, name, {grade, center: false}); e.append(full);
+    const s = drift(e, from, to, rnd(2.8, 5.2), false), k = Math.min(0.2, 1.2 / s);
+    full.style.opacity = 0; full.animate([{opacity: 0, easing: 'steps(1, end)'}, {opacity: 1, offset: k, easing: 'steps(1, end)'}, {opacity: 0, offset: 1 - k}, {opacity: 0}], {duration: s * 1000});
     clouds.push(e); later(s, () => { e.remove(); clouds = clouds.filter(c => c !== e); });
   }
   function flyBirds(W) {
@@ -1442,11 +1465,16 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
     wxKey = key; wxEls.forEach(e => e.remove()); wxEls = [];
     if (scene.hidden) return;
     if (wx.rainbow && day) { const r = el('div', 'rainbow'); r.style.left = Math.round(W * 0.55 - 150) + 'px'; sky.prepend(r); wxEls.push(r); } // 구름 뒤
-    const fall = ['rain', 'snow', 'wind'].includes(wx.now) ? wx.now : flurry ? 'snow' : '', name = {rain: 'fx-rain', snow: 'fx-snow', wind: 'fx-leaf'}[fall]; // 크리스마스: 입자 날씨가 없을 때만 잠깐 눈
+    const fall = ['rain', 'snow', 'wind'].includes(wx.now) ? wx.now : flurry ? 'snow' : '', name = {rain: 'fx-rain', snow: 'fx-flake-0', wind: 'fx-leaf'}[fall]; // 크리스마스: 입자 날씨가 없을 때만 잠깐 눈
     if (!name || calm || !index[name]) return; // 동작 줄이기: 입자 없이 하늘색만
-    const n = fall === 'rain' ? Math.round(W / 12) : fall === 'snow' ? Math.round(W / 22) : Math.max(4, Math.round(W / 70)), dim = day ? 1 : 0.55;
+    // 2.3.15 눈: 작은 눈송이 세 가지(fx-flake-0…2)를 같은 비율로, 맥과 같은 밀도(폭 1pt 에 1초마다 snowDensity, 5.5초 떠 있음). 뒤 층(나무 뒤) 7 : 앞 층 3
+    const n = fall === 'rain' ? Math.round(W / 12) : fall === 'snow' ? Math.round(W / 2 * LOOK.snowDensity * 5.5) : Math.max(4, Math.round(W / 70)), dim = day ? 1 : 0.55;
+    const nb = fall === 'snow' ? Math.round(n * LOOK.snowBack) : 0; let back = null;
+    if (nb) { // 뒤 층: 밭 안(뒤 층 1 앞·나무 3 뒤)에 두되 창고 자리처럼 화면에 붙인다
+      back = el('div', 'yard'); Object.assign(back.style, {zIndex: 2, marginTop: -H + 'px', pointerEvents: 'none'}); world.append(back); wxEls.push(back);
+    }
     for (let k = 0; k < n; k++) {
-      const e = sp(2, 0, 0, '', sky2); show(e, name, {center: false}); e.style.opacity = dim; wxEls.push(e);
+      const e = sp(2, 0, 0, '', k < nb ? back : sky2); show(e, fall === 'snow' ? 'fx-flake-' + k % 3 : name, {center: false}); if (fall !== 'snow') e.style.opacity = dim; wxEls.push(e);
       const x = rnd(-20, W + 20), y = rnd(6, 26);
       if (fall === 'wind') { // 잎은 왼쪽에서 오른쪽으로 흔들리며 날아간다
         const ys = Array.from({length: 7}, (_, i) => Math.round(rnd(40, 130) + (i % 2 ? 8 : -8))), dur = rnd(3500, 6000);
@@ -1506,12 +1534,12 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
     const hired = !!(s.manager && s.manager.level > 0 && index['manager-idle']);
     if (hired && !mgr) { const m = mgr = new Manager(mgrX()); later(0.8, () => { if (mgr === m) m.next(); }); }
     else if (!hired && mgr) { mgr.stop(); mgr = null; }
-    if (lantern) lantern.style.left = (hired || open ? O + 8 : O + 128) + 'px'; // 맥: 창고 오른쪽이 가판대·도담 자리면 랜턴은 왼쪽
+    if (lantern) { lantern.style.left = (hired || open ? O + 8 : O + 128) + 'px'; glow.style.left = (hired || open ? O + 18 : O + 138) + 'px'; } // 맥: 창고 오른쪽이 가판대·도담 자리면 랜턴은 왼쪽
     if (mgr) { mgr.zzz(quiet); if (quiet && mgr.playing !== 'idle' && mgr.standing()) mgr.interrupt([idle(4)]); }
   }
 
   // ── 상태 → 장면 ─────────────────────────────
-  let trees = [], crew = new Map(), dogs = [], decor = [], lantern = null, crateEl = null, sparkle = null, crateIdx = -1; // trees: 칸 번호 → 나무(보이는 칸 ± 2칸만, 나머지는 빈칸)
+  let trees = [], crew = new Map(), dogs = [], decor = [], depth = [], depthKey = '', lantern = null, glow = null, crateEl = null, sparkle = null, crateIdx = -1; // trees: 칸 번호 → 나무(보이는 칸 ± 2칸만, 나머지는 빈칸)
   let weeds = new Map(), weedStage = 0; // 1.13 칸 번호 → 잡초·낙엽 더미 {el, name}
   let groundEnd = 0, fieldEnd = 0, wild = '', built = '', laidOut = '', treesBuilt = false, plotCount = 0, landSeen = 0, wasAway = new Set();
   let restore = +localStorage.getItem('ld-remote-scroll') || 0; // 밭을 민 위치(1.12): 다시 열면 처음 그릴 때 되돌린다
@@ -1519,8 +1547,8 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
   function clearScene() { // 색 보정이 바뀌면 그림을 전부 새로 건다(맥 redrawAll)
     for (const w of crew.values()) w.stop(); for (const d of dogs) d.stop(); if (mgr) mgr.stop();
     mgr = stand = standBusy = null; shelfEls = []; shelfSig = ''; wxEls = []; wxKey = ''; xmasEls = []; xmasKey = '';
-    crew = new Map(); dogs = []; trees = []; decor = []; weeds = new Map(); clouds = []; butterflies = []; lantern = crateEl = sparkle = null; crateIdx = -1; treesBuilt = false; skyStarted = false; laidOut = '';
-    world.replaceChildren(ground, yard); yard.replaceChildren(); sky.replaceChildren(); sky2.replaceChildren();
+    crew = new Map(); dogs = []; trees = []; decor = []; weeds = new Map(); clouds = []; butterflies = []; depth = []; depthKey = ''; lantern = glow = crateEl = sparkle = null; crateIdx = -1; treesBuilt = false; skyStarted = false; laidOut = '';
+    world.replaceChildren(ground, yard, lip); yard.replaceChildren(); sky.replaceChildren(); sky2.replaceChildren();
     for (const [k, p] of looks) if (!k.endsWith('|-')) { looks.delete(k); p.then(u => u.startsWith('blob:') && URL.revokeObjectURL(u)); }
   }
   // 2.3.3 띠 장면(farm.js, 맥 FarmScene): 고른 띠의 상태 → 맥 FarmSceneState(물때·장면 단계·예보 구름은 폰이 계산, 계획서 '상태 키')
@@ -1564,17 +1592,18 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
     if (laidOut !== `${n}|${land}|${s.season}|${wild}`) { laidOut = `${n}|${land}|${s.season}|${wild}`; layout(s); }
     if (treesBuilt && landSeen && land > landSeen) puff('fx-sparkle', plotX(land - 1), TREE_Y + 20); // 개간이 끝나 새 칸이 열린 순간
     landSeen = land;
-    syncTrees(s); syncWeeds(s); syncWorkers(s); syncDogs(s); syncCrate(); syncStandScene(s); syncWeather(); syncXmas();
-    lantern.hidden = period !== 'night';
+    syncTrees(s); syncDepth(s); syncWeeds(s); syncWorkers(s); syncDogs(s); syncCrate(); syncStandScene(s); syncWeather(); syncXmas();
+    lantern.hidden = glow.hidden = period !== 'night';
   }
   function layout(s) { // 땅·계절 소품·밭 끝 풀숲·랜턴(나무 수·칸 수·계절이 바뀔 때만)
-    art('ground-pair').then(u => { ground.style.backgroundImage = `url("${u}")`; });
+    art('ground-meadow-pair').then(u => { ground.style.backgroundImage = lip.style.backgroundImage = `url("${u}")`; });
     for (const d of decor) d.remove();
     const n = s.plots.length, season = s.season || 'spring', spots = season === 'summer' ? [O + 192] : season === 'winter' ? [fieldEnd - 36]
       : [O + 200, ...Array.from({length: Math.max(0, Math.ceil((n - 3) / 3))}, (_, k) => plotX(2 + k * 3) + 60), fieldEnd - 28];
-    decor = index['season-' + season] ? spots.map(x => { const e = sp(5, x, 8); show(e, 'season-' + season); return e; }) : [];
-    if (wild && index[wild]) { const e = sp(10, plotX(landOf(s)), TREE_Y, 'tree'); show(e, wild); decor.push(e); } // 그림이 없으면 빈 자리
-    if (!lantern) { lantern = sp(6, O + 128, 8, '', yard); loop(lantern, 'lantern', 0.7, {lit: true}); }
+    decor = index['season-' + season] ? spots.map(x => { const e = sp(6, x, 8); show(e, 'season-' + season); return e; }) : [];
+    if (wild && index[wild]) { const e = sp(3, plotX(landOf(s)), TREE_Y + LIFT, 'tree'); show(e, wild); decor.push(e); } // 그림이 없으면 빈 자리
+    if (!lantern) { lantern = sp(6, O + 128, 8, '', yard); loop(lantern, 'lantern', 0.7, {lit: true});
+      glow = sp(5, O + 138, 28, '', yard); show(glow, 'orchard-glow-0', {lit: true}); } // 2.3.15 랜턴 뒤 빛 고리(디더링 그림, 랜턴 x + 5pt·y 14pt)
     if (!crateEl) { crateEl = sp(15, CRATE_X, 8, '', yard); crateIdx = -1; }
   }
   function syncTrees(s) { // 보이는 칸 ± 2칸만 그린다(1.12: 100칸이어도 나무 층 수는 10칸과 같다). 밭을 밀 때마다 부른다
@@ -1583,13 +1612,37 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
     trees.forEach((t, i) => { if (i < a || i > b) { t.el.remove(); delete trees[i]; } });
     for (let i = a; i <= b; i++) {
       if (!trees[i]) {
-        const e = sp(10, plotX(i), TREE_Y, 'tree'), ta = el('div', 'tl'), tb = el('div', 'tl');
-        tb.style.opacity = 0; e.append(ta, tb); trees[i] = {el: e, a: ta, b: tb, kind: null, stage: -1};
+        // 2.3.15 칸마다 정수 pt 어긋남·좌우 뒤집기(줄 세우기 깨기). 일하는 자리와 효과는 plotX 그대로
+        const flip = !!LOOK.treeFlip[i % LOOK.treeFlip.length], e = sp(3, plotX(i) + LOOK.treeDX[i % LOOK.treeDX.length] * 2, TREE_Y + LIFT + LOOK.treeDY[i % LOOK.treeDY.length] * 2, 'tree'), ta = el('div', 'tl'), tb = el('div', 'tl');
+        if (flip) e.style.transform = 'scaleX(-1)';
+        tb.style.opacity = 0; e.append(ta, tb); trees[i] = {el: e, a: ta, b: tb, kind: null, stage: -1, flip};
         if (i >= fresh) puff('fx-dust', plotX(i), TREE_Y);
       }
       paintTree(trees[i], s.plots[i], i);
     }
     plotCount = n; treesBuilt = true;
+  }
+  /** 2.3.15 깊이(맥 syncDepth): 나무 뒤 낮은 뒤 층, 나무 사이 소품, 다음에 심을 빈 칸의 말뚝·풀, 밤의 등불 기둥과 빛 고리. 보이는 칸 ± 2 만, 정지 그림.
+   *  칸 사이 g 의 가운데 = plotX(g) + 60. z 는 정수만 되어 맥 9.5·9.6 은 9(먼저 넣은 것이 뒤) */
+  function syncDepth(s) {
+    const L = LOOK, n = s.plots.length, land = landOf(s), night = period === 'night', [a, b] = plotsIn(2, Math.min(n, land)), [sa, sb] = plotsIn(2, n + 1);
+    const sprout = n > 0 && n < land && n >= sa && n <= sb, key = [a, b, n, land, night, sprout, laidOut].join();
+    if (key === depthKey) return;
+    depthKey = key; depth.forEach(e => e.remove()); depth = [];
+    const taken = decor.map(e => parseFloat(e.style.left)); // 계절 소품 자리
+    const put = (name, x, y, z, opt) => { if (!index[name]) return; const e = sp(z, x, y); show(e, name, opt); depth.push(e); };
+    for (let g = a; g <= b; g++) {
+      const mid = plotX(g) + 60, k = L.backSeq[g % L.backSeq.length];
+      if (k >= 0) put('orchard-back-' + k, mid + L.backDX[g % L.backDX.length] * 2, 18, 1, {grade: night ? L.backNight : null});
+      if (night && L.lampGaps.includes(g % L.propSeq.length)) { // 등불 자리에는 소품을 놓지 않는다. 등불·빛 고리는 색 보정 없음
+        put('orchard-glow-0', mid + (L.lampDX + 8) * 2, 6 + 22, 9, {lit: true}); put('orchard-lamp-0', mid + L.lampDX * 2, 6, 9, {lit: true});
+        continue;
+      }
+      const x = mid + L.propDX[g % L.propDX.length] * 2, name = L.propSeq[g % L.propSeq.length];
+      if (name && !taken.some(t => Math.abs(t - x) < L.propClear * 2)) put('orchard-prop-' + name, x, 6, L.propBehind.includes(name) ? 9 : 12);
+    }
+    if (sprout) for (const [name, dx] of L.sproutSeq[n % L.sproutSeq.length]) // 다음에 심을 빈 칸(바로 옆 소품과 같은 그림은 뺀다)
+      if (name !== L.propSeq[(n - 1) % L.propSeq.length]) put('orchard-prop-' + name, plotX(n) + dx * 2, 6, name === 'stake' ? 10 : 11);
   }
   function paintTree(t, p, i) { // 칸 하나의 나무 그림(단계·종류가 바뀔 때만)
     const stage = Math.min(7, Math.max(0, p.stage));
@@ -1631,7 +1684,7 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
       if (w && w.name === name) continue;
       if (w) w.el.remove();
       if (!name || !index[name]) { weeds.delete(i); continue; } // 그림이 없으면 빈 자리
-      const e = sp(14, weedX(i), 4); show(e, name); weeds.set(i, {el: e, name});
+      const buried = name.startsWith('weeds'), e = buried ? sp(4, weedX(i), TREE_Y + LIFT - 2) : sp(14, weedX(i), 4); show(e, name); // 잡초는 앞 풀 뒤(맥 weedZ·y 7pt), 낙엽 더미는 전처럼 weeds.set(i, {el: e, name});
     }
   }
   function syncCrate() { // 창고 그림(채운 정도)과 가득 찼을 때의 반짝임. tick 이 매초 부른다
@@ -1690,7 +1743,7 @@ const V = '?v=2023'; // 그림·문구 표를 다시 만들면 올린다(브라�
   // 밭을 밀면(1.12): 보이는 칸 ± 2칸을 다시 맞추고, 창고는 화면에 붙어 있으니 걸터앉은 일꾼은 내려온다. 민 위치는 다시 열어도 남는다
   let panQueued = false, panSave = 0;
   pan.addEventListener('scroll', () => {
-    if (!panQueued) { panQueued = true; requestAnimationFrame(() => { panQueued = false; const s = state(); if (!treesBuilt || !s || !s.plots) return; syncTrees(s); xmasTrees(); syncWeeds(s); for (const w of crew.values()) if (w.playing === 'sit') w.interrupt([idle(0.4)]); }); }
+    if (!panQueued) { panQueued = true; requestAnimationFrame(() => { panQueued = false; const s = state(); if (!treesBuilt || !s || !s.plots) return; syncTrees(s); syncDepth(s); xmasTrees(); syncWeeds(s); for (const w of crew.values()) if (w.playing === 'sit') w.interrupt([idle(0.4)]); }); }
     clearTimeout(panSave); panSave = setTimeout(() => { // 다 밀고 나서: 위치를 적고, 앉으러 가던 일꾼은 지금 창고 자리로 다시 간다(관성 중에 고른 자리는 허공이라)
       if (!farm.on) try { localStorage.setItem('ld-remote-scroll', String(Math.round(pan.scrollLeft))); } catch (e) {} // 띠 장면을 민 자리는 과수원 자리를 덮지 않는다
       for (const w of crew.values()) if (w.steps.some(st => st.anim === 'sit')) w.interrupt([idle(0.4)]);

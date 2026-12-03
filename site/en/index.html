@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ponytail: 영어판. 한국어 site/index.html 이 원본이고 이 파일은 그 번역(구조·버전·링크를 같이 고친다). 원본은 LemonDesk 저장소 site/, scripts/publish-home.sh 가 집서버(lemongrove.club/lemondesk)에, publish-web.sh 가 회사 베타 사본으로 올린다. 내려받기는 cbs9799/lemondesk-web Releases(DMG 링크는 release.sh 가, 윈도우 링크는 윈도우 배포 뒤 손으로 바꾼다). DMG 는 그 저장소 GitHub Releases. 버전이 바뀌면 .download 두 곳의 태그·파일 이름을 바꾼다. -->
+<!-- ponytail: 정적 한 장(2.3.15 개편 '띠가 곧 페이지', docs/research/brand-refresh-2.3.15.md 확정 S). 영어판. 한국어 site/index.html 이 원본이고 이 파일은 그 영어판(구조·버전·링크를 같이 고친다. 문구는 직역하지 않는다). 내려받기는 cbs9799/lemondesk-web Releases(DMG 링크와 '무료 베타 X.Y.Z'·'Free beta X.Y.Z' 는 release.sh 가 바꾸고, 윈도우 줄 버전은 윈도우 배포 뒤 손으로 바꾼다. 히어로와 내려받기 두 곳). 원본은 LemonDesk 저장소 site/, scripts/publish-home.sh 가 집서버(lemongrove.club/lemondesk)에, publish-web.sh 가 회사 베타 사본으로 올린다. 띠 영상·관리 창 캡처·30초 영상·제목 글꼴은 scripts/site-strips.sh 가 만든다(제목 문구를 바꾸면 font 를 다시). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,318 +13,341 @@
 <meta property="og:url" content="https://lemongrove.club/lemondesk/en/">
 <meta property="og:title" content="Lemon Desk: a lemon orchard that grows at the bottom of your screen">
 <meta property="og:description" content="An idle game where a lemon orchard grows at the bottom of your screen while you work.">
-<meta property="og:image" content="https://lemongrove.club/lemondesk/og.jpg?v=3">
+<meta property="og:image" content="https://lemongrove.club/lemondesk/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="../icon.png?v=2">
 <link rel="apple-touch-icon" href="../icon.png?v=2">
+<link rel="preload" href="../fonts/galmuri11-bold-site.woff2?v=4" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Galmuri11"; src: url(../fonts/galmuri11-bold-site.woff2?v=4) format("woff2"); font-weight: 700; font-display: swap; }
   :root {
-    --bg: #FFFBEC; --ink: #23511F; --text: #3E4A33; --muted: #6F7862;
-    --line: #EDE6CC; --lemon: #F5CE2E; --lemon-soft: #FFF3C2;
-    --gap: clamp(112px, 15vw, 176px);
+    --bg: #FFFBEC; --ink: #23511F; --text: #3E4A33; --muted: #656F58; --line: #E6DDBD; --lemon: #F5CE2E; --soft: #FFF3C2;
+    --dock: 144px; --dockw: 2992px; --dockimg: url(../strips/dock-day.webp?v=4);
+    --gap: clamp(88px, 12vw, 152px);
   }
+  @media (min-width: 2993px) { :root { --dock: 288px; --dockw: 5984px; } }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #14170F; --ink: #EEF3DF; --text: #C9CFBA; --muted: #959C85; --line: #2A2F21; --lemon-soft: #2C2A14; }
+    :root { --bg: #1E2638; --ink: #EEF3DF; --text: #CDD4C6; --muted: #9DA7A8; --line: #36415B; --soft: #29334C; --dockw: 2118px; --dockimg: url(../strips/dock-night.webp?v=4); }
   }
+  @media (prefers-color-scheme: dark) and (min-width: 2119px) { :root { --dock: 288px; --dockw: 4236px; } }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 18px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-    word-break: keep-all; -webkit-font-smoothing: antialiased;
+    margin: 0; padding-bottom: var(--dock); background: var(--bg); color: var(--text);
+    font: 18px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  h1, h2 { margin: 0; color: var(--ink); font-weight: 700; letter-spacing: -0.03em; }
-  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.2; }
-  h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.3; }
-  p { margin: 0; }
+  /* 제목만 픽셀 글꼴. 갈무리11 은 11px 의 배수에서 또렷하다 */
+  h1, h2, h3, .px { font-family: "Galmuri11", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; font-weight: 700; color: var(--ink); letter-spacing: 0; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 44px; line-height: 1.35; }
+  h2 { font-size: 33px; line-height: 1.4; }
+  h3 { font-size: 22px; line-height: 1.5; }
   a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 5px; }
   a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
-  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  img, video { display: block; max-width: 100%; }
   .meta { font-size: 15px; color: var(--muted); }
+  .meta + .meta { margin-top: 4px; }
+  .lead { margin-top: 20px; max-width: 30em; }
+
+  /* 화면 맨 아래 띠: 게임처럼 늘 붙어 있고, 하늘은 투명해서 본문이 뒤로 지나가고, 클릭도 지나간다 */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; height: var(--dock); overflow: hidden; pointer-events: none; }
+  .dock.live .dock-in { background-image: none; } /* 영상이 돌면 뒤의 첫 장면 그림을 치운다(하늘이 투명해서 겹쳐 보인다) */
+  .dock-in { width: var(--dockw); height: 100%; background: var(--dockimg) left top / auto 100% no-repeat; image-rendering: pixelated; }
+  .dock video { height: 100%; width: auto; max-width: none; image-rendering: pixelated; }
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .dock-in { animation: dock-pan 150s linear infinite alternate; }
+    @keyframes dock-pan { to { transform: translateX(calc(100vw - var(--dockw))); } }
+  }
 
   /* 첫 화면 */
-  .hero { padding-top: clamp(56px, 10vw, 120px); }
-  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; font-weight: 700; color: var(--ink); }
-  .brand .lang { margin-left: auto; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .hero { min-height: min(calc(100svh - var(--dock)), 820px); padding-top: 28px; padding-bottom: 40px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; }
   .brand img { width: 44px; height: 44px; border-radius: 10px; }
-  .lead { margin-top: 28px; max-width: 26em; }
-  .download {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 44px; padding: 16px 24px 16px 20px;
-    background: var(--lemon); color: #23511F; border-radius: 10px; font-weight: 700; line-height: 1;
-    text-decoration: none; transition: background-color .15s, transform .1s;
+  .brand .lang { margin-left: auto; font: 400 15px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; color: var(--muted); }
+  .hero h1 { margin-top: auto; padding-top: 48px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border: 2px solid #23511F; border-radius: 0;
+    background: var(--lemon); color: #23511F; font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer;
+    box-shadow: 4px 4px 0 #23511F; transition: transform .08s, box-shadow .08s;
   }
-  .download:hover { background: #E9BF14; }
-  .download:active { transform: scale(.98); }
-  .download svg { width: 18px; height: 18px; }
-  .download + .meta { margin-top: 16px; }
-  .downloads { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
-  .downloads .download { margin-top: 0; }
-  .downloads + .meta { margin-top: 16px; }
-  .meta + .meta { margin-top: 4px; }
-  .desk {
-    position: relative; margin: clamp(56px, 8vw, 96px) auto 0; max-width: 1240px; aspect-ratio: 1240 / 560;
-    border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #F6EDCC, #DAEDF5 66%); /* 띠 영상 하늘(#DAEDF5)과 이어지게 */
-  }
-  .desk .win { position: absolute; display: flex; flex-direction: column; gap: 14px; padding: 44px 6% 0; background: #FFFFFFE6; border-radius: 12px; box-shadow: 0 10px 30px #3E4A3326; }
-  .desk .win i { position: absolute; top: 15px; left: 16px; width: 10px; height: 10px; border-radius: 50%; background: #E8C9B5; box-shadow: 16px 0 #EEDDB0, 32px 0 #CFE2C4; }
-  .desk .win b { height: 10px; border-radius: 5px; background: #E7E3D6; }
-  .desk .win b.s { width: 62%; }
-  .desk .w1 { left: 7%; top: 9%; width: 52%; height: 58%; }
-  .desk .w2 { left: 50%; top: 18%; width: 40%; height: 44%; }
-  .desk .strip { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; }
-  @media (prefers-color-scheme: dark) {
-    .desk { background: linear-gradient(180deg, #2B3A44, #DAEDF5 66%); }
-    .desk .win { background: #23271DE6; box-shadow: 0 10px 30px #0006; }
-    .desk .win b { background: #363B2D; }
-  }
-  .more { padding-top: var(--gap); }
-  .more summary {
-    cursor: pointer; width: fit-content; padding: 14px 22px; border: 1.5px solid var(--line); border-radius: 10px;
-    color: var(--ink); font-weight: 700; list-style: none;
-  }
-  .more summary::-webkit-details-marker { display: none; }
-  .more summary::after { content: " +"; }
-  .more[open] summary::after { content: " −"; }
-  .more summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  .more > .feature { padding-left: 0; padding-right: 0; }
+  .btn:hover { background: #FFDD4A; }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #23511F; }
+  .btn.plain { background: var(--bg); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .btn.plain:hover { background: var(--soft); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  @media (prefers-color-scheme: dark) { .btn { box-shadow: 4px 4px 0 #0E131F; } .btn:active { box-shadow: 0 0 0 #0E131F; } }
+  .trust { list-style: none; margin: 32px 0 0; padding: 0; }
+  .trust li { position: relative; padding-left: 22px; color: var(--ink); }
+  .trust li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; background: var(--lemon); box-shadow: 0 0 0 2px var(--ink); }
+  .trust li + li { margin-top: 4px; }
+  .hero .meta { margin-top: 24px; max-width: 46em; }
+  .hero .meta + .meta { margin-top: 4px; }
+  .below { margin-top: 24px; font-size: 22px; }
   .tophone { display: none; }
-  .tophone .download { border: 0; font-family: inherit; font-size: inherit; cursor: pointer; }
-  .tophone .meta { margin-top: 16px; }
-  @media (hover: none) and (pointer: coarse) {
-    .downloads { display: none; }
-    .tophone { display: block; margin-top: 44px; }
-  }
+  .tophone .meta { margin-top: 12px; }
+  @media (hover: none) and (pointer: coarse) { .get-mac, .get-win { display: none; } .tophone { display: block; } }
 
-  /* 기능 */
-  /* Windows 한 줄 설치 */
-  .win { padding-top: var(--gap); }
-  .win > p { margin-top: 20px; max-width: 34em; }
-  .cmd { display: flex; align-items: center; gap: 12px; margin-top: 28px; max-width: 1032px; padding: 12px 12px 12px 20px; background: #14170F; color: #EEF3DF; border-radius: 10px; }
-  .cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 15px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
-  .cmd button { flex: none; padding: 10px 16px; border: 0; border-radius: 8px; background: var(--lemon); color: #23511F; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .cmd button:focus-visible { outline: 2px solid var(--lemon); outline-offset: 3px; }
-  @media (prefers-color-scheme: dark) { .cmd { background: #000; box-shadow: inset 0 0 0 1px var(--line); } }
-  .steps { list-style: none; counter-reset: s; margin: 48px 0 0; padding: 0; display: grid; gap: 48px; }
-  .steps li { counter-increment: s; }
-  .steps li > p { max-width: 34em; }
-  .steps li > p::before { content: counter(s) ". "; font-weight: 700; color: var(--ink); }
-  .steps img { margin-top: 16px; border-radius: 10px; border: 1px solid var(--line); }
-  .steps img.tall { width: 213px; }
-  .why { margin-top: 48px; max-width: 860px; }
-  .why summary { cursor: pointer; width: fit-content; padding: 12px 20px; border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink); font-weight: 700; list-style: none; }
-  .why summary::-webkit-details-marker { display: none; }
-  .why summary::after { content: " +"; }
-  .why[open] summary::after { content: " −"; }
-  .why summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  .why ul { margin: 20px 0 0; padding-left: 1.2em; }
-  .why li + li { margin-top: 8px; }
-  /* 사용자가 만든 도우미(레몬 로봇). 그림은 레몬 로봇 사이트의 것(한 칸 48×70) */
-  .robot { padding-top: var(--gap); }
-  .robot .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding: clamp(28px, 4vw, 56px); background: var(--lemon-soft); border-radius: 20px; }
-  .robot .tag { display: inline-block; margin-bottom: 20px; padding: 6px 12px; border-radius: 999px; background: var(--lemon); color: #23511F; font-size: 14px; font-weight: 700; line-height: 1.4; }
-  .robot h2 + p { margin-top: 20px; }
-  .robot ul { margin: 16px 0 0; padding-left: 1.2em; }
-  .robot li + li { margin-top: 4px; }
-  .robot ul + .meta { margin-top: 16px; }
-  .robot .download { margin-top: 28px; }
-  .robot .download + .meta { margin-top: 14px; }
-  .scene { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #F6EDCC, #DAEDF5 39%); }
-  .scene video { position: absolute; left: 0; bottom: 0; width: 100%; height: 62%; object-fit: cover; object-position: left bottom; }
-  .scene .bot { position: absolute; height: 33%; aspect-ratio: 48 / 70; background-size: 800% 100%; background-repeat: no-repeat; image-rendering: pixelated; }
-  .scene .idle { left: 4%; bottom: 3%; background-image: url(../robot/robot-idle.png); animation: rb-f8 1.6s steps(8) infinite, rb-home 9s linear infinite; }
-  .scene .drone { left: 4%; bottom: 3%; opacity: 0; background-image: url(../robot/robot-fly.png); background-size: 400% 100%; animation: rb-f4 .4s steps(4) infinite, rb-fly 9s ease-in-out infinite; }
+  section { padding-top: var(--gap); }
+  .film { margin-top: 28px; border: 2px solid var(--ink); background: #1E2638; }
+  .film video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+  /* 가로 띠 보기: 픽셀을 정수배로만 키우고, 넘치면 옆으로 민다 */
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 28px; }
+  .tabs button { padding: 6px 2px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--muted); font-size: 22px; line-height: 1.5; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--lemon); }
+  .band { margin-top: 20px; }
+  .band .scroll { overflow-x: auto; overflow-y: hidden; padding-top: 56px; background: var(--sky, #DCEFF7); scrollbar-width: thin; }
+  .band video { height: 288px; width: auto; max-width: none; image-rendering: pixelated; background: var(--sky, #DCEFF7); }
+  .band.solo { margin-top: 64px; }
+  .band .cap { padding-top: 16px; }
+  .band .cap p { max-width: 30em; }
+  @media (max-width: 860px) { .band video { height: 144px; } .band .scroll { padding-top: 32px; } }
+
+  details.more { margin-top: 28px; max-width: 40em; }
+  details.more summary { cursor: pointer; width: fit-content; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; list-style: none; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: " +"; }
+  details.more[open] summary::after { content: " −"; }
+  details.more h3 { margin-top: 28px; }
+  details.more p, details.more ul { margin-top: 12px; }
+  details.more ul { padding-left: 1.2em; }
+
+  /* 관리 창 캡처 */
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
+  .shots figure, .duo figure { margin: 0; }
+  .shots img, .duo .winshot img { width: 100%; height: auto; filter: drop-shadow(0 6px 18px rgba(62, 74, 51, .18)); }
+  .shots figcaption { margin-top: 20px; }
+  .shots figcaption p { margin-top: 8px; }
+  .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+  .duo.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .duo .lead { margin-top: 16px; }
+  .phone img { width: 312px; height: auto; border: 2px solid var(--ink); }
+  .robot { display: flex; gap: 20px; align-items: flex-start; margin-top: 56px; padding-top: 28px; border-top: 2px solid var(--line); }
+  .robot .bot { flex: none; width: 96px; height: 140px; background: url(../robot/robot-idle.png) 0 0 / 800% 100% no-repeat; image-rendering: pixelated; animation: rb-f8 1.6s steps(8) infinite; }
   @keyframes rb-f8 { to { background-position-x: 114.2857%; } }
-  @keyframes rb-f4 { to { background-position-x: 133.333%; } }
-  @keyframes rb-home { 0%, 12.9% { visibility: visible; } 13%, 91.9% { visibility: hidden; } 92%, 100% { visibility: visible; } }
-  @keyframes rb-fly {
-    0%, 12.9% { left: 4%; bottom: 3%; opacity: 0; }
-    13% { left: 4%; bottom: 3%; opacity: 1; }
-    32% { left: 38%; bottom: 58%; }
-    48%, 62% { left: 68%; bottom: 10%; }
-    80% { left: 30%; bottom: 60%; }
-    91.9% { left: 4%; bottom: 3%; opacity: 1; }
-    92%, 100% { left: 4%; bottom: 3%; opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { .scene .bot { animation: none; } .scene .drone { display: none; } .scene .idle { opacity: 1; } }
-  @media (max-width: 860px) { .robot .card { grid-template-columns: 1fr; gap: 32px; } }
-  .feature { padding-top: var(--gap); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-  .feature p { margin-top: 24px; max-width: 22em; }
-  .feature figure { margin: 0; }
-  .feature figure img { border-radius: 14px; background: var(--lemon-soft); }
+  @media (prefers-reduced-motion: reduce) { .robot .bot { animation: none; } }
+  .robot p { margin-top: 8px; max-width: 30em; }
 
   /* 약속 */
-  .promise { padding-top: var(--gap); }
-  .promise ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-  .promise li { padding-top: 20px; border-top: 2px solid var(--lemon); }
+  .promise ul { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .promise li { padding-top: 16px; border-top: 4px solid var(--lemon); }
   .promise b { display: block; color: var(--ink); font-size: 20px; margin-bottom: 6px; }
+  .latest { margin-top: 44px; max-width: 46em; }
+  .latest b { color: var(--ink); }
 
-  .closing { padding-top: var(--gap); }
-  footer .foot {
-    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-    margin-top: var(--gap); padding: 28px 0 48px; border-top: 1px solid var(--line);
-    font-size: 15px; color: var(--muted);
-  }
+  /* 내려받기 */
+  .get { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: start; }
+  .get .crate { width: 156px; height: 150px; image-rendering: pixelated; }
+  .get .cta { margin-top: 28px; }
+  .get .meta { margin-top: 20px; max-width: 46em; }
+  .get .meta + .meta { margin-top: 4px; }
+  .winrow { margin-top: 36px; padding-top: 24px; border-top: 2px solid var(--line); }
+  .winrow .cta { margin-top: 16px; align-items: center; }
+
+  footer .foot { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: var(--gap); padding: 24px 0 40px; border-top: 2px solid var(--line); font-size: 15px; color: var(--muted); }
   footer a { color: var(--muted); }
 
   @media (max-width: 860px) {
-    .desk { margin-left: 24px; margin-right: 24px; }
-    .feature { grid-template-columns: 1fr; gap: 32px; }
+    h1 { font-size: 33px; } h1 br { display: none; } h2 { font-size: 22px; line-height: 1.5; } .below { font-size: 22px; }
+    .shots, .duo, .duo.flip { grid-template-columns: 1fr; gap: 36px; }
     .promise ul { grid-template-columns: 1fr 1fr; }
+    .get { grid-template-columns: 1fr; gap: 20px; } .get .crate { width: 104px; height: 100px; }
   }
   @media (max-width: 480px) {
     .wrap { padding-left: 20px; padding-right: 20px; }
-    .desk { aspect-ratio: auto; height: 300px; border-radius: 12px; }
-    .desk .w1 { width: 70%; } .desk .w2 { left: 38%; width: 56%; }
-    .desk .strip { width: auto; height: 96px; max-width: none; }
+    h1 { font-size: 22px; line-height: 1.55; }
+    .btn { padding: 12px 16px; }
     .promise ul { grid-template-columns: 1fr; }
-    h1 br { display: none; }
+    .phone img { width: 100%; max-width: 312px; }
   }
 </style>
 </head>
 <body>
 
 <header class="wrap hero">
-  <p class="brand"><img src="../icon.webp?v=2" width="192" height="192" alt="">Lemon Desk<a class="lang" href="../" hreflang="ko" lang="ko">한국어</a></p>
-  <h1>While you work,<br>a lemon orchard grows<br>at the bottom of your screen.</h1>
-  <p class="lead">Three workers in lemon hats plant trees, water them, and pick ripe lemons into the crate, all in a thin strip at the very bottom of your screen. Once the orchard is grown, branch out to a field, a ranch, or the seaside. An idle game for Mac, with a Windows beta too.</p>
-  <div class="downloads">
-    <a class="download" href="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.14/LemonDesk-2.3.14.dmg"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v8.5M5.5 7.5 9 11l3.5-3.5M3 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>Download Mac beta</a>
-    <a class="download" href="#windows" data-copy-win data-done="Copied. Paste it into PowerShell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="9.5" height="9.5" rx="1.5"/><path d="M12 6V4a1.5 1.5 0 0 0-1.5-1.5h-6A1.5 1.5 0 0 0 3 4v6.5A1.5 1.5 0 0 0 4.5 12H6"/></svg><span>Copy Windows install command</span></a>
+  <p class="brand px"><img src="../icon.webp?v=2" width="192" height="192" alt="">Lemon Desk<a class="lang" href="../" hreflang="ko" lang="ko">한국어</a></p>
+  <h1>A lemon orchard grows at the bottom <br>of your screen while you work.</h1>
+  <div class="cta">
+    <a class="btn get-mac" href="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.14/LemonDesk-2.3.14.dmg"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v8.5M5.5 7.5 9 11l3.5-3.5M3 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>Download Mac beta</a>
+    <a class="btn plain" href="#video" data-play><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 3.2v11.6L14.5 9z"/></svg>Watch the video</a>
   </div>
-  <div class="tophone"><button type="button" class="download send-pc">Send the link to my computer</button><p class="meta">Lemon Desk runs on Mac and Windows. Send yourself the link and open it on your computer.</p></div>
+  <div class="tophone"><button type="button" class="btn send-pc">Send the link to my computer</button><p class="meta">Lemon Desk runs on Mac and Windows. Send yourself the link and open it on your computer.</p></div>
+  <ul class="trust">
+    <li>It’s light. Leave it open all day.</li>
+    <li>It stays out of your way. Clicks pass straight through to the window underneath.</li>
+    <li>No ads and no gacha.</li>
+  </ul>
   <p class="meta">Free beta 2.3.14, macOS 26 or later · Apple silicon and Intel Macs · 한국어·English·日本語·简体中文·繁體中文</p>
   <p class="meta">Windows beta 2.2.14, Windows 10 and 11 (64-bit) · One line in PowerShell installs it with no warning prompts (no admin rights needed). <a href="#windows">See how</a></p>
+  <p class="below px">That strip at the bottom of this page is the orchard. ↓</p>
 </header>
 
-<div class="desk" role="img" aria-label="Two work windows on a desktop; below them, in a thin strip at the bottom of the screen, workers tend lemon trees and carry fruit to the crate">
-  <div class="win w1" aria-hidden="true"><i></i><b></b><b></b><b class="s"></b><b></b><b class="s"></b></div>
-  <div class="win w2" aria-hidden="true"><i></i><b></b><b class="s"></b><b></b></div>
-  <video class="strip" src="../hero-strip.mp4?v=1" poster="../hero-strip.webp?v=1" width="1240" height="144" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-</div>
-<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.desk .strip').forEach(v=>{v.removeAttribute('autoplay');v.pause()})}</script>
-
 <main>
-  <section class="wrap feature">
-    <div>
-      <h2>A strip that never<br>covers your work</h2>
-      <p>The orchard lives in a 72pt strip just above the Dock. Clicks pass straight through to the windows underneath, and it hides itself when you use a full-screen app. As the orchard grows the strip stretches to the width of your screen, and you can hold ⌥ (Alt on Windows) and scroll to see fields beyond that. Clouds drift, birds fly by, butterflies gather on blossoming trees, and three dogs wander around guarding the house.</p>
+<section id="video">
+  <div class="wrap">
+    <h2>Lemon Desk in 30 seconds</h2>
+    <div class="film"><video src="../video/preview-en.mp4?v=5" poster="../video/preview-en.webp?v=5" width="1280" height="720" controls muted playsinline preload="none" aria-label="A 30-second Lemon Desk video: an orchard grows in a strip under work windows, followed by the field, ranch, seaside and the seasons."></video></div>
+    <details class="more">
+      <summary>More: the strip, the orchard, the workers</summary>
+      <h3>A strip that never covers your work</h3>
+      <p>The orchard lives in a 72pt strip just above the Dock. Clicks pass straight through to the windows underneath, and the strip hides itself when you use a full-screen app.</p>
+      <p>As the orchard grows, the strip stretches to the width of your screen. To see fields beyond that, hold ⌥ (Alt on Windows) and scroll.</p>
+      <p>Clouds drift and birds fly by. Butterflies gather on trees in blossom, and three dogs wander around guarding the house.</p>
+      <h3>It grows while it’s open, and faster when you drop by</h3>
+      <p>Leave it open and Apprentice Dodam goes to market, sells the crate, and brings back new trees. Drop by for a minute or two at lunch and before you leave work, sell by hand at full price, and the orchard grows faster. A crate that filled up overnight can be sold in the morning.</p>
+      <p>There are twenty kinds of trees. You start with Eureka lemons and work through kumquats, blood oranges, hallabong and pomelos to golden lemons. Some trees are special, like the Moonlight lemon that only fruits at night and the Snowflake yuja that grows faster in winter.</p>
+      <p>As harvests pile up, the Tree Rings flag changes its stars and colors, and the crate grows with its level. A big orchard unfolds into a hillside forest. When the field is full, clear the brush to the right and keep expanding. Dig around and you may turn up old things like a well or a treasure chest.</p>
+      <p>Open a lemonade stand and turn fruit into lemonade, fruit syrup and marmalade that sell for more. Fill visiting customers’ orders for tips. Rain, snow and wind pass through too.</p>
+      <h3>Workers who change as they level up</h3>
+      <p>Gear changes at levels 5, 10, 15 and 20. Workers start with an iron shovel and gloves, move on to a tool belt and a silver basket, and end with golden tools and a lemon-blossom crown. From level 10 you can hire one more worker per role, each with their own look, so six work together.</p>
+      <p>Hire Dodam the manager and they sell whenever the crate fills, plant empty plots, and pick and buy your next upgrade. The orchard keeps going over the weekend.</p>
+      <p>With Custom Dodam you line up tasks in slots, in the order you want: expand land, train workers, unlock new trees, go scrumping, help neighbors. Slots grow as Dodam levels up, and so does their haggling. You can also hand Dodam a goal instead: Thrifty, Collector, Foreman, Boss, Gardener, Barista or Pioneer.</p>
+      <p>The Book holds special lemons, bottle recipes, a sky diary and a worker album. Quirky and hidden challenges unlock titles and rewards such as your very own lemon variety.</p>
+      <p>On the Orchard Board everyone’s orchards move. You can swipe through their field, ranch and seaside and react with stamps. Make the weekly highlights and you get a trophy.</p>
+    </details>
+  </div>
+</section>
+
+<section id="workplaces">
+  <div class="wrap">
+    <h2>When the orchard is grown, open a new workplace</h2>
+    <p class="lead">Once the orchard matures you pick a career. The strip can show the orchard or your new workplace, and you switch whenever you like.</p>
+  </div>
+  <div class="wrap"><div class="tabs" role="tablist" aria-label="Choose a workplace"><button type="button" class="px" role="tab" id="job-t-orchard" aria-controls="job-orchard" aria-selected="true">Orchard</button><button type="button" class="px" role="tab" id="job-t-field" aria-controls="job-field" aria-selected="false" tabindex="-1">Field</button><button type="button" class="px" role="tab" id="job-t-ranch" aria-controls="job-ranch" aria-selected="false" tabindex="-1">Ranch</button><button type="button" class="px" role="tab" id="job-t-sea" aria-controls="job-sea" aria-selected="false" tabindex="-1">Seaside</button></div></div>
+  <div class="band">
+    <div id="job-orchard" role="tabpanel" aria-labelledby="job-t-orchard" style="--sky:#DCEFF7"><div class="scroll" tabindex="0" role="group" aria-label="Orchard: Drag the strip sideways to look around."><video data-src="../strips/orchard.mp4?v=4" data-poster="../strips/orchard.webp?v=4" width="2992" height="144" muted loop playsinline preload="none" aria-label="The orchard strip: lemon trees beside the crate and the lemonade stand, with a ladder and a fruit basket between them and workers walking by."></video></div><div class="wrap cap"><p>Three workers plant trees, water them, and pick ripe lemons into the crate.</p></div></div>
+    <div id="job-field" role="tabpanel" aria-labelledby="job-t-field" hidden style="--sky:#DCEFF7"><div class="scroll" tabindex="0" role="group" aria-label="Field: Drag the strip sideways to look around."><video data-src="../strips/field.mp4?v=4" data-poster="../strips/field.webp?v=4" width="1712" height="144" muted loop playsinline preload="none" aria-label="The field strip: corn, cabbages and tomatoes growing in beds by a greenhouse, with hills behind."></video></div><div class="wrap cap"><p>Crops change with the season. When a radish is ready, a worker yanks it out of the ground.</p></div></div>
+    <div id="job-ranch" role="tabpanel" aria-labelledby="job-t-ranch" hidden style="--sky:#DCEFF7"><div class="scroll" tabindex="0" role="group" aria-label="Ranch: Drag the strip sideways to look around."><video data-src="../strips/ranch.mp4?v=4" data-poster="../strips/ranch.webp?v=4" width="1712" height="144" muted loop playsinline preload="none" aria-label="The ranch strip: cows, sheep and chickens inside a fence in front of a red barn and a windmill."></video></div><div class="wrap cap"><p>Chickens, cows, sheep and bees live here. Cows moo when milked, and a freshly sheared sheep shakes itself off.</p></div></div>
+    <div id="job-sea" role="tabpanel" aria-labelledby="job-t-sea" hidden style="--sky:#DCEFF7"><div class="scroll" tabindex="0" role="group" aria-label="Seaside: Drag the strip sideways to look around."><video data-src="../strips/sea.mp4?v=4" data-poster="../strips/sea.webp?v=4" width="1888" height="144" muted loop playsinline preload="none" aria-label="The seaside strip: a shore and pier, lines of floats hung with seaweed and oysters, and a lighthouse."></video></div><div class="wrap cap"><p>Harvest laver, oysters and abalone with the tides. A worker rows out and hauls in the sea lines.</p></div></div>
+  </div>
+  <div class="wrap">
+    <details class="more">
+      <summary>More: careers, the co-op and the market</summary>
+      <h3>Choosing a career</h3>
+      <p>Once the orchard matures, you choose a career. The Field grows crops for every season. The Ranch has chickens, cows, sheep and bees. At the Seaside you harvest laver, oysters and abalone with the tides. Or stay in the orchard and open a Workshop that ages dried lemon and lemon curd.</p>
+      <p>Workers use the right tool for each job. They pull up radishes, milk the cows, and row out over the coral garden to haul in sea lines. Cows moo when milked, freshly sheared sheep shake themselves off, and workers high-five each other. Rare surprise moments are saved to the Book.</p>
+      <p>Before you choose, you can set your heart on a path, and a little emblem appears on the strip. Expertise earned as your career grows opens the next stage. At the fifth stage you become a Master and craft items unique to that career.</p>
+      <p>The strip can switch between the orchard and your new workplace, or change on its own to whichever one has a full crate.</p>
+      <h3>The co-op, the market, and reading the weather</h3>
+      <p>The Co-op warns you two days ahead of typhoons, droughts, cold snaps and red tides. It also handles disaster insurance, price insurance, a starter loan, and today’s prices. Delivery orders arrive every week, and now and then an old peddler pushes his cart in to sell rare goods.</p>
+      <p>At the Market you buy and sell with other orchards for co-op coins. Post something you’re looking for and you’ll be told when someone lists it. You can send neighbors seeds, young animals and fry, and trade notes made of set phrases.</p>
+    </details>
+  </div>
+</section>
+
+<section id="seasons">
+  <div class="wrap">
+    <h2>Seasons turn, and night falls</h2>
+    <p class="lead">Blossoms in spring, fallen leaves in autumn, a snowman in winter. After dark the lanterns and fireflies come on.</p>
+  </div>
+  <div class="wrap"><div class="tabs" role="tablist" aria-label="Choose a season"><button type="button" class="px" role="tab" id="season-t-spring" aria-controls="season-spring" aria-selected="true">Spring</button><button type="button" class="px" role="tab" id="season-t-autumn" aria-controls="season-autumn" aria-selected="false" tabindex="-1">Autumn</button><button type="button" class="px" role="tab" id="season-t-winter" aria-controls="season-winter" aria-selected="false" tabindex="-1">Winter</button><button type="button" class="px" role="tab" id="season-t-night" aria-controls="season-night" aria-selected="false" tabindex="-1">Night</button></div></div>
+  <div class="band">
+    <div id="season-spring" role="tabpanel" aria-labelledby="season-t-spring" style="--sky:#E3F1EC"><div class="scroll" tabindex="0" role="group" aria-label="Spring: Drag the strip sideways to look around."><video data-src="../strips/spring.mp4?v=4" data-poster="../strips/spring.webp?v=4" width="1636" height="144" muted loop playsinline preload="none" aria-label="The orchard strip in spring: wildflowers under the trees and workers walking between them."></video></div></div>
+    <div id="season-autumn" role="tabpanel" aria-labelledby="season-t-autumn" hidden style="--sky:#F6E7CB"><div class="scroll" tabindex="0" role="group" aria-label="Autumn: Drag the strip sideways to look around."><video data-src="../strips/autumn.mp4?v=4" data-poster="../strips/autumn.webp?v=4" width="1636" height="144" muted loop playsinline preload="none" aria-label="The orchard strip in autumn: fallen leaves under the trees and birds flying past."></video></div></div>
+    <div id="season-winter" role="tabpanel" aria-labelledby="season-t-winter" hidden style="--sky:#E6EEF2"><div class="scroll" tabindex="0" role="group" aria-label="Winter: Drag the strip sideways to look around."><video data-src="../strips/winter.mp4?v=4" data-poster="../strips/winter.webp?v=4" width="1636" height="144" muted loop playsinline preload="none" aria-label="The orchard strip in winter: snow falling and a snowman beside the trees."></video></div></div>
+    <div id="season-night" role="tabpanel" aria-labelledby="season-t-night" hidden style="--sky:#1E2638"><div class="scroll" tabindex="0" role="group" aria-label="Night: Drag the strip sideways to look around."><video data-src="../strips/night.mp4?v=4" data-poster="../strips/night.webp?v=4" width="2118" height="144" muted loop playsinline preload="none" aria-label="The orchard strip at night: a lit lantern by the stand and guests walking under the trees."></video></div></div>
+  </div>
+  <div class="wrap">
+    <details class="more">
+      <summary>More: styling and the Book</summary>
+      <h3>An orchard styled your way</h3>
+      <p>There are Sunshine, Spring, Sunset and Moonlit themes, and seven outfit colors for each worker. The strip follows the time of day: warm in the morning, glowing at sunset, and lit by lanterns and fireflies at night.</p>
+      <h3>Twenty trees to collect, twenty hidden secrets</h3>
+      <p>Every tree you plant and fruit you pick goes into the Book. Trees you haven’t met yet wait as silhouettes. Secrets are hidden on Monday mornings, at quitting time and on holidays, and each one you find fills in your secrets log.</p>
+      <p>Save and share each week’s harvest as a card. The orchard changes with the seasons: spring blossoms, a lemonade stand, falling leaves, snowmen.</p>
+    </details>
+  </div>
+</section>
+
+<section id="make">
+  <div class="wrap">
+    <h2>Make it yours</h2>
+    <div class="shots">
+      <figure><picture><img src="../screens/seal-make-light-en.webp?v=5" width="1000" height="1198" loading="lazy" decoding="async" alt="Choosing a Lemon Seal in the manage window: a yellow seal with a star in the middle, and rows for color, core and rim."></picture><figcaption><h3>Lemon Seal</h3><p>A signature you choose once. It’s stamped on everything you make in the Workshop.</p></figcaption></figure>
+      <figure><picture><img src="../screens/ws-tree-light-en.webp?v=5" width="1000" height="1198" loading="lazy" decoding="async" alt="The Lemon Workshop in the manage window: a tree built in layers, the parts list and color slots."></picture><figcaption><h3>Lemon Workshop</h3><p>Make trees and fruit, friends that roam your strip, and decorations. Pick a shape and colors, and one button puts it on the strip.</p></figcaption></figure>
     </div>
-    <figure><img src="../shot-01.webp?v=3" width="1600" height="756" loading="lazy" decoding="async" alt="Below a document window, a thin strip with lemon trees and workers runs along the bottom of the screen, with part of it magnified: clouds, butterflies around the trees, a dog wandering."></figure>
-  </section>
-  <section class="wrap feature">
+    <details class="more">
+      <summary>More: the Lemon Workshop</summary>
+      <h3>Make your own trees and friends in the Lemon Workshop</h3>
+      <p>As your crate grows, the Lemon Workshop opens. You make trees and fruit at the Tree bench, guests that roam your strip at the Friend bench, and decorations at the Trinket bench.</p>
+      <p>Pick what to make, tap a shape and colors you like, and one button puts it on your strip. To go further, stack parts in layers and paint colors and patterns. You can touch up a few pixels by hand.</p>
+      <p>Your trees grow in a variety garden next to the crate. Your friends walk, hop and fly along the strip. Every work carries your Lemon Seal, a signature you choose once.</p>
+      <p>Send a work to a neighbor by tapping their face, or to any friend with a single link. You can put works you find while browsing straight onto your strip. The week’s Most Spread Work rides the Show Cart across every orchard strip.</p>
+    </details>
+  </div>
+</section>
+
+<section id="neighbors">
+  <div class="wrap duo flip">
+    <figure class="winshot"><picture><img src="../screens/neighbors-light-en.webp?v=5" width="1000" height="1198" loading="lazy" decoding="async" alt="The Neighbors page in the manage window: two neighbors’ orchard strips with Water, Gift and Note buttons."></picture></figure>
     <div>
-      <h2>It grows while it's open,<br>and faster when you drop by</h2>
-      <p>Just leave it open and Apprentice Dodam goes to market, sells the crate, and brings back new trees. Drop by for a minute or two at lunch and before you leave work to sell by hand at full price and grow faster. As harvests pile up, the Tree Rings flag changes its stars and colors, the crate grows with its level, and a big orchard unfolds into a hillside forest. Sell the crate that filled up overnight, and bring in twenty kinds of trees one by one, from Eureka lemons to kumquats, blood oranges, hallabong, pomelos, and golden lemons. There are special trees too, like the Moonlight lemon that only fruits at night and the Snowflake yuja that grows faster in winter. When the field is full, clear the brush to the right and keep expanding; dig around and you’ll turn up old things like a well or a treasure chest. Open a lemonade stand to turn fruit into lemonade, fruit syrup, and marmalade that sell for more, and fill visiting customers’ orders for tips. Rain, snow, and wind roll through as well.</p>
+      <h2>Go water a neighbor’s orchard</h2>
+      <p class="lead">Water a neighbor’s trees twice a day and their orchard grows faster. Your worker walks over to their strip, waters, and waves hello.</p>
+      <p class="lead">See orchards other people have grown on the <a href="../brag/">Orchard Board</a>.</p>
+    <details class="more">
+      <summary>More: neighbors</summary>
+      <h3>Water each other’s trees, trade fruit with neighbors</h3>
+      <p>In Find Neighbors, send a request to any orchard you like. Once they accept, you’re neighbors. You can decline or block requests you receive. For friends, an invite link is enough.</p>
+      <p>Water a neighbor’s trees twice a day (morning and afternoon) and their orchard grows faster. Your worker walks over to their strip to water and wave hello.</p>
+      <p>For a much newer neighbor you can send a worker on a visit, along with a basket of pricey fruit and saplings they haven’t unlocked yet. When they graduate, you get a teacher’s flag.</p>
+      <p>As Thanks build up, you unlock decorations like benches, flower pots and birdhouses. Neighbors pull the weeds that pile up while you’re away.</p>
+    </details>
     </div>
-    <figure><img src="../shot-02.webp?v=3" width="1600" height="756" loading="lazy" decoding="async" alt="The orchard field page in the manage window: sidebar, crate gauge, coins, Sell All button, and the list of trees to plant."></figure>
-  </section>
-  <section class="wrap feature">
+  </div>
+  <div class="band solo" style="--sky:#DCEFF7"><div class="scroll" tabindex="0" role="group" aria-label="Drag the strip sideways to look around."><video data-src="../strips/visit.mp4?v=4" data-poster="../strips/visit.webp?v=4" width="1636" height="144" muted loop playsinline preload="none" aria-label="A neighbor’s worker visits the orchard strip and waters a tree."></video></div></div>
+</section>
+
+<section id="phone">
+  <div class="wrap duo">
     <div>
-      <h2>Sell and plant from your phone,<br>even when your computer is off</h2>
-      <p>Turn on Phone view in Settings and scan the QR code once. Your orchard shows up in your phone’s browser looking just like the strip (busy workers, dogs, clouds and butterflies included), with the same crate and time-until-full as on your computer, and you can sell, plant, hire workers, help neighbors, send scrumping raids, and even rearrange decorations and outfit colors. The strip stays at the bottom of the screen and shows whichever workplace you pick (field, ranch, or seaside), and careers, the co-op, and the market work just like in the manager window on your computer. If your computer is asleep or off, what you do on the phone is queued and applied as if it happened at that moment when it wakes up; watering and gifts for neighbors go out right away. No app to install, no sign-in, and it works away from home. On Mac or Windows you can also turn on AI Connection in Settings, click [Connect] next to Claude or Codex, and hand the orchard over in plain words: “sell everything,” “help my neighbors.” Using a work Mac, a home Mac, and a Windows PC? Turn on Device Sync and link them with one code to keep growing the same orchard (it grows on one device at a time and moves with you when you switch).</p>
+      <h2>Sell and plant from your phone, even when your computer is off</h2>
+      <p class="lead">Turn on Phone view in Settings and scan the QR code once. Your orchard opens in your phone’s browser, with no app to install and no sign-in.</p>
+    <details class="more">
+      <summary>More: Phone view, AI Connection, Device Sync</summary>
+      <h3>Phone view</h3>
+      <p>Turn on Phone view in Settings and scan the QR code once. Your orchard shows up in your phone’s browser looking just like the strip, with busy workers, dogs, clouds and butterflies. There’s no app to install and no sign-in, and it works away from home.</p>
+      <p>You see the same crate and time-until-full as on your computer, and you can sell, plant and hire workers. You can help neighbors, send scrumping raids, and rearrange decorations and outfit colors. The strip stays at the bottom of the screen and shows whichever workplace you pick: field, ranch or seaside. Careers, the co-op and the market work the same as in the manage window on your computer.</p>
+      <p>If your computer is asleep or off, what you do on the phone is queued and applied when it wakes, as if it happened at that moment. Watering and gifts for neighbors go out right away.</p>
+      <h3>AI Connection</h3>
+      <p>On Mac or Windows, turn on AI Connection in Settings and click [Connect] next to Claude or Codex. Then you can hand the orchard over in plain words, like “sell everything” or “help my neighbors.”</p>
+      <h3>Device Sync</h3>
+      <p>If you use a work Mac, a home Mac and a Windows PC, turn on Device Sync and link them with one code to keep growing the same orchard. It grows on one device at a time and moves with you when you switch.</p>
+    </details>
     </div>
-    <figure><img src="../shot-06.webp?v=4" width="1600" height="756" loading="lazy" decoding="async" alt="Three phone screens: the crate with Sell All and what to buy next; tree replanting tiles; the night view. On every screen the orchard strip stays just above the bottom tabs."></figure>
-  </section>
-  <section class="wrap robot" id="robot">
-    <div class="card">
+    <figure class="phone"><img src="../screens/phone-en.webp?v=5" width="312" height="664" loading="lazy" decoding="async" alt="A phone screen: the crate with a Sell All button, what to buy next, and the orchard strip just above the bottom tabs."></figure>
+  </div>
+  <div class="wrap">
+    <div class="robot" id="robot">
+      <span class="bot" aria-hidden="true"></span>
       <div>
-        <span class="tag">Made by a player</span>
-        <h2>Busy day?<br>Let Lemon Robot handle it</h2>
-        <p>Lemon Robot, made by one of our players, stands at the left end of the strip and turns into a drone to fly off and do the work.</p>
-        <ul>
+        <h3>Busy day? Let Lemon Robot handle it</h3>
+        <p>A helper one of our players made for Lemon Desk. It stands at the left end of the strip and turns into a drone when there’s work to do.</p>
+        <p><a href="https://lemonrobot.interaction.hnine.com/">Meet Lemon Robot</a></p>
+        <p class="meta">Lemon Robot isn’t made by the Lemon Desk team. For questions and updates, see its page. Robot art: Lemon Robot.</p>
+        <details class="more">
+          <summary>More: what Lemon Robot does</summary>
+          <ul>
           <li>Sells your crate every five minutes</li>
           <li>Buys whichever upgrade pays for itself fastest</li>
           <li>Hover over it to see what it did today and what’s next</li>
         </ul>
-        <p class="meta">No Claude or Codex subscription needed. Just turn on Phone view in Lemon Desk settings (and AI Connection if you want it to buy ranch animals too). Mac and Windows; its page is in Korean.</p>
-        <a class="download" href="https://lemonrobot.interaction.hnine.com/">Meet Lemon Robot<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5"/></svg></a>
-        <p class="meta">Lemon Robot isn’t made by the Lemon Desk team. For questions and updates, see its page. Robot art: Lemon Robot.</p>
+          <p class="meta">No Claude or Codex subscription needed. Just turn on Phone view in Lemon Desk settings (and AI Connection if you want it to buy ranch animals too). Mac and Windows; its page is in Korean.</p>
+        </details>
       </div>
-      <figure class="scene" role="img" aria-label="A small robot in a lemon hat stands at the left end of the orchard strip, then turns into a drone and flies over the orchard and back.">
-        <video src="../hero-strip.mp4?v=1" poster="../hero-strip.webp?v=1" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-        <span class="bot idle"></span><span class="bot drone"></span>
-      </figure>
-      <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('.scene video');v.removeAttribute('autoplay');v.pause()}</script>
     </div>
-  </section>
-  <details class="wrap more">
-    <summary>More: new workplaces, co-op and market, neighbors, workers, style, the Lemon Workshop, the Book</summary>
-  <section class="wrap feature">
-    <div>
-      <h2>When the orchard is grown,<br>a new workplace</h2>
-      <p>Once the orchard matures, you choose a career: a Field with crops for every season, a Ranch with chickens, cows, sheep, and bees, the Seaside where you harvest laver, oysters, and abalone with the tides, or an Orchard Workshop where you age dried lemon and lemon curd. Workers use the right tool for each job: they pull up radishes, milk the cows, and row out over the coral garden to haul in sea lines. The animals react, too. Cows moo when milked, freshly sheared sheep shake themselves off, and workers high-five each other. Rare surprise moments are saved to the Book. Even before you choose, you can set your heart on a path and a little emblem appears on the strip. Earn Expertise as your career grows to open the next stage, and at the fifth stage you become a Master who crafts items unique to that career. The strip can switch between the orchard and your new workplace, or change on its own to whichever one has a full crate.</p>
-    </div>
-    <figure><img src="../shot-08.webp?v=1" width="1600" height="756" loading="lazy" decoding="async" alt="The career picker: four cards for Orchard Workshop, Field, Ranch, and Seaside with star ratings for effort, weather risk, and income swings, the Ranch card checked. The ranch and seaside strips are shown large on the left."></figure>
-  </section>
-  <section class="wrap feature">
-    <div>
-      <h2>The co-op, the market,<br>and reading the weather</h2>
-      <p>The Co-op warns you two days ahead of typhoons, droughts, cold snaps, and red tides, and puts disaster insurance, price insurance, a starter loan, and today’s prices in one place. Delivery orders arrive every week, and now and then an old peddler pushes his cart in to sell rare goods. At the Market you buy and sell with other orchards for co-op coins, and if you post something you’re looking for, you’ll be told when someone lists it. You can send seeds, young animals, and fry to neighbors, and trade notes made of set phrases.</p>
-    </div>
-    <figure><img src="../shot-09.webp?v=1" width="1600" height="756" loading="lazy" decoding="async" alt="The co-op page: a week’s forecast with a typhoon marked and a typhoon warning card, plus today’s and tomorrow’s prices for each strip. On the left, a storm-swept field strip and a snowy ranch strip."></figure>
-  </section>
-  <section class="wrap feature">
-    <div>
-      <h2>Water each other’s trees,<br>trade fruit with neighbors</h2>
-      <p>In Find Neighbors, send a request to any orchard you like; once they accept, you’re neighbors (you can also decline or block requests). For friends, just send an invite link. Water a neighbor’s trees twice a day (morning and afternoon) to help their orchard grow faster, and your worker walks over to their strip to water and wave hello. For a much newer neighbor you can send a worker on a visit, plus a basket of pricey fruit and saplings they haven’t unlocked yet. When they graduate, you get a teacher’s flag. As Thanks build up you unlock decorations like benches, flower pots, and birdhouses, and neighbors pull the weeds that pile up while you’re away.</p>
-    </div>
-    <figure><img src="../shot-07.webp?v=2" width="1600" height="756" loading="lazy" decoding="async" alt="The Neighbors page: a postcard of a neighbor’s orchard with Water, Gift, and Note buttons. On the left, a neighbor’s worker visits the strip to water a tree beside a mailbox and bench."></figure>
-  </section>
-  <section class="wrap feature">
-    <div>
-      <h2>Workers who change<br>as they level up</h2>
-      <p>Gear changes at levels 5, 10, 15, and 20, from an iron shovel and gloves to a tool belt, a silver basket, and finally golden tools and a lemon-blossom crown. From level 10 you can hire one more worker per role, each with their own look, so six work together. Hire Dodam the manager and they’ll sell whenever the crate fills, plant empty plots, and even pick and buy your next upgrade, so the orchard keeps going over the weekend. With Custom Dodam you line up tasks in slots (expand land, train workers, unlock new trees, scrumping, help neighbors) in the order you want. Slots grow as Dodam levels up; you can also hand Dodam a goal instead, as a Thrifty, Collector, Foreman, Boss, Gardener, Barista, or Pioneer Dodam, and their haggling improves too.</p>
-      <p>The Book holds special lemons, bottle recipes, a sky diary, and a worker album, and quirky and hidden challenges unlock titles and rewards like your very own lemon variety. On the Orchard Board, everyone’s orchards move, you can swipe through their field, ranch, and seaside, you react with stamps, and making the weekly highlights earns a trophy.</p>
-    </div>
-    <figure><img src="../shot-03.webp?v=3" width="1600" height="756" loading="lazy" decoding="async" alt="The orchard workers page: portraits of six workers, their gear stage and a preview of the next gear, and the second worker who joins each role."></figure>
-  </section>
-  <section class="wrap feature">
-    <div>
-      <h2>An orchard<br>styled your way</h2>
-      <p>Pick from Sunshine, Spring, Sunset, and Moonlit themes and seven outfit colors for each worker. The orchard follows the time of day: warm in the morning, glowing at sunset, and lit by lanterns and fireflies at night.</p>
-    </div>
-    <figure><img src="../shot-04.webp?v=4" width="1600" height="756" loading="lazy" decoding="async" alt="The Style page: themes, time-of-day light, and each worker’s character and outfit color. On the left, day, evening, and night strips side by side."></figure>
-  </section>
-  <section class="wrap feature">
-    <div>
-      <h2>Make your own trees and friends<br>in the Lemon Workshop</h2>
-      <p>As your crate grows, the Lemon Workshop opens. Make trees and fruit at the Tree bench, guests that roam your strip at the Friend bench, and decorations at the Trinket bench. Pick what to make, tap a shape and colors you like, and one button puts it on your strip. Want more? Stack parts in layers, paint colors and patterns, and touch up a few pixels by hand. Your trees grow in a variety garden next to the crate, and your friends walk, hop and fly along the strip. Every work carries your Lemon Seal, a signature you choose once. Send works to neighbors with a tap or to any friend with a single link, put works you find while browsing right on your strip, and the week’s Most Spread Work rides the Show Cart across every orchard strip.</p>
-    </div>
-    <figure><img src="shot-10.webp?v=1" width="1600" height="756" loading="lazy" decoding="async" alt="The Lemon Workshop in the manage window: the layer list and parts, color slots, and six variation candidates from Shuffle. On the left, the strip shows trees in the variety garden by the crate and a guest walking along."></figure>
-  </section>
-  <section class="wrap feature">
-    <div>
-      <h2>Twenty trees to collect,<br>twenty hidden secrets</h2>
-      <p>Every tree you plant and fruit you pick goes into the Book, while trees you haven’t met yet wait as silhouettes. Find the secrets hidden on Monday mornings, at quitting time, and on holidays to fill your secrets log. Save and share each week’s harvest as a card, and watch the orchard change with the seasons: spring blossoms, a lemonade stand, falling leaves, and snowmen.</p>
-    </div>
-    <figure><img src="../shot-05.webp?v=3" width="1600" height="756" loading="lazy" decoding="async" alt="The Book: sections for trees, secrets, and bottle recipes, counts of trees planted and fruit picked, and silhouettes for trees not yet planted."></figure>
-  </section>
-  </details>
-  <section class="wrap win" id="windows">
-    <h2>On Windows,<br>install with one line</h2>
-    <p>Paste the line below into PowerShell. It downloads the installer, checks that it matches the published file, and then installs. No browser warning, no “Windows protected your PC” prompt, and no admin rights needed.</p>
-    <div class="cmd"><code>irm https://github.com/cbs9799/lemondesk-web/releases/download/windows/install.ps1 | iex</code><button type="button" data-copy-win data-done="Copied">Copy</button></div>
-    <ol class="steps">
-      <li><p>Right-click the Start button and choose <b>Terminal</b> (not the one marked Admin). On Windows 10 it’s <b>Windows PowerShell</b>.</p><img class="tall" src="../win-install/menu.webp" width="213" height="560" loading="lazy" decoding="async" alt="The Start button’s right-click menu with Terminal selected, just above Terminal (Admin)."></li>
-      <li><p>Paste the line (Ctrl+V or right-click) and press Enter.</p><img src="../win-install/paste.webp" width="1084" height="102" loading="lazy" decoding="async" alt="A PowerShell window with the install command pasted in."></li>
-      <li><p>In a minute or two you’ll see the “done” message and the orchard strip appears at the bottom of your screen. Next time, start Lemon Desk from the Start menu. The app keeps itself updated.</p><img src="../win-install/done.webp" width="1084" height="214" loading="lazy" decoding="async" alt="PowerShell showing three progress lines (downloading, installing, done) and the lemon orchard strip at the bottom of the screen."></li>
-    </ol>
-    <details class="why">
-      <summary>Why does the browser download show a warning?</summary>
-      <ul>
-        <li>Lemon Desk for Windows is a free beta without a code-signing certificate yet (we’re getting one). So when you download the installer in a browser, Windows treats it as coming from an “unknown publisher” and warns you.</li>
-        <li>The one-line install fetches the same installer, but first checks it against the SHA-256 value published next to it on GitHub and stops if they differ. You can read <a href="https://github.com/cbs9799/lemondesk-web/releases/download/windows/install.ps1">the script</a> to see exactly what it does.</li>
-        <li>It installs only into your user folder (<code>%LOCALAPPDATA%\LemonDesk</code>) and uses no admin rights, drivers, or background services. To remove it, go to Settings &gt; Apps &gt; Installed apps and uninstall Lemon Desk.</li>
-        <li>Prefer the installer? <a href="https://github.com/cbs9799/lemondesk-web/releases/download/windows/LemonDesk-win-Setup.exe">Download it here</a>, then click <b>More info → Run anyway</b> the first time.</li>
-        <li>On Windows 11 PCs with Smart App Control turned on, the app may not open either way until it’s signed.</li>
-      </ul>
-    </details>
-  </section>
+  </div>
+</section>
 
-  <section class="wrap promise">
+<section class="promise">
+  <div class="wrap">
     <h2>The beta is free.</h2>
     <ul>
       <li><b>No ads</b>Nothing pops up while you play.</li>
@@ -332,34 +355,68 @@
       <li><b>No gacha, no login rewards</b>It never nags you to come back every day.</li>
       <li><b>Only what’s needed</b>Your orchard stays on your computer; the server gets only what the features you turn on need. <a href="../privacy.html">Details</a></li>
     </ul>
-  </section>
+    <p class="latest"><b>Latest update</b> <span id="latest"></span> <a href="../brag/#updates">All update news</a></p>
+  </div>
+</section>
 
-  <section class="wrap closing">
-    <h2>Start growing your orchard<br>this afternoon.</h2>
-    <div class="downloads">
-      <a class="download" href="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.14/LemonDesk-2.3.14.dmg"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v8.5M5.5 7.5 9 11l3.5-3.5M3 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>Download Mac beta</a>
-      <a class="download" href="#windows" data-copy-win data-done="Copied. Paste it into PowerShell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="9.5" height="9.5" rx="1.5"/><path d="M12 6V4a1.5 1.5 0 0 0-1.5-1.5h-6A1.5 1.5 0 0 0 3 4v6.5A1.5 1.5 0 0 0 4.5 12H6"/></svg><span>Copy Windows install command</span></a>
+<section id="download">
+  <div class="wrap get">
+    <img class="crate" src="../m/sprites/crate-2.png" width="52" height="50" loading="lazy" alt="">
+    <div>
+      <h2>Start growing your orchard this afternoon.</h2>
+      <div class="cta">
+        <a class="btn get-mac" href="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.14/LemonDesk-2.3.14.dmg"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v8.5M5.5 7.5 9 11l3.5-3.5M3 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>Download Mac beta</a>
+      </div>
+      <div class="tophone"><button type="button" class="btn send-pc">Send the link to my computer</button><p class="meta">Lemon Desk runs on Mac and Windows. Send yourself the link and open it on your computer.</p></div>
+      <p class="meta">Free beta 2.3.14, macOS 26 or later. See orchards other people have grown on the <a href="../brag/">Orchard Board</a>.</p>
+      <div class="winrow" id="windows">
+        <h3>Windows</h3>
+        <div class="cta">
+          <button type="button" class="btn plain get-win" data-copy-win data-done="Copied. Paste it into PowerShell"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="9.5" height="9.5" rx="1.5"/><path d="M12 6V4a1.5 1.5 0 0 0-1.5-1.5h-6A1.5 1.5 0 0 0 3 4v6.5A1.5 1.5 0 0 0 4.5 12H6"/></svg><span>Copy Windows install command</span></button>
+          <a href="windows/">How to install</a>
+        </div>
+        <p class="meta">Windows beta 2.2.14, Windows 10 and 11 (64-bit) · One line in PowerShell installs it with no warning prompts (no admin rights needed).</p>
+      </div>
     </div>
-    <div class="tophone"><button type="button" class="download send-pc">Send the link to my computer</button><p class="meta">Lemon Desk runs on Mac and Windows. Send yourself the link and open it on your computer.</p></div>
-    <p class="meta">Free beta 2.3.14, macOS 26 or later. See orchards other people have grown on the <a href="../brag/">Orchard Board</a>.</p>
-    <p class="meta">Windows beta 2.2.14, Windows 10 and 11 (64-bit) · One line in PowerShell installs it with no warning prompts (no admin rights needed). <a href="#windows">See how</a></p>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer class="wrap">
   <div class="foot">
-    <span>© 2026 Lemon Desk</span>
+    <span>© 2026 Lemon Grove</span>
     <span>Contact <a href="mailto:hello@lemongrove.club">hello@lemongrove.club</a></span>
-    <span><a href="../brag/">Orchard Board</a> · <a href="../privacy.html">Privacy policy</a></span>
+    <span><a href="../brag/">Orchard Board</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms.html#en">Terms</a></span>
   </div>
 </footer>
 
+<div class="dock" role="img" aria-label="In a strip along the bottom of the screen, workers in lemon hats tend lemon trees and carry fruit to the crate"><div class="dock-in"><video muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div></div>
+
 <script>
+// 띠·영상: 움직임 줄이기를 켠 사람에게는 영상을 틀지 않고 첫 장면만 보인다. STRIPV 는 scripts/site-strips.sh strips 를 다시 돌리면 올린다(CSS 의 ?v= 와 같이).
+const R='../',STRIPV='4',calm=matchMedia('(prefers-reduced-motion: reduce)'),dark=matchMedia('(prefers-color-scheme: dark)');
+// 고정 띠는 알파 있는 영상: 사파리(모든 iOS 브라우저 포함)는 HEVC 알파 mov, 나머지는 VP9 알파 webm. 서로의 파일은 알파 없이 틀어 버려서 source 둘로 맡기지 않는다.
+const dock=document.querySelector('.dock video'),dockBox=document.querySelector('.dock'),hevc=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|Android/.test(navigator.userAgent);
+function setDock(){dockBox.classList.remove('live');if(calm.matches){dock.removeAttribute('src');dock.load();return}dock.src=R+'strips/'+(dark.matches?'dock-night':'dock-day')+(hevc?'.mov':'.webm')+'?v='+STRIPV;dock.play().catch(()=>{})}
+dock.addEventListener('playing',()=>dockBox.classList.add('live'));dock.addEventListener('error',()=>dockBox.classList.remove('live'));
+setDock();dark.addEventListener('change',setDock);calm.addEventListener('change',setDock);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){v.poster=v.dataset.poster;if(!calm.matches){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}}else v.pause()}),{rootMargin:'300px 0px'});
+  document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v))}
+else document.querySelectorAll('video[data-src]').forEach(v=>v.poster=v.dataset.poster);
+document.querySelectorAll('[role=tablist]').forEach(tl=>{const tabs=[...tl.querySelectorAll('[role=tab]')];
+  const pick=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();pick(n)}}})});
+document.querySelector('[data-play]').addEventListener('click',()=>document.querySelector('.film video').play().catch(()=>{}));
 document.querySelectorAll('.send-pc').forEach(b=>b.onclick=()=>{const url=location.origin+location.pathname,title='Lemon Desk: open on your computer';
-  navigator.share?navigator.share({title,url}).catch(()=>{}):location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url)})
+  navigator.share?navigator.share({title,url}).catch(()=>{}):location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url)});
 const WIN='irm https://github.com/cbs9799/lemondesk-web/releases/download/windows/install.ps1 | iex';
 document.querySelectorAll('[data-copy-win]').forEach(b=>b.addEventListener('click',async()=>{const t=b.querySelector('span')||b,was=t.textContent;
-  try{await navigator.clipboard.writeText(WIN);t.textContent=b.dataset.done;setTimeout(()=>t.textContent=was,2500)}catch{}}))
+  try{await navigator.clipboard.writeText(WIN);t.textContent=b.dataset.done;setTimeout(()=>t.textContent=was,2500)}catch{}}));
+// 최근 업데이트 한 줄: 배포 때마다 release.sh 가 새로 올리는 releases.json 맨 앞
+const latest=document.getElementById('latest'),getLatest=()=>fetch(R+'releases.json').then(r=>r.json()).then(d=>{const e=d[0],n=(e.notes['en']||e.notes.ko)[0];
+  latest.textContent=e.version+' · '+e.date+' · '+n.split(/(?<=[.。])\s/)[0]}).catch(()=>{});
+if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();getLatest()}},{rootMargin:'600px 0px'}).observe(latest);else getLatest();
 </script>
 </body>
 </html>

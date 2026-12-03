@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lemon Desk 자랑 게시판">
 <meta property="og:description" content="서로 키운 레몬 과수원을 구경하고 별을 주는 곳.">
-<meta property="og:image" content="https://lemongrove.club/lemondesk/og.jpg?v=3">
+<meta property="og:image" content="https://lemongrove.club/lemondesk/og.jpg?v=4">
 <link rel="icon" href="../icon.png?v=2">
 <style>
   :root {
@@ -301,7 +301,7 @@
     const home = document.querySelector('.foot a[data-t="home"]');
     if (home) { home.nextSibling?.remove(); home.remove(); } // 뒤의 ' · ' 도
   }
-const MV = '?v=2019'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 꼬리표(폰 V 와 같이 올린다)
+const MV = '?v=2022'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 꼬리표(폰 V 와 같이 올린다)
 // 언어: 폰 페이지(site/m/index.html)와 같은 판정. 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js)를 먼저 받는다
 ((main) => {
   const lang = (() => { for (const l of navigator.languages || [navigator.language || '']) { const s = l.toLowerCase(); if (/^(ko|en|ja)\b/.test(s)) return s.slice(0, 2); if (/^zh\b/.test(s)) return /hant|-(tw|hk|mo)\b/.test(s) ? 'zh-Hant' : 'zh-Hans'; } return 'en'; })();
@@ -641,16 +641,17 @@ const MV = '?v=2019'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     const L = s.live = {world, trees, theme, W, on: !seen, season: Motion.season(new Date().getMonth() + 1)};
     idxReady.then(() => {
       if (!idx) return;
-      const gnd = el('div', 'gnd'); world.append(gnd);
-      art('ground-pair', null, theme).then(u => { gnd.style.backgroundImage = `url("${u}")`; });
+      // 2.3.15 잔디 땅: 폰·맥 띠와 같게 나무는 풀 뒤(z 3, 2pt 위), 같은 풀을 앞(z 5)에 한 번 더 깔아 밑동이 풀에서 올라온다
+      const gnd = el('div', 'gnd'), lip = el('div', 'gnd'); lip.style.zIndex = 5; world.append(gnd, lip);
+      art('ground-meadow-pair', null, theme).then(u => { gnd.style.backgroundImage = lip.style.backgroundImage = `url("${u}")`; });
       // 소품 자리(0~1)는 맥 decorSpan(창고 오른쪽 ~ 10번째 나무 옆)과 같은 구간
       for (const d of (Array.isArray(sc.decor) ? sc.decor : []).slice(0, 10)) {
         const name = d && [d.id + '-0', d.id].find(n => idx[n]); if (!name) continue;
-        show(sp(world, 5, Math.round(clamp(X0 + 20 + (+d.x || 0) * (treeX(9) + 36 - X0 - 20), 20, W - 30)), 8), name, {theme});
+        show(sp(world, 6, Math.round(clamp(X0 + 20 + (+d.x || 0) * (treeX(9) + 36 - X0 - 20), 20, W - 30)), 8), name, {theme});
       }
       const xmas = Farm.xmasOn(), piece = (host, z, name, x, y, phase = 0) => { if (idx[name]) show(sp(host, z, Math.round(x * 2), Math.round(y * 2)), name, {theme, clip: Motion.even(2, Farm.Xmas.blink), offset: phase % 8 * 0.3}); };
       trees.forEach((t, i) => {
-        const stage = clamp(t.s | 0, 0, 7), name = `tree-${t.k}-${stage}`, e = sp(world, 10, treeX(i), 12); show(e, name, {theme});
+        const stage = clamp(t.s | 0, 0, 7), name = `tree-${t.k}-${stage}`, e = sp(world, 3, treeX(i), 16); show(e, name, {theme});
         if (xmas) Farm.Xmas.tree(xmasBox[name], stage, i, false).forEach(([n, x, y, phase], k) => piece(e, k + 1, n, x, y, phase)); // 폰과 같은 수관 장식·꼭대기 별
       });
       if (xmas) { piece(world, 9, 'xmas-fir', 20, 3); piece(world, 9, 'xmas-gifts', 33, 2); } // ponytail: 게시판 띠에는 창고·가판대가 없어 왼쪽 마당에 꼬마 트리·선물만

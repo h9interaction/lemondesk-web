@@ -25,14 +25,14 @@
   @font-face { font-family: "Galmuri11"; src: url(../fonts/galmuri11-bold-site.woff2?v=4) format("woff2"); font-weight: 700; font-display: swap; }
   :root {
     --bg: #FFFBEC; --ink: #23511F; --text: #3E4A33; --muted: #656F58; --line: #E6DDBD; --lemon: #F5CE2E; --soft: #FFF3C2;
-    --dock: 144px; --dockw: 2992px; --dockimg: url(../strips/dock-day.webp?v=4);
+    --dock: 72px; --dockw: 1496px; --dockimg: url(../strips/dock-day.webp?v=4);
     --gap: clamp(88px, 12vw, 152px);
   }
-  @media (min-width: 2993px) { :root { --dock: 288px; --dockw: 5984px; } }
+  @media (min-width: 2993px) { :root { --dock: 144px; --dockw: 2992px; } }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #1E2638; --ink: #EEF3DF; --text: #CDD4C6; --muted: #9DA7A8; --line: #36415B; --soft: #29334C; --dockw: 2118px; --dockimg: url(../strips/dock-night.webp?v=4); }
+    :root { --bg: #1E2638; --ink: #EEF3DF; --text: #CDD4C6; --muted: #9DA7A8; --line: #36415B; --soft: #29334C; --dockw: 1059px; --dockimg: url(../strips/dock-night.webp?v=4); }
   }
-  @media (prefers-color-scheme: dark) and (min-width: 2119px) { :root { --dock: 288px; --dockw: 4236px; } }
+  @media (prefers-color-scheme: dark) and (min-width: 2119px) { :root { --dock: 144px; --dockw: 2118px; } }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -59,6 +59,8 @@
   /* 화면 맨 아래 띠: 게임처럼 늘 붙어 있고, 하늘은 투명해서 본문이 뒤로 지나가고, 클릭도 지나간다 */
   .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; height: var(--dock); overflow: hidden; pointer-events: none; }
   .dock.live .dock-in { background-image: none; } /* 영상이 돌면 뒤의 첫 장면 그림을 치운다(하늘이 투명해서 겹쳐 보인다) */
+  @media (min-width: 1497px) { .dock-in { margin: 0 auto; } }
+  @media (prefers-color-scheme: dark) and (min-width: 1060px) { .dock-in { margin: 0 auto; } }
   .dock-in { width: var(--dockw); height: 100%; background: var(--dockimg) left top / auto 100% no-repeat; image-rendering: pixelated; }
   .dock video { height: 100%; width: auto; max-width: none; image-rendering: pixelated; }
   @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {

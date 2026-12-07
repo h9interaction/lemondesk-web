@@ -1,5 +1,27 @@
 [
   {
+    "version": "2.3.18",
+    "date": "2026-12-07",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.18/LemonDesk-2.3.18.dmg",
+    "notes": {
+      "ko": [
+        "과수원 관리 창을 닫았거나 다른 창 뒤에 두었는데도 저절로 앞으로 나오던 것을 고쳤어요"
+      ],
+      "en": [
+        "Fixed the manage window popping to the front by itself after you closed it or put it behind other windows"
+      ],
+      "ja": [
+        "管理ウィンドウを閉じたり他のウィンドウの後ろに置いたりしても、ひとりでに前に出てきていたのを直しました"
+      ],
+      "zh-Hans": [
+        "修正了管理窗口在关闭或放到其他窗口后面之后仍会自己跳到最前面的问题"
+      ],
+      "zh-Hant": [
+        "修正了管理視窗在關閉或放到其他視窗後面之後仍會自己跳到最前面的問題"
+      ]
+    }
+  },
+  {
     "version": "2.3.17",
     "date": "2026-12-03",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.17/LemonDesk-2.3.17.dmg",

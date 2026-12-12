@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- ponytail: 정적 한 장(2.3.15 개편 '띠가 곧 페이지', docs/research/brand-refresh-2.3.15.md 확정 S). 영어판. 한국어 site/index.html 이 원본이고 이 파일은 그 영어판(구조·버전·링크를 같이 고친다. 문구는 직역하지 않는다). 내려받기는 cbs9799/lemondesk-web Releases(DMG 링크와 '무료 베타 X.Y.Z'·'Free beta X.Y.Z' 는 release.sh 가 바꾸고, 윈도우 줄 버전은 윈도우 배포 뒤 손으로 바꾼다. 히어로와 내려받기 두 곳). 원본은 LemonDesk 저장소 site/, scripts/publish-home.sh 가 집서버(lemongrove.club/lemondesk)에, publish-web.sh 가 회사 베타 사본으로 올린다. 띠 영상·관리 창 캡처·30초 영상·제목 글꼴은 scripts/site-strips.sh 가 만든다(제목 문구를 바꾸면 font 를 다시). -->
+<!-- ponytail: 정적 한 장(2.3.15 개편 '띠가 곧 페이지', docs/research/brand-refresh-2.3.15.md 확정 S). 영어판. 한국어 site/index.html 이 원본이고 이 파일은 그 영어판(구조·버전·링크를 같이 고친다. 문구는 직역하지 않는다). Mac 은 App Store 배지(2026-12-12 대표 결정, docs/research/appstore-promo.md. DMG 는 기존 사용자 Sparkle 업데이트용으로만 Releases 에 남는다), 윈도우 줄 버전은 윈도우 배포 뒤 손으로 바꾼다. 히어로와 내려받기 두 곳). 원본은 LemonDesk 저장소 site/, scripts/publish-home.sh 가 집서버(lemongrove.club/lemondesk)에, publish-web.sh 가 회사 베타 사본으로 올린다. 띠 영상·관리 창 캡처·30초 영상·제목 글꼴은 scripts/site-strips.sh 가 만든다(제목 문구를 바꾸면 font 를 다시). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lemon Desk: a lemon orchard that grows at the bottom of your screen</title>
-<meta name="description" content="An idle game for Mac and Windows: a lemon orchard grows in a thin strip at the bottom of your screen while you work. Free beta with no ads, no in-app purchases, no gacha.">
+<meta name="description" content="An idle game for Mac and Windows: a lemon orchard grows in a thin strip at the bottom of your screen while you work. Buy it once on the Mac App Store: no ads, no in-app purchases, no gacha.">
 <link rel="canonical" href="https://lemongrove.club/lemondesk/en/">
 <link rel="alternate" hreflang="ko" href="https://lemongrove.club/lemondesk/">
 <link rel="alternate" hreflang="en" href="https://lemongrove.club/lemondesk/en/">
@@ -85,6 +85,7 @@
   .btn.plain { background: var(--bg); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
   .btn.plain:hover { background: var(--soft); }
   .btn svg { width: 18px; height: 18px; flex: none; }
+  .mas { display: inline-flex; align-self: center; } .mas img { display: block; height: 52px; width: auto; }
   @media (prefers-color-scheme: dark) { .btn { box-shadow: 4px 4px 0 #0E131F; } .btn:active { box-shadow: 0 0 0 #0E131F; } }
   .trust { list-style: none; margin: 32px 0 0; padding: 0; }
   .trust li { position: relative; padding-left: 22px; color: var(--ink); }
@@ -178,7 +179,7 @@
   <p class="brand px"><img src="../icon.webp?v=2" width="192" height="192" alt="">Lemon Desk<a class="lang" href="../" hreflang="ko" lang="ko">한국어</a></p>
   <h1>A lemon orchard grows at the bottom <br>of your screen while you work.</h1>
   <div class="cta">
-    <a class="btn get-mac" href="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.18/LemonDesk-2.3.18.dmg"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v8.5M5.5 7.5 9 11l3.5-3.5M3 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>Download Mac beta</a>
+    <a class="mas get-mac" href="https://apps.apple.com/app/id6839452861?mt=12"><img src="../mas-badge-en.svg" width="203" height="52" alt="Download on the Mac App Store"></a>
     <a class="btn plain" href="#video" data-play><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 3.2v11.6L14.5 9z"/></svg>Watch the video</a>
   </div>
   <div class="tophone"><button type="button" class="btn send-pc">Send the link to my computer</button><p class="meta">Lemon Desk runs on Mac and Windows. Send yourself the link and open it on your computer.</p></div>
@@ -187,9 +188,10 @@
     <li>It stays out of your way. Clicks pass straight through to the window underneath.</li>
     <li>No ads and no gacha.</li>
   </ul>
-  <p class="meta">Free beta 2.3.18, macOS 26 or later · Apple silicon and Intel Macs · 한국어·English·日本語·简体中文·繁體中文</p>
+  <p class="meta">Buy once on the Mac App Store · macOS 26 or later · Apple silicon and Intel Macs · 한국어·English·日本語·简体中文·繁體中文</p>
+  <p class="meta">Already on the free beta? It keeps updating inside the app.</p>
   <p class="meta">Windows beta 2.2.17, Windows 10 and 11 (64-bit) · One line in PowerShell installs it with no warning prompts (no admin rights needed). <a href="#windows">See how</a></p>
-  <p class="meta">Also on <a href="https://lemongrove.itch.io/lemon-desk">itch.io</a> for Mac and Windows.</p>
+  <p class="meta">The Windows version is also on <a href="https://lemongrove.itch.io/lemon-desk">itch.io</a>.</p>
   <p class="below px">That strip at the bottom of this page is the orchard. ↓</p>
 </header>
 
@@ -351,7 +353,7 @@
 
 <section class="promise">
   <div class="wrap">
-    <h2>The beta is free.</h2>
+    <h2>No ads. Nothing extra to buy.</h2>
     <ul>
       <li><b>No ads</b>Nothing pops up while you play.</li>
       <li><b>No in-app purchases</b>There are no paid items to make things grow faster.</li>
@@ -368,10 +370,10 @@
     <div>
       <h2>Start growing your orchard this afternoon.</h2>
       <div class="cta">
-        <a class="btn get-mac" href="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.18/LemonDesk-2.3.18.dmg"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v8.5M5.5 7.5 9 11l3.5-3.5M3 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>Download Mac beta</a>
+        <a class="mas get-mac" href="https://apps.apple.com/app/id6839452861?mt=12"><img src="../mas-badge-en.svg" width="203" height="52" alt="Download on the Mac App Store"></a>
       </div>
       <div class="tophone"><button type="button" class="btn send-pc">Send the link to my computer</button><p class="meta">Lemon Desk runs on Mac and Windows. Send yourself the link and open it on your computer.</p></div>
-      <p class="meta">Free beta 2.3.18, macOS 26 or later. See orchards other people have grown on the <a href="../brag/">Orchard Board</a>.</p>
+      <p class="meta">macOS 26 or later. Already on the free beta? It keeps updating inside the app. See orchards other people have grown on the <a href="../brag/">Orchard Board</a>.</p>
       <div class="winrow" id="windows">
         <h3>Windows</h3>
         <div class="cta">
@@ -381,7 +383,7 @@
         <p class="meta">Windows beta 2.2.17, Windows 10 and 11 (64-bit) · One line in PowerShell installs it with no warning prompts (no admin rights needed).</p>
       </div>
     </div>
-    <p class="meta">You can also get it on <a href="https://lemongrove.itch.io/lemon-desk">itch.io</a>. Unzip and run, and the app keeps itself up to date after that.</p>
+    <p class="meta">The Windows version is also on <a href="https://lemongrove.itch.io/lemon-desk">itch.io</a>. Unzip and run, and the app keeps itself up to date after that.</p>
   </div>
 </section>
 </main>

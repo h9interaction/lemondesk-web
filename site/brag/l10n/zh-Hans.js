@@ -16,7 +16,7 @@ self.LD_T = H => { const {fmt} = H; return {
   loadFail: '炫耀板加载失败，请稍后刷新。', slow: '点得太频繁了，请稍后再试。', final: '最终结果', live: '本周实时更新中',
   boardTab: '炫耀', updatesTab: '更新内容', updatesTitle: '更新内容',
   updatesLead: '每次出新版本都会发在这里。Mac 和 Windows 会一起获得相同的功能（在 Windows 上请把 Mac 读作 PC）。',
-  latest: '最新', download: '下载 Mac 版', notesFail: '更新内容加载失败，请稍后刷新。',
+  latest: '最新', download: 'Mac App Store', notesFail: '更新内容加载失败，请稍后刷新。',
   bugTab: '报告错误·提建议', bugTitle: '报告错误·提建议', bugLead: '玩游戏时发现了奇怪的地方，或者有想要的功能？告诉我们吧。只有运营者会看，不会出现在炫耀板上。',
   bugClosed: '报告错误·提建议需要从 Lemon Desk 应用里打开才能写。请在应用的管理窗口 › 设置 › “报告错误·提建议…”里打开（只有最近玩过的果园才能写）。',
   bugText: '发生了什么？想要的功能也欢迎', bugImages: '截图（可选，最多3张 · 也可以粘贴）', bugSend: '发送',

@@ -328,7 +328,7 @@ const MV = '?v=2022'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     loadFail: "Couldn't load the board. Please refresh in a moment.", slow: 'Too many clicks. Please try again in a bit.', final: 'Final results', live: 'Updating live this week',
     boardTab: 'Orchards', updatesTab: 'Updates', updatesTitle: 'Updates',
     updatesLead: 'Every new version shows up here. Mac and Windows get the same features (read "Mac" as "PC" on Windows).',
-    latest: 'Latest', download: 'Download for Mac', notesFail: "Couldn't load the updates. Please refresh in a moment.",
+    latest: 'Latest', download: 'Mac App Store', notesFail: "Couldn't load the updates. Please refresh in a moment.",
     bugTab: 'Bugs & ideas', bugTitle: 'Report a bug or suggest an idea', bugLead: 'Found something odd in the game, or have an idea? Let us know. Only the team reads these; they never appear on the board.',
     bugClosed: "Bug reports have to be opened from the Lemon Desk app. In the app, go to the window › Settings › 'Report a Bug or Suggest…' (only orchards played recently can report).",
     bugText: 'What happened? Ideas are welcome too', bugImages: 'Screenshots (optional, up to 3 · you can paste them)', bugSend: 'Send',
@@ -387,7 +387,7 @@ const MV = '?v=2022'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     star: n => `별 주기, 지금 ${n}개`, report: '신고', reported: '신고했어요', reportAsk: '이 과수원을 신고할까요? 신고가 여러 번 쌓이면 숨겨져요.',
     noHighlights: '이번 주에는 아직 별을 받은 과수원이 없어요. 첫 별을 줘 보세요.', noPostsPast: '그 주에는 올라온 자랑이 없어요.', noPosts: '이번 주 자랑이 아직 없어요. Lemon Desk의 기록 탭에서 "자랑하기"를 눌러 첫 번째로 올려 보세요.',
     loadFail: '게시판을 불러오지 못했어요. 잠시 뒤에 새로고침해 주세요.', slow: '너무 자주 눌렀어요. 잠시 뒤에 다시 해 주세요.', final: '확정된 결과', live: '이번 주는 실시간으로 바뀌어요',
-    latest: '최신', download: 'Mac 용 내려받기', notesFail: '업데이트 소식을 불러오지 못했어요. 잠시 뒤에 새로고침해 주세요.',
+    latest: '최신', download: 'Mac App Store에서 보기', notesFail: '업데이트 소식을 불러오지 못했어요. 잠시 뒤에 새로고침해 주세요.',
     bugExpired: '이 페이지는 시간이 지나 쓸 수 없어요. 앱에서 다시 열어 주세요.', bugShort: '조금만 더 적어 주세요(5자 이상).',
     bugTooMany: '스크린샷은 3장까지예요.', bugBadImage: '이 이미지를 읽지 못했어요. PNG 나 JPEG 로 올려 주세요.',
     bugSending: '보내는 중…', bugThanks: '고마워요! 잘 받았어요.', bugFail: '보내지 못했어요. 잠시 뒤에 다시 해 주세요.', bugLimit: '오늘은 많이 보냈어요. 내일 다시 해 주세요.',
@@ -1080,7 +1080,7 @@ const MV = '?v=2022'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
         a.append(h);
         if (rel.shots) { const f = el('div', 'feats'); rel.shots.forEach(s => f.append(feat(s))); a.append(f); }
         a.append(ul);
-        if (i === 0 && rel.url && !MAS) { const d = el('a', 'dl', T.download); d.href = rel.url; a.append(d); }
+        if (i === 0 && rel.url && !MAS) { const d = el('a', 'dl', T.download); d.href = 'https://apps.apple.com/app/id6839452861?mt=12'; a.append(d); }
         box.append(a);
       });
     } catch (e) { notesLoaded = false; box.textContent = ''; box.append(el('p', 'empty', T.notesFail)); }

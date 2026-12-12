@@ -16,7 +16,7 @@ self.LD_T = H => { const {fmt} = H; return {
   loadFail: '沒能載入炫耀看板，請稍後重新整理。', slow: '點得太頻繁了，請稍後再試。', final: '最終結果', live: '本週結果即時更新中',
   boardTab: '炫耀', updatesTab: '更新消息', updatesTitle: '更新消息',
   updatesLead: '每次推出新版本都會發布在這裡。Mac 和 Windows 會一起獲得相同的功能（Windows 請把 Mac 讀成 PC）。',
-  latest: '最新', download: '下載 Mac 版', notesFail: '沒能載入更新消息，請稍後重新整理。',
+  latest: '最新', download: 'Mac App Store', notesFail: '沒能載入更新消息，請稍後重新整理。',
   bugTab: '回報問題·建議', bugTitle: '回報問題·提建議', bugLead: '玩的時候發現怪怪的地方，或有想要的功能，都歡迎告訴我們。只有營運團隊會看，不會顯示在炫耀看板上。',
   bugClosed: '回報問題·提建議要從 Lemon Desk App 開啟才能填寫。請點 App 的管理視窗 › 設定 › 「回報問題·提建議…」（只有最近玩過的果園可以填寫）。',
   bugText: '發生了什麼事？想要的功能也可以寫', bugImages: '截圖（可選，最多3張 · 也可以貼上）', bugSend: '傳送',

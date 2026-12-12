@@ -542,7 +542,7 @@
       });
       // 해안: 풀 덮인 갯바위, 레몬나무·깃발 줄·파라솔·굴 상자, 잔교
       const land = res('farm-sea2-land-0');
-      prop('farm-sea2-land-0', (land ? I()[land[0]][0] / 2 : 175) / 2, lift - 34, 5.5);
+      prop('farm-sea2-land-0', (land ? I()[land[0]][0] / 2 : 175) / 2 - 1, lift - 34, 5.5); // 그림 왼쪽 1pt 가 투명이라 1pt 당겨 뒤 물이 왼쪽 끝에 비치지 않게
       prop('farm-sea2-tree-0', 14, lift - 2, 6.5); prop('farm-sea2-bunting-0', 40, lift + 14, 6.6);
       const para = prop('farm-sea2-parasol-0', 60, lift - 1, 7);
       if (para && !still) flipbook(para.el, para.name, [0, 1], 1.2);

@@ -1080,7 +1080,7 @@ const MV = '?v=2022'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
         a.append(h);
         if (rel.shots) { const f = el('div', 'feats'); rel.shots.forEach(s => f.append(feat(s))); a.append(f); }
         a.append(ul);
-        if (i === 0 && rel.url && !MAS) { const d = el('a', 'dl', T.download); d.href = 'https://apps.apple.com/app/id6839452861?mt=12'; a.append(d); }
+        if (i === 0 && rel.url && !MAS) { const d = el('a', 'dl', T.download); d.href = 'https://apps.apple.com/app/id6839452861?pt=128993295&ct=board&mt=12'; a.append(d); }
         box.append(a);
       });
     } catch (e) { notesLoaded = false; box.textContent = ''; box.append(el('p', 'empty', T.notesFail)); }

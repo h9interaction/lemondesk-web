@@ -3,13 +3,13 @@
   <channel>
     <title>Lemon Desk</title>
     <item>
-      <title>2.3.19</title>
-      <pubDate>Sat, 12 Dec 2026 06:40:49 GMT</pubDate>
-      <sparkle:version>76</sparkle:version>
-      <sparkle:shortVersionString>2.3.19</sparkle:shortVersionString>
+      <title>2.3.20</title>
+      <pubDate>Sat, 12 Dec 2026 09:18:19 GMT</pubDate>
+      <sparkle:version>77</sparkle:version>
+      <sparkle:shortVersionString>2.3.20</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul><li>Lemon Desk가 Mac App Store에 정식으로 나왔어요. 지금 쓰는 과수원은 그대로 이어지고, 업데이트도 지금처럼 계속 받아요</li><li>자랑하기가 받아들여지지 않을 때 이유를 알려 줘요</li><li>바닷가 띠 왼쪽 끝에 물이 가늘게 비치던 것을 고쳤어요</li></ul><ul><li>Lemon Desk is now officially on the Mac App Store. Your orchard carries on as it is, and you keep getting updates just like before</li><li>When a brag isn&#x27;t accepted, you now see the reason</li><li>Fixed a thin sliver of water showing at the left edge of the seaside strip</li></ul>]]></description>
-      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.19/LemonDesk-2.3.19.dmg" type="application/octet-stream" sparkle:edSignature="Ik4w/c3iWOV9zKPuvyhHJE40PMuIroSTRP0tiC5UO8vmRJ4spB7H8p4nS1crR/cE22b+sxBhCPWRl8vxEvSLCg==" length="37317226"/>
+      <description><![CDATA[<ul><li>일본어·중국어에서 레몬 공방의 부품·작품 이름과 레몬 인장 이름도 그 언어로 보여요</li><li>축하 카드에서 긴 이름의 아랫줄이 잘리던 것을 고쳤어요</li></ul><ul><li>In Japanese and Chinese, Lemon Workshop part and creation names and Lemon Seal names now appear in that language</li><li>Fixed long names getting cut off at the bottom of celebration cards</li></ul>]]></description>
+      <enclosure url="https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.20/LemonDesk-2.3.20.dmg" type="application/octet-stream" sparkle:edSignature="lUA3rxNa19BGL996D76HXC0FtPGVvDYY8UTwxDX2TqwYjh+S9sjwGusCRawK/N2MJZVpRttAYMtZPDE4pXPgDg==" length="37384926"/>
     </item>
   </channel>
 </rss>

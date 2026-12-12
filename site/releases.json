@@ -1,5 +1,32 @@
 [
   {
+    "version": "2.3.20",
+    "date": "2026-12-12",
+    "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.20/LemonDesk-2.3.20.dmg",
+    "notes": {
+      "ko": [
+        "일본어·중국어에서 레몬 공방의 부품·작품 이름과 레몬 인장 이름도 그 언어로 보여요",
+        "축하 카드에서 긴 이름의 아랫줄이 잘리던 것을 고쳤어요"
+      ],
+      "en": [
+        "In Japanese and Chinese, Lemon Workshop part and creation names and Lemon Seal names now appear in that language",
+        "Fixed long names getting cut off at the bottom of celebration cards"
+      ],
+      "ja": [
+        "日本語と中国語で、レモン工房のパーツや作品の名前、レモンはんこの名前もその言語で表示されるようになりました",
+        "お祝いカードで長い名前の下の行が切れていたのを直しました"
+      ],
+      "zh-Hans": [
+        "在日语和中文下，柠檬工坊的零件、作品名称和柠檬印章名称也会以该语言显示",
+        "修正了庆祝卡片上较长名称的最后一行被截断的问题"
+      ],
+      "zh-Hant": [
+        "在日文和中文下，檸檬工坊的零件、作品名稱和檸檬印章名稱也會以該語言顯示",
+        "修正了慶祝卡片上較長名稱的最後一行被截斷的問題"
+      ]
+    }
+  },
+  {
     "version": "2.3.19",
     "date": "2026-12-12",
     "url": "https://github.com/cbs9799/lemondesk-web/releases/download/v2.3.19/LemonDesk-2.3.19.dmg",

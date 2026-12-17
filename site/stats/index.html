@@ -21,7 +21,7 @@
   .muted { color: var(--muted); }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
   form { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-  input, button { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-height: 40px; }
+  input, button, select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-height: 40px; }
   button { cursor: pointer; }
   .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
@@ -52,33 +52,61 @@
   .bug form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: 13px; }
   .bug form input[name=note] { flex: 1 1 260px; }
   .bug form input[name=version] { width: 6em; }
+  /* 탭: 머리 아래 붙는 밑줄 탭. 고른 탭 아래 막대가 옆으로 미끄러진다 */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; }
+  .top form { margin-top: 0; align-items: center; }
+  .top form input { width: 14em; }
+  .tabbar { position: sticky; top: 0; z-index: 5; background: var(--bg); margin: 24px -24px 0; padding: 0 24px; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 4px; position: relative; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { background: none; border: 0; border-radius: 8px 8px 0 0; padding: 12px 14px 14px; min-height: 44px; color: var(--muted); font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected="true"] { color: var(--ink); }
+  .tabs .count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #F5CE2E; color: #23511F; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+  .tabs .count:empty { display: none; }
+  .ink { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px 3px 0 0; background: var(--ink); transition: transform .28s cubic-bezier(.2, .8, .2, 1), width .28s cubic-bezier(.2, .8, .2, 1); }
+  [role=tabpanel] { animation: rise .22s ease-out both; }
+  [role=tabpanel] > h2:first-child { margin-top: 28px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .ink { transition: none; } [role=tabpanel] { animation: none; } }
+  /* 신고 거르기 */
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .filters button { min-height: 34px; padding: 4px 12px; border-radius: 999px; font-size: 13px; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .bug .state { margin-left: auto; font-weight: 700; color: var(--ink); }
   .bug .imgs img { max-width: 220px; max-height: 160px; border-radius: 8px; cursor: zoom-in; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Lemon Desk 통계</h1>
-  <p class="muted">설치 수는 동의와 상관없이 처음 실행 때 한 번 세고(식별자 없음), 사용 통계는 동의한 설치만 모아요.</p>
+  <div class="top">
+   <div>
+    <h1>Lemon Desk 통계</h1>
+    <p class="muted" style="margin:4px 0 0">설치 수는 동의와 상관없이 처음 실행 때 한 번 세고(식별자 없음), 사용 통계는 동의한 설치만 모아요.</p>
+   </div>
   <form id="auth">
     <label class="muted" for="token">통계 토큰</label>
     <input id="token" type="password" autocomplete="off" placeholder="STATS_TOKEN" size="28">
     <button type="submit">보기</button>
     <span id="status" class="muted" role="status" aria-live="polite"></span>
   </form>
+  </div>
 
   <div id="out" hidden>
+   <div class="tabbar">
+    <div class="tabs" role="tablist" aria-label="통계 묶음">
+      <button role="tab" id="tab-overview" aria-controls="overview">개요</button>
+      <button role="tab" id="tab-social" aria-controls="social">이웃·서리</button>
+      <button role="tab" id="tab-sales" aria-controls="sales">판매·매니저·연동</button>
+      <button role="tab" id="tab-dist" aria-controls="dist-p">분포</button>
+      <button role="tab" id="tab-bugs" aria-controls="bugs-p">버그 신고 <span class="count" id="bug-count" aria-label="새 신고"></span></button>
+      <span class="ink" id="ink" aria-hidden="true"></span>
+    </div>
+   </div>
+   <section role="tabpanel" id="overview" aria-labelledby="tab-overview">
     <h2>설치</h2>
     <div class="tiles" id="t-installs"></div>
     <h2>사용 (동의한 설치)</h2>
     <div class="tiles" id="t-usage"></div>
-    <h2>이웃·서리 (동의한 설치)</h2>
-    <div class="tiles" id="t-social"></div>
-    <h2>판매·매니저·폰·연동 (동의한 설치, 7일)</h2>
-    <div class="tiles" id="t-manager"></div>
-    <h2>서리 진단 (서리 참여 과수원)</h2>
-    <div class="tiles" id="t-raid"></div>
-    <div class="tiles five" id="t-raid-why"></div>
-    <p class="note">아래 줄: 14일 안에 소식이 있는 과수원 중 각 조건 때문에 서리 대상에서 빠지는 수(한 곳이 여러 조건에 걸릴 수 있어요). 14일 넘게 소식이 없는 곳은 따로 셉니다.</p>
     <h2>최근 30일</h2>
     <div class="grid2">
       <div class="chart" id="c-installs"><h3>일별 설치</h3></div>
@@ -88,12 +116,30 @@
       <summary>표로 보기</summary>
       <table id="daily"><thead><tr><th>날짜</th><th class="n">설치</th><th class="n">활성</th><th class="n">새 참여</th><th class="n">평균 사용(분)</th><th class="n">관리 창 열기</th><th class="n">판매</th><th class="n">연동 (진행 · 멈춤 · 끔)</th></tr></thead><tbody></tbody></table>
     </details>
+    <p class="note" id="foot"></p>
+   </section>
+   <section role="tabpanel" id="social" aria-labelledby="tab-social" hidden>
+    <h2>이웃·서리 (동의한 설치)</h2>
+    <div class="tiles" id="t-social"></div>
+    <h2>서리 진단 (서리 참여 과수원)</h2>
+    <div class="tiles" id="t-raid"></div>
+    <div class="tiles five" id="t-raid-why"></div>
+    <p class="note">아래 줄: 14일 안에 소식이 있는 과수원 중 각 조건 때문에 서리 대상에서 빠지는 수(한 곳이 여러 조건에 걸릴 수 있어요). 14일 넘게 소식이 없는 곳은 따로 셉니다.</p>
+   </section>
+   <section role="tabpanel" id="sales" aria-labelledby="tab-sales" hidden>
+    <h2>판매·매니저·폰·연동 (동의한 설치, 7일)</h2>
+    <div class="tiles" id="t-manager"></div>
+   </section>
+   <section role="tabpanel" id="dist-p" aria-labelledby="tab-dist" hidden>
     <h2>분포</h2>
     <div class="grid2" id="dist"></div>
-    <p class="note" id="foot"></p>
+   </section>
+   <section role="tabpanel" id="bugs-p" aria-labelledby="tab-bugs" hidden>
     <h2>버그 신고 (최근 100개, 180일 보관)</h2>
-    <p class="note">앱의 설정 › 버그 신고… 로 연 사람만 쓸 수 있어요. '누구'는 소유 키 해시 앞 8자예요(같은 사람의 신고 묶어 보기).</p>
+    <p class="note">앱의 설정 › 버그 신고… 로 연 사람만 쓸 수 있어요. '누구'는 소유 키 해시 앞 8자예요(같은 사람의 신고 묶어 보기). 상태·판·한 줄은 보낸 사람의 게시판 '내 신고'와 앱 알림에 보여요.</p>
+    <div class="filters" id="bug-filters" role="group" aria-label="상태로 거르기"></div>
     <div id="bugs"></div>
+   </section>
   </div>
 </div>
 <script>
@@ -221,6 +267,33 @@
     $('foot').textContent = `기준일 ${s.today} (한국 시간) · 이번 주 게시판: 게시물 ${n(s.board.posts_this_week)}개, 별 ${n(s.board.stars_this_week)}개`;
   }
 
+  // 탭: 주소 #overview|social|sales|dist|bugs 로 바로 열고, 화살표로 옮겨 다닌다
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function pick(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    history.replaceState(null, '', '#' + tab.id.slice(4));
+    moveInk();
+  }
+  function moveInk() {
+    const t = tabs.find(x => x.getAttribute('aria-selected') === 'true');
+    if (!t || !t.offsetWidth) return;
+    $('ink').style.width = t.offsetWidth + 'px'; $('ink').style.transform = `translateX(${t.offsetLeft}px)`;
+  }
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(t);
+    t.onkeydown = e => {
+      const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!k) return;
+      e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true);
+    };
+  });
+  addEventListener('resize', moveInk);
+  const firstTab = () => pick(tabs.find(t => '#' + t.id.slice(4) === location.hash) || tabs[0]);
+
   async function load() {
     const token = localStorage.getItem('ld-stats-token') || '';
     if (!token) return;
@@ -230,6 +303,7 @@
       if (r.status === 403) throw new Error('토큰이 맞지 않아요.');
       if (!r.ok) throw new Error('불러오지 못했어요. (' + r.status + ')');
       render(await r.json());
+      firstTab();
       loadBugs(token).catch(() => { $('bugs').textContent = '버그 신고를 불러오지 못했어요.'; });
       $('status').textContent = '';
     } catch (e) {
@@ -244,11 +318,29 @@
     if (!r.ok) throw new Error(r.status);
     const box = $('bugs'); box.textContent = '';
     const {bugs} = await r.json();
+    const NAMES = {new: '받음', review: '살펴보는 중', planned: '반영 예정', fixed: '반영됨', declined: '하지 않음'};
+    const stOf = b => b.status || (b.done ? 'fixed' : 'new');
+    const fresh = bugs.filter(b => stOf(b) === 'new').length;
+    $('bug-count').textContent = fresh || '';
+    // 거르기: 처음엔 '받음'(새 신고)이 있으면 그것만
+    const fb = $('bug-filters'); fb.textContent = '';
+    let only = fresh ? 'new' : '';
+    const chips = [['', '전체'], ...Object.entries(NAMES)].map(([k, t]) => {
+      const c = bugs.filter(b => !k || stOf(b) === k).length;
+      const btn = el('button', null, `${t} ${c}`); btn.type = 'button';
+      btn.onclick = () => { only = k; apply(); };
+      fb.append(btn); return [k, btn];
+    });
+    const apply = () => {
+      chips.forEach(([k, btn]) => btn.setAttribute('aria-pressed', k === only));
+      box.querySelectorAll('.bug').forEach(a => { a.hidden = !!only && a.dataset.st !== only; });
+    };
     if (!bugs.length) { box.append(el('p', 'muted', '아직 신고가 없어요.')); return; }
     for (const b of bugs) {
-      const a = el('article', 'bug' + (b.done ? ' done' : ''));
+      const a = el('article', 'bug' + (b.done ? ' done' : '')); a.dataset.st = stOf(b);
       const h = el('header');
-      h.append(el('b', null, new Date(b.created * 1000).toLocaleString('ko')), el('span', 'muted', `${b.platform} · ${b.app} · ${b.os} · 누구 ${b.who}`));
+      const badge = el('span', 'state', NAMES[stOf(b)] + (b.version ? ' · ' + b.version : ''));
+      h.append(el('b', null, new Date(b.created * 1000).toLocaleString('ko')), el('span', 'muted', `${b.platform} · ${b.app} · ${b.os} · 누구 ${b.who}`), badge);
       // 2.3.21 처리 상태: 신고한 사람이 게시판 '내 신고'와 앱 알림으로 본다. 한 줄은 신고 글과 같은 언어로
       const f = el('form'), sel = el('select'), ver = el('input'), note = el('input'), save = el('button', null, '저장'), said = el('span', 'muted');
       for (const [k, t] of [['new', '받음'], ['review', '살펴보는 중'], ['planned', '반영 예정'], ['fixed', '반영됨'], ['declined', '하지 않음']]) {
@@ -263,7 +355,7 @@
         const r = await fetch(`${BUGS}/${b.id}/done`, {method: 'POST', headers: {...auth.headers, 'Content-Type': 'application/json'},
           body: JSON.stringify({status: sel.value, version: ver.value.trim(), note: note.value.trim()})});
         said.textContent = r.ok ? '저장했어요' : '저장 못 함';
-        a.classList.toggle('done', r.ok && sel.value !== 'new');
+        if (r.ok) { a.classList.toggle('done', sel.value !== 'new'); a.dataset.st = sel.value; badge.textContent = NAMES[sel.value] + (ver.value.trim() ? ' · ' + ver.value.trim() : ''); }
       };
       a.append(h, el('p', null, b.text), f);
       if (b.images) {
@@ -278,6 +370,7 @@
       }
       box.append(a);
     }
+    apply();
   }
   $('auth').onsubmit = e => { e.preventDefault(); localStorage.setItem('ld-stats-token', $('token').value.trim()); load(); };
   load();

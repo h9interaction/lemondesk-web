@@ -195,6 +195,7 @@
   .backlink { margin-top: 56px; }
   @media (max-width: 480px) { .winpage h1 { font-size: 22px; } .cmd { flex-direction: column; align-items: stretch; padding: 12px; } }
   body { padding-bottom: 0; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -203,7 +204,11 @@
   <p class="brand px"><a href="../" aria-label="Back to Lemon Desk"><img src="../../icon.webp?v=2" width="192" height="192" alt=""></a><a href="../" style="text-decoration:none">Lemon Desk</a><a class="lang" href="../../windows/" hreflang="ko" lang="ko">한국어</a></p>
 </header>
 
-<main class="wrap winpage">
+<main class="wrap winpage" data-beta-over hidden>
+    <h1>Lemon Desk for Windows is now on the Microsoft Store</h1>
+    <p>The free beta download closed on December 31, 2026. Already installed? Keep using it as before. New installs come from the <a href="https://apps.microsoft.com/search?query=Lemon%20Desk">Microsoft Store</a>, and on a PC that ran the beta the Store version picks up the same orchard.</p>
+</main>
+<main class="wrap winpage" data-beta>
     <h1>On Windows, install with one line</h1>
     <p>Paste the line below into PowerShell. It downloads the installer, checks that it matches the published file, and then installs. No browser warning, no “Windows protected your PC” prompt, and no admin rights needed.</p>
     <div class="cmd"><code>irm https://github.com/cbs9799/lemondesk-web/releases/download/windows/install.ps1 | iex</code><button type="button" data-copy-win data-done="Copied">Copy</button></div>
@@ -234,6 +239,9 @@
 </footer>
 
 <script>
+// 무료 베타 받기는 무료 기간까지(대표 2026-12-17). 지나면 data-beta 를 지우고 data-beta-over 를 보인다. install.ps1·scripts/beta-site.py 와 같은 날
+const BETA_END=Date.parse('2027-01-01T00:00:00+09:00');
+if(Date.now()>=BETA_END){document.querySelectorAll('[data-beta]').forEach(e=>e.remove());document.querySelectorAll('[data-beta-over]').forEach(e=>e.hidden=false)}
 const WIN='irm https://github.com/cbs9799/lemondesk-web/releases/download/windows/install.ps1 | iex';
 document.querySelectorAll('[data-copy-win]').forEach(b=>b.addEventListener('click',async()=>{const t=b.querySelector('span')||b,was=t.textContent;
   try{await navigator.clipboard.writeText(WIN);t.textContent=b.dataset.done;setTimeout(()=>t.textContent=was,2500)}catch{}}));

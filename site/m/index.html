@@ -18,13 +18,13 @@
 <meta name="theme-color" content="#1A1D12" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../icon.png?v=2">
 <link rel="icon" href="sprites/icon-64.png">
-<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2021" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2024" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2021) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2024) format("woff2"); font-display: swap; }
   /* 일·중: 갈무리에 없는 가나·한자는 Fusion Pixel 12px(SIL OFL 1.1, Ark Pixel 바탕, 언어별 글자 모양). 그 언어 페이지에서만 받는다(scripts/m-font.py) */
-  @font-face { font-family: "PixJA"; src: url(fonts/fusion-ja.woff2?v=2020) format("woff2"); font-display: swap; }
-  @font-face { font-family: "PixSC"; src: url(fonts/fusion-zh-hans.woff2?v=2020) format("woff2"); font-display: swap; }
-  @font-face { font-family: "PixTC"; src: url(fonts/fusion-zh-hant.woff2?v=2020) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixJA"; src: url(fonts/fusion-ja.woff2?v=2024) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixSC"; src: url(fonts/fusion-zh-hans.woff2?v=2024) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixTC"; src: url(fonts/fusion-zh-hant.woff2?v=2024) format("woff2"); font-display: swap; }
   :root { --bg: #FFF6D8; --ink: #4A2E14; --soft: #7A5B3A; --page-ink: #4A2E14; --page-soft: #7A5B3A; --leaf: #5E9A12; --track: #E4D3A6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #1A1D12; --page-ink: #F4E9C8; --page-soft: #C2B58E; } }
   * { box-sizing: border-box; }
@@ -277,6 +277,13 @@
   #plots.gform > b.px { display: block; margin-top: 14px; }
   .tip { margin-top: 8px; }
   .tip > p { margin: 0; }
+  /* 안드로이드 앱(?app=android, WebView 가 화면 전체): 상태 바 뒤로 지나가는 글은 가리고, 위 띠 탭은 상태 바 아래에 붙인다 */
+  .app body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--bg); z-index: 7; }
+  .app .strips { top: env(safe-area-inset-top); }
+  .panel .chip { color: var(--soft); margin-top: 6px; }
+  .pair { display: block; margin-top: 8px; font-size: 33px; line-height: 1.1; letter-spacing: 6px; }
+  .seg.list button.bad { color: #8A3B12; }
+  #app-sec .row, #hello .row { align-items: stretch; } /* 한쪽 글이 두 줄이어도 버튼 높이를 맞춘다 */
   footer { margin-top: auto; padding-top: 20px; font-size: 14px; color: var(--page-soft); text-align: center; }
   footer a { color: inherit; }
   @media (prefers-reduced-motion: reduce) {
@@ -284,6 +291,7 @@
     @keyframes fadeonly { 0%, 100% { opacity: 0 } 10%, 80% { opacity: 1 } }
   }
 </style>
+<script>if (new URLSearchParams(location.search).get('app') === 'android') document.write('<link rel="stylesheet" href="app.css?v=1">');</script><!-- 안드로이드 앱 모드만 데스크톱 관리 창 결(page-shell). 파서가 기다리게 write 로 -->
 </head>
 <body>
 <div class="wrap">
@@ -300,6 +308,7 @@
       <p class="hint num lemon" id="clear" hidden></p>
       <p class="hint lemon" id="seedling" hidden></p>
       <p class="hint lemon" id="hint" hidden></p>
+      <div id="hello" class="lemon" hidden></div>
       <div class="panel hud lemon">
         <img class="crate" id="crate-pic" src="sprites/crate-0.png" alt="" width="104" height="100">
         <div>
@@ -389,6 +398,7 @@
       <div id="guide-card"></div>
       <p class="panel" id="col-old" hidden></p>
       <div id="col"></div>
+      <div id="app-sec" hidden></div>
     </section>
   </main>
 
@@ -425,7 +435,7 @@
 <script src="motion.js?v=1150"></script>
 <script src="farm.js?v=2026"></script>
 <script>
-const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
+const V = '?v=2026'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
 // 언어(docs/research/steam-growth.md '확정: 아시아 언어'): 기기 언어 순서대로 ko·en·ja·zh-Hans·zh-Hant 중 처음 맞는 것, 없으면 en.
 // 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js, 빠진 열쇠는 영어)를 먼저 받는다. 게시판(site/brag)도 같은 판정
 ((main) => {
@@ -435,13 +445,36 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
 })(LANG => {
   const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   if (new URLSearchParams(location.search).has('wide')) document.documentElement.classList.add('wide');
-  const API = LOCAL ? location.origin + '/lemondesk/api/relay/' : 'https://lemongrove.club/lemondesk/api/relay/';
+  // 안드로이드 앱(docs/research/android-1.0.md 확정 '앱 화면'): WebView 가 이 페이지를 담고, 같은 relay 주소를 앱 안 게임이 답한다(키 고정 "app", 언제나 깨어 있음)
+  const APP = new URLSearchParams(location.search).get('app') === 'android';
+  if (APP) document.documentElement.classList.add('app');
+  const API = LOCAL || APP ? location.origin + '/lemondesk/api/relay/' : 'https://lemongrove.club/lemondesk/api/relay/';
   const S = 'sprites/';
   const en = LANG !== 'ko'; // 한국어가 아니면(ko·en 두 벌만 있는 내용은 영어)
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ro = s => { const c = s.charCodeAt(s.length - 1) - 0xAC00, f = c >= 0 && c < 11172 ? c % 28 : 0; return s + (f && f !== 8 ? '으로' : '로'); }; // ㄹ 받침은 '로'
   const obj = s => { const c = s.charCodeAt(s.length - 1) - 0xAC00; return s + (c >= 0 && c < 11172 && c % 28 ? '을' : '를'); };
   const T = en ? {
+    // 안드로이드 앱 칸·처음 안내(APP 만). appOver 는 앱에서 이 기기 기준으로 바꿔 쓰는 말
+    app: {helloH: 'Your orchard is ready', helloText: 'Workers pick lemons into the crate. Sell them for coins and plant more trees.',
+      plantGo: 'Plant a tree', stripGo: 'Put it on my Home Screen',
+      stripH: 'Home Screen strip', stripNote: 'Set it as your wallpaper and the orchard grows along the bottom of your Home Screen.', setWall: 'Set as wallpaper', wallOn: 'On your Home Screen now', wallAgain: 'Set again',
+      size: 'Strip size', sizes: ['Small', 'Medium', 'Large'], lift: 'Lift from the bottom', lifts: ['None', 'A little', 'More', 'Most'], tilt: 'Tilt your phone to slide the strip', tilts: ['On', 'Off'], stack: 'When the strip is long', stacks: ['One line', 'Stack upward'],
+      photo: 'Background photo', pickPhoto: 'Choose', clearPhoto: 'Remove', photoNote: 'Without a photo, the sky follows the time of day.',
+      syncH: 'Device sync', syncNote: 'Keep growing the same orchard on your Mac or PC. When it is on, your orchard save is kept on our server.',
+      syncState: {off: 'Off', holder: 'Growing on this device', elsewhere: d => `Growing on ${d}`, unknown: 'Checking…'},
+      syncOn: 'Turn on', syncCodeBtn: 'Show code', codeIs: c => `Code ${c}`, codeLeft: t => `Enter it on your other device by ${t}. It works once.`,
+      redeemBtn: 'Enter code…', redeemH: 'Enter a code', redeemIn: 'Code from your other device', redeemNote: "This device's orchard will be replaced with the one from that device.", redeemGo: 'Continue here',
+      syncOffBtn: 'Turn off', offQ: 'Turn off device sync?', offNote: 'The copy on our server is deleted. The orchard on this device stays.',
+      syncWhy: {bad_code: "That code doesn't work or has expired. Get a new one on the device you were growing on.", rate_limited: 'Too many tries. Try again in about an hour.',
+        old_schema: 'Lemon Desk on one of your devices is out of date. Update it and try again.', not_holder: 'Another device is growing this orchard right now.',
+        revoked: 'This device was removed from sync. Get a new code on the device you were growing on and connect again.'},
+      syncFail: "Couldn't check sync. Check your internet connection.", syncDone: {sync_on: 'Device sync is on', sync_off: 'Device sync is off', sync_redeem: 'Now growing here'},
+      appH: 'App', resetBtn: 'Erase all records', resetQ: 'Erase all records?', resetNote: 'Your orchard, neighbors and board posts are erased from our server and this device, and you start over. This cannot be undone.',
+      resetGo: 'Erase', reset2Q: 'Really erase everything?', reset2Go: 'Yes, erase everything', version: v => `Version ${v}`, resetFail: "Couldn't erase. Check your internet connection and try again.",
+      shell: {book: 'Notebook', set: 'Settings', stand: 'Stand', dex: 'Book', rec: 'Journal', lab: 'Workshop', unfold: 'Unfold Orchard', fold: 'Tap anywhere to fold'}},
+    appOver: {noAnswer: 'No answer. Try again in a moment.', noState: 'Loading your orchard…', lockedN: n => `${n} more props to unlock`, showBtn: 'Show on the strip', shownNow: 'On the strip now'},
+    feat: {compost: (a) => `Compost: ${a} left, trees grow 1.25× faster`, shareImg: "Share or Save…", sellKindH: "Sell by Fruit", sellKind: (a, b, c) => `Sell ${b} ${a} +${c}`, guardH: "Guarding", dogs: (a, b) => `Guard dogs ${a} / ${b}`, dogNote: (a, b, c) => `Each dog cuts scrumpers' take by ${a}%, plus ${b}% per neighbor with a dog (up to three). Max ${c}% combined with trifoliate fences.`, dogBuy: "Get a dog", logH: "Recent", logBack: (a) => `Poured ${a} scrumped fruit into the crate`, logCaught: (a) => `Got caught and ran off with only ${a}`, logRaided: (a) => `Someone scrumped ${a} lemons from your crate`, logChased: (a) => `You chased off a scrumper. They only got ${a}`, logNbChased: (a) => `A neighbor chased off a scrumper. They only got ${a}`, logReturned: "Got a neighbor's fruit back for them", logRecovered: (a) => `A neighbor got ${a} of your fruit back`, appH: "Apprentice Dodam", appOn: "Grow automatically", appNote: "Sells the crate on every market trip and brings back the cheapest things first. Selling by hand gets full price.", appNote2: "Dodam keeps selling, and every market trip also brings back the cheapest things first.", ordBottles: "Sell Order Bottles Too", ordBottlesNote: "When off, Sell All and Dodam keep the bottles your orders need.", ordFruit: "Sell Order Ingredients Too", ordFruitNote: "When off, Sell All and Dodam keep the fruit your orders need.", seedFrom: (a) => `${a} sapling from your senior`, dispatchIn: (a, b, c) => `${a}'s ${b} is here to help (${c} left)`, neighbor: "Neighbors", swap: "Replant", looksH: "Workers", looksNone: "Hire workers to style them.", character: "Character", placeOn: "Place on strip", left: "Left", right: "Right", spotOf: (a) => `${a} position`, propsNote: "Props stand by the house on your strip. Neighbors' thanks, filled gift and scrump notebooks, and new land unlock more.", firstH: "First things to do", firstSell: "Try selling yourself", firstName: "Name a worker", firstKind: "Unlock a second kind", awayLine: (a, b) => `While you were away (${a}): ${b}`, awayTrees: (a) => `Trees +${a}`, awayKinds: (a) => `New: ${a}`, awayCrate: (a) => `Crate level ${a}`, awayWorkers: (a) => `Worker levels +${a}`, awayRings: (a) => `Tree rings +${a}`, awayApp: (a, b) => `The apprentice Dodam sold ${a} times for ${b} coins`, days: (a) => `${a} d`, on1: "Leave it running and the orchard grows", on1Text: "Workers on the strip plant, water and pick on their own.\nApprentice Dodam goes to market, sells, and brings back new trees.", on2: "It's faster when you pitch in", on2Text: "Sell All by hand to get full price and spend it right away.\nUse coins to unlock trees and level up workers.", on3: "Give your worker a name", onSound: "Turn on sound effects", onRedeem: "Continue an orchard from another Mac or PC…", skip: "Skip", prev: "Back", next: "Next", start: "Get Started", pageOf: (a) => `Page ${a} of 3`, statsQ: "Share anonymous usage statistics?", statsWhy: "Knowing how many people use Lemon Desk, and how, helps us make it better.", statsSend: "What we send: daily usage time, how often you open the app, number of sales, app and Android version", statsNot: "Not sent: your name, email or orchard details. IP addresses aren't stored", statsLater: "You can turn this off any time in Settings", statsNo: "Don't Share", statsYes: "Send", soundH: "Sound", sound: "Sound effects", music: "Background music", soundNote: "Short sounds play only when something happens, like selling, leveling up or a neighbor visiting. The workers' everyday chores stay quiet.", celebrate: "Celebrations", celebrateNote: "A celebration card pops up mid-screen for a moment when you unlock a tree or a worker's gear changes. It never gets in the way of your taps.", lightH: "Orchard light", light: "Change light with the time of day", lightNote: "The strip's light shifts in the morning, evening and at night, when a lantern and fireflies come out.", xmasH: "Christmas", xmas: "Christmas decorations", xmasNote: "Through December, trees and buildings on the strip are decorated and it snows now and then.", notifyH: "Notifications", notify: "Notify me when the crate is full", denied: "Notifications are off. Turn them on in Settings › Apps › Lemon Desk › Notifications.", statsH: "Anonymous usage statistics", stats: "Share anonymous usage statistics", statsNote: "When on, sends numbers like daily usage time and how often you open the app, without your name. Installs are counted once at first launch, with only the app version.", nbH: "Neighbors", listed: "Show my orchard in Find Neighbors", requests: "Accept neighbor requests", nbNote: "Find shows your orchard's name, look, crate level, neighbor count and last seen (to the hour). If you hide it, people can only add you by code or invite link.", notes: "Receive notes", blocksH: "Blocked orchards", blocksN: (a) => `Blocked orchards ${a}`, blocksNone: "No blocked orchards", unblock: "Unblock", blocksNote: "You and blocked orchards don't see each other's posts, works or listings. Unblocking doesn't bring back a removed neighbor.", loading: "Loading…", bkPost: "Orchard Board", bkWork: "Lemon Workshop", bkListing: "Market", bkSeal: "Village Rankings", ringsN: (a) => `Tree Rings ${a}`, ringsNext: (a) => `${a} more to the next ring`, ringsNote: "Your harvest adds tree rings one at a time. At five stars the flag changes color, and once the colors come full circle the emblem changes.", cardH: "This Week in the Orchard", cardPicked: "Picked", cardSold: "Sold", cardEarned: "Coins earned", cardPlanted: "Trees planted", saveImg: "Save as Image…", holdSave: "Touch and hold the image to save or share it.", goalsN: (a, b) => `Goals ${a} / ${b}`, chN: (a, b) => `Challenges ${a} / ${b}`, chNote: "Slightly quirky goals. Complete them to unlock special lemons, decorations, and titles.", hidN: (a, b) => `Hidden ${a} / ${b}`, hidNote: "What to do is a secret. Only a hint is shown.", veiled: "Something opens", bragBtn: "Brag…", bragAgain: "Update My Post…", boardOpen: "Open Orchard Board", stars: (a) => `${a} stars this week`, bragH: "Brag About This Week's Orchard", post: "Post", nick: "Nickname", nickIn: "Name shown on the board (up to 12 characters)", intro: "One-line intro", introIn: "Introduce your orchard in one line (optional)", lead: "Lead strip", leadNote: "This strip shows first on the board. Swipe to see the others.", title: "Title", noTitles: "Complete challenges to earn titles", showcase: "Showcase", noShowcase: "You can show off rewards like your own variety, a plaque, or a trophy", pickNone: "None", badges: "Badges (up to 3)", noBadges: "No challenges completed yet", bragNote: "Posted on a public board. Only your nickname, one-line intro, the details above and your workers' names are sent (neighbors see worker names too). One post per week; posting again replaces it. Delete it with Delete My Posts in Settings.", posted: "Posted!", postedNote: "It's on the board with everyone else's orchards. Stars you receive show up in the Journal tab.", viewBoard: "View on Board", bragDel: "Delete My Posts…", bragDelQ: "Delete your posts?", bragDelNote: "Your orchard disappears from the board and past highlights, along with the stars it got. Your neighbors and scrumping records stay.", bragDelGo: "Delete Posts", bragDeleted: "Posts deleted", secretsH: (a, b) => `Secrets ${a} / ${b}`, secretsNote: "Little stories hidden around the orchard. The ones you find are kept here.", fresh: "New", toward: (a) => `Toward ${a}`, towardCareer: "Toward a career", gateNote: "Complete all five to choose a career and open a new strip.", mainOf: (a) => `Main · ${a}`, subOf: (a) => `Side · ${a}`, pts: (a) => `Expertise ${a}`, master: "Master", stageN: (a) => `Stage ${a}`, noteNew: "New note", noteOff: "Notes off", noteNone: "No notes yet. Pick a phrase below to send one.", remoteOn: (a) => `Viewing the orchard growing on ${a}`, takeQ: "Keep growing here?", takeNote: (a, b) => `The orchard moves from ${a} to this device and grows here. Meanwhile it rests on ${b}.`, basketN: "Big Basket…", sendBtn: "Send"},
     crate: 'Crate', sell: 'Sell all', sellFor: v => `Sell all +${v}`, week: 'This week', picked: 'picked', soldN: 'sold', earned: 'coins earned',
     crew: 'Workers', crateUp: 'Bigger crate', privacy: 'Privacy Policy', tCrew: 'Workers', tToday: 'Today', tTown: 'Town',
     fullIn: t => `Full in ${t}`, full: 'The crate is full', slow: 'Filling slowly', field: (n, m) => `Field ${n} / ${m}`, fieldFull: (n, m) => `Field ${n} / ${m} · full, so you can replant`,
@@ -502,7 +535,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     trackLeft: t => `Got scrumped. You can get it back within ${t}.`, giftWhich: 'Which fruit to gift?', basketWhich: 'Which fruit fills the basket?', saplingWhich: 'Which sapling to send?',
     roleWhich: 'Which worker goes?', planWhich: 'How deep?', plans: {light: 'Quick', normal: 'Normal', deep: 'Deep'},
     reqIn: n => `Neighbor requests ${n}`, accept: 'Accept', decline: 'Decline', block: 'Block', reqOut: 'Sent requests', noAnswerYet: 'No answer yet',
-    request: 'Request', requested: 'Requested', sorts: {new: 'New orchards', similar: 'Similar level', recent: 'Recently active', mentor: 'Seniors & juniors'}, more2: 'Next page', none: 'No orchards found.',
+    request: 'Request', requested: 'Requested', sorts: {new: 'New orchards', similar: 'Similar level', recent: 'Recently active', mentor: 'Seniors & juniors'}, more2: 'Next page', noFarms: 'No orchards found.',
     farmLine: (l, n, a) => `Crate level ${l} · ${n} neighbors · ${a}`, newFarm: 'New', raidLeft: n => `Scrumps left today: ${n}`, raidAwake: 'You can only send scrumpers while your Mac is on.',
     targetsBtn: 'Show targets', raidGo: 'Scrump', revenge: 'Pay back', revengeLine: t => `Follow the scrumper's tracks · ${t} left`, fillLine: (f, d) => `Crate ${f}% full` + (d ? ' · dog barking' : ''),
     noTargets: 'No orchards to scrump right now.',
@@ -536,7 +569,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     poorThen: "You didn't have enough coins at that time", expired: 'Dropped after 72 hours',
     done: {care: 'Field tidied', clear: 'Started clearing', seedling: 'Planted the sapling', theme: 'Theme changed', dye: 'Outfit color changed', decor: 'Prop moved',
       nb_help: 'Watered', nb_gift: 'Gift sent', nb_add: 'You are neighbors now', nb_name: 'Name changed', nb_dispatch: 'Worker sent', nb_basket: 'Basket sent', nb_sapling: 'Sapling sent',
-      nb_request: 'Request sent', nb_accept: 'You are neighbors now', nb_decline: 'Request declined', nb_block: 'Blocked', raid_send: 'Scrumper sent', raid_revenge: 'Off to pay back', raid_recover: 'Off to get it back',
+      nb_request: 'Request sent', nb_accept: 'You are neighbors now', nb_decline: 'Request declined', nb_block: 'Blocked', block: 'Blocked', raid_send: 'Scrumper sent', raid_revenge: 'Off to pay back', raid_recover: 'Off to get it back',
       mgr_set: "Changed Dodam's settings", mgr_task: 'Tasks updated', strip_show: 'Strip changed', farm_share: 'Sent', coop_insure: 'Insurance updated'},
     why: {full: 'Neighbor list is full (20 max)', already: 'Already neighbors', pending: 'Already requested', cooldown: 'You can ask again in a few days', closed: "This orchard isn't taking requests",
       rate_limited: 'Try again in a moment', too_new: 'New orchards can scrump from the next day.', busy: 'That worker is already out.', no_raids_left: 'No scrumps left today. Try tomorrow.',
@@ -663,7 +696,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       lost: v => `Lost ◎${v}`, nothingLost: 'Nothing was lost; work just paused for a while.', paid: v => `Paid by insurance ◎${v}`, noPay: 'No payout without insurance.', ok: 'OK',
       peddlerH: t => `The peddler is here · leaves in ${t}`, peddlerText: 'Sells a few stage 4–5 items of each kind at a premium. Your fallback when the market has none.',
       soldOut: 'The peddler is sold out.', leftShelf: (n, p) => `${n} left · ${p} on shelf`, buy1: 'Buy 1', buyN: n => `Buy ${n}`, most: 'Max', less: 'One less', more: 'One more', qty: 'Quantity',
-      parts: {browse: 'Browse', mine: 'My stall', coop: 'Co-op store'}, findH: 'What are you looking for?', stallsOf: k => `Stalls selling ${k}`, refresh: 'Refresh', noStalls: 'No stalls yet',
+      parts: {browse: 'Browse', mine: 'My stall', coop: 'Co-op store'}, findH: 'What are you looking for?', stallsOf: k => `Stalls selling ${k}`, blockDots: 'Block…', blockQ: 'Block this orchard?', blockText: "You and this orchard won't see each other's posts, works or listings. You can unblock in Settings.", moreOf: n => `More for ${n}`, refresh: 'Refresh', noStalls: 'No stalls yet',
       coopHas: 'You can always buy it at the co-op store, a bit pricier than the market.', coopNot: "The co-op store doesn't carry this. A peddler stops by once a week with a few.",
       toCoop: 'Go to Co-op Store', wantDots: 'Post a Request…', pickFirst: 'Pick an item to see stalls selling it.',
       browseNote: "Neighbors' stalls first, then cheapest. Items you buy go to your ingredient shelf; the seller is paid next time they open the app.",
@@ -691,6 +724,26 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
         coop_repay: (p, r) => `Repaid ◎${fmt(r.earned || 0)}`, coop_dismiss: () => '', market_find: () => '', market_list: () => 'Listed on your stall', market_take: () => 'Taken down',
         market_wants: () => 'Requests updated', note: () => 'Note sent', note_mute: p => p.on ? "You won't get notes from this neighbor" : "You'll get notes from this neighbor again"}},
   } : {
+    privacy: '개인정보 처리방침',
+    app: {helloH: '내 과수원이 생겼어요', helloText: '일꾼이 레몬을 따서 창고에 담아요. 레몬을 팔아 코인을 벌고 나무를 더 심어요.',
+      plantGo: '나무 심으러 가기', stripGo: '홈 화면에 띄우기',
+      stripH: '홈 화면 띠', stripNote: '배경화면으로 정하면 홈 화면 맨 아래에서 과수원이 자라요.', setWall: '배경화면으로 정하기', wallOn: '지금 홈 화면에 깔려 있어요', wallAgain: '다시 정하기',
+      size: '띠 크기', sizes: ['작게', '보통', '크게'], lift: '바닥에서 띄우기', lifts: ['안 띄움', '조금', '보통', '많이'], tilt: '폰을 기울여 띠 넘기기', tilts: ['켬', '끔'], stack: '띠가 길어지면', stacks: ['한 줄로', '위로 쌓기'],
+      photo: '배경 사진', pickPhoto: '사진 고르기', clearPhoto: '사진 지우기', photoNote: '사진이 없으면 시간대에 맞는 하늘이 보여요.',
+      syncH: '기기 연동', syncNote: 'Mac·PC와 같은 과수원을 이어 키워요. 켜면 과수원 저장 파일을 서버에 둬요.',
+      syncState: {off: '꺼져 있어요', holder: '이 기기에서 키우는 중', elsewhere: d => `${d}에서 키우는 중`, unknown: '확인하는 중…'},
+      syncOn: '켜기', syncCodeBtn: '코드 보기', codeIs: c => `코드 ${c}`, codeLeft: t => `${t}까지 다른 기기에 넣어요. 한 번만 쓸 수 있어요.`,
+      redeemBtn: '코드 넣기…', redeemH: '코드 넣기', redeemIn: '다른 기기에서 받은 코드', redeemNote: '이 기기의 과수원이 그 기기의 과수원으로 바뀌어요.', redeemGo: '여기서 이어 키우기',
+      syncOffBtn: '끄기', offQ: '기기 연동을 끌까요?', offNote: '서버에 둔 사본은 지워져요. 이 기기의 과수원은 그대로예요.',
+      syncWhy: {bad_code: '코드가 맞지 않거나 시간이 지났어요. 키우던 기기에서 새 코드를 받아 주세요.', rate_limited: '너무 여러 번 시도했어요. 한 시간쯤 뒤에 다시 해 주세요.',
+        old_schema: '어느 기기의 Lemon Desk가 오래됐어요. 업데이트한 뒤 다시 해 주세요.', not_holder: '다른 기기에서 키우는 중이에요.',
+        revoked: '이 기기는 연동에서 끊겼어요. 키우던 기기에서 새 코드를 받아 다시 연결해 주세요.'},
+      syncFail: '연동을 확인하지 못했어요. 인터넷 연결을 확인해 주세요.', syncDone: {sync_on: '기기 연동을 켰어요', sync_off: '기기 연동을 껐어요', sync_redeem: '이제 여기서 키워요'},
+      appH: '앱', resetBtn: '모든 기록 지우기', resetQ: '모든 기록을 지울까요?', resetNote: '과수원·이웃·게시판 기록이 서버와 이 기기에서 모두 지워지고 처음부터 시작해요. 되돌릴 수 없어요.',
+      resetGo: '지우기', reset2Q: '정말 모두 지울까요?', reset2Go: '네, 모두 지워요', version: v => `버전 ${v}`, resetFail: '지우지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.',
+      shell: {book: '수첩', set: '설정', stand: '가판대', dex: '도감', rec: '기록', lab: '공방', unfold: '과수원 펼쳐 보기', fold: '아무 곳이나 누르면 접혀요'}},
+    appOver: {noAnswer: '답이 없어요. 잠시 뒤에 다시 해 주세요.', noState: '과수원을 불러오는 중이에요.', lockedN: n => `아직 열리지 않은 소품 ${n}개`, showBtn: '띠에 걸기', shownNow: '띠에 걸려 있어요'},
+    feat: {compost: (a) => `퇴비 ${a} 남음 · 그동안 나무가 1.25배 빨리 자라요`, shareImg: "공유·저장…", sellKindH: "과일별로 팔기", sellKind: (a, b, c) => `${a} ${b}개 팔기 +${c}`, guardH: "집 지키기", dogs: (a, b) => `집 지키는 개 ${a} / ${b}`, dogNote: (a, b, c) => `한 마리마다 서리꾼이 가져가는 양이 ${a}% 줄어요. 개를 키우는 이웃 한 곳마다 ${b}% 더(세 곳까지). 탱자 울타리와 합쳐 최대 ${c}%.`, dogBuy: "개 들이기", logH: "최근 기록", logBack: (a) => `서리해 온 과일 ${a}개를 창고에 부었어요`, logCaught: (a) => `들켜서 ${a}개만 들고 도망쳐 왔어요`, logRaided: (a) => `누군가 레몬 ${a}개를 서리해 갔어요`, logChased: (a) => `서리꾼을 쫓아냈어요. ${a}개만 가져갔어요`, logNbChased: (a) => `이웃이 서리꾼을 쫓아냈어요. ${a}개만 가져갔어요`, logReturned: "이웃의 과일을 되찾아 줬어요", logRecovered: (a) => `이웃이 과일 ${a}개를 되찾아 왔어요`, appH: "견습 도담", appOn: "알아서 키우기", appNote: "장에 다녀올 때마다 창고를 팔고 가장 싼 것부터 사 와요. 직접 팔면 제값을 받아요.", appNote2: "도담이 파는 동안에도 장에 다녀올 때마다 가장 싼 것부터 사 와요.", ordBottles: "주문에 쓸 병도 모두 팔기", ordBottlesNote: "끄면 '모두 팔기'와 도담이 주문에 필요한 병은 남겨 둬요.", ordFruit: "주문에 쓸 재료도 모두 팔기", ordFruitNote: "끄면 '모두 팔기'와 도담이 손님 주문에 필요한 과일은 남겨 둬요.", seedFrom: (a) => `선배가 보낸 ${a} 묘목`, dispatchIn: (a, b, c) => `${a} 선배의 ${b}이 와서 도와요 · ${c} 남음`, neighbor: "이웃", swap: "바꿔 심기", looksH: "일꾼 꾸미기", looksNone: "일꾼을 고용하면 꾸밀 수 있어요.", character: "캐릭터", placeOn: "띠에 놓기", left: "왼쪽", right: "오른쪽", spotOf: (a) => `${a} 자리`, propsNote: "놓은 소품은 띠의 집 앞 땅 위에 서요. 이웃에게 고마움을 받거나, 선물 수첩·서리 수첩을 채우거나, 땅을 넓히면 하나씩 열려요.", firstH: "처음 할 일", firstSell: "직접 팔아 보기", firstName: "일꾼 이름 지어 주기", firstKind: "두 번째 종류 열기", awayLine: (a, b) => `${a} 동안: ${b}`, awayTrees: (a) => `나무 +${a}`, awayKinds: (a) => `새 종류 ${a}`, awayCrate: (a) => `창고 레벨 ${a}`, awayWorkers: (a) => `일꾼 레벨 +${a}`, awayRings: (a) => `나이테 +${a}`, awayApp: (a, b) => `견습 도담이 ${a}번 팔아 ${b}코인`, days: (a) => `${a}일`, on1: "켜 두기만 해도 과수원이 자라요", on1Text: "띠의 일꾼들이 알아서 심고, 물 주고, 따요.\n견습 도담이 장에 다녀오며 팔고 새 나무를 사 와요.", on2: "직접 하면 더 빨라요", on2Text: "모두 팔기로 직접 팔면 제값을 받고 바로 살 수 있어요.\n코인으로 새 나무를 열고 일꾼을 키워요.", on3: "일꾼에게 이름을 지어 주세요", onSound: "효과음 켜기", onRedeem: "다른 기기(Mac·PC)의 과수원 이어 키우기…", skip: "건너뛰기", prev: "이전", next: "다음", start: "시작하기", pageOf: (a) => `3쪽 중 ${a}쪽`, statsQ: "익명 사용 통계를 보내 주시겠어요?", statsWhy: "몇 명이 얼마나 쓰는지 알면 Lemon Desk를 더 좋게 만들 수 있어요.", statsSend: "보내는 것: 하루 사용 시간, 관리 창을 연 횟수, 판매 횟수, 앱·Android 버전", statsNot: "보내지 않는 것: 이름, 이메일, 과수원 내용. IP 주소는 저장하지 않아요", statsLater: "설정에서 언제든 끌 수 있어요", statsNo: "보내지 않기", statsYes: "보내기", soundH: "소리", sound: "효과음", music: "배경음", soundNote: "팔 때, 레벨이 오를 때, 이웃이 찾아올 때처럼 무언가 일어날 때만 짧게 울려요. 일꾼이 늘 하는 일에는 소리가 없어요.", celebrate: "축하 연출", celebrateNote: "새 나무를 해금하거나 장비가 바뀌면 화면 가운데에 잠깐 축하 카드가 떠요. 누르는 건 막지 않아요.", lightH: "과수원 빛", light: "시간대에 따라 빛 바꾸기", lightNote: "아침·저녁·밤에 띠의 빛이 바뀌고, 밤에는 랜턴과 반딧불이 나와요.", xmasH: "크리스마스", xmas: "크리스마스 장식", xmasNote: "12월 동안 띠의 나무와 건물에 장식이 걸리고 가끔 눈이 내려요.", notifyH: "알림", notify: "창고가 가득 차면 알려 주기", denied: "알림이 꺼져 있어요. 휴대폰 설정 › 앱 › Lemon Desk › 알림에서 켜 주세요.", statsH: "익명 사용 통계", stats: "익명 사용 통계 보내기", statsNote: "켜면 하루 사용 시간, 앱을 연 횟수 같은 숫자를 이름 없이 보내요. 설치 수는 처음 실행 때 앱 버전만 담아 한 번 세요.", nbH: "이웃", listed: "이웃 찾기에 내 과수원 보이기", requests: "이웃 요청 받기", nbNote: "찾기에는 과수원 이름과 모습, 창고 레벨, 이웃 수, 마지막 접속(시간 단위)이 보여요. 끄면 코드나 초대 링크로만 이웃을 맺을 수 있어요.", notes: "쪽지 받기", blocksH: "차단한 과수원", blocksN: (a) => `차단한 과수원 ${a}`, blocksNone: "차단한 과수원이 없어요", unblock: "풀기", blocksNote: "차단한 과수원과는 글·작품·진열이 서로 보이지 않아요. 풀어도 끊긴 이웃은 다시 이어지지 않아요.", loading: "불러오는 중…", bkPost: "자랑 게시판", bkWork: "레몬 공방", bkListing: "장터", bkSeal: "마을 순위", ringsN: (a) => `나이테 ${a}`, ringsNext: (a) => `다음 줄까지 ${a}개`, ringsNote: "수확이 쌓이면 나이테가 한 줄씩 늘어요. 별이 다섯이 되면 깃발 색이 바뀌고, 색이 한 바퀴 돌면 문양이 바뀌어요.", cardH: "이번 주 과수원 기록", cardPicked: "딴 레몬", cardSold: "판 레몬", cardEarned: "번 코인", cardPlanted: "새로 심은 나무", saveImg: "이미지로 저장…", holdSave: "이미지를 길게 눌러 저장하거나 보내요.", goalsN: (a, b) => `목표 ${a} / ${b}`, chN: (a, b) => `도전 ${a} / ${b}`, chNote: "조금 엉뚱한 목표예요. 이루면 특별한 레몬·소품·칭호가 열려요.", hidN: (a, b) => `숨은 도전 ${a} / ${b}`, hidNote: "무엇을 해야 하는지는 비밀이에요. 힌트만 보여요.", veiled: "무엇인가 열려요", bragBtn: "자랑하기…", bragAgain: "최신으로 다시 올리기…", boardOpen: "자랑 게시판 열기", stars: (a) => `이번 주 받은 별 ${a}개`, bragH: "이번 주 과수원 자랑하기", post: "올리기", nick: "닉네임", nickIn: "게시판에 보일 이름(12자까지)", intro: "소개 한 줄", introIn: "과수원을 한 줄로 소개해 주세요(선택)", lead: "대표 띠", leadNote: "게시판에서 처음 보이는 띠예요. 다른 띠는 옆으로 넘겨 볼 수 있어요.", title: "칭호", noTitles: "도전을 이루면 칭호가 생겨요", showcase: "진열장", noShowcase: "나만의 품종·기념패·트로피 같은 보상을 걸 수 있어요", pickNone: "고르지 않음", badges: "배지(셋까지)", noBadges: "이룬 도전이 아직 없어요", bragNote: "누구나 볼 수 있는 게시판에 올라가요. 닉네임·소개 한 줄·위 내용과 이름을 지어 준 일꾼의 이름 말고는 보내지 않아요(일꾼 이름은 이웃에게도 보여요). 한 주에 하나만 올라가서, 다시 올리면 지우지 않아도 지난 게시물이 새 내용으로 바뀌어요. 지우려면 설정의 '내 자랑 지우기'를 눌러요.", posted: "올렸어요", postedNote: "게시판에서 다른 과수원들과 함께 보여요. 별을 받으면 기록 탭에서 볼 수 있어요.", viewBoard: "게시판에서 보기", bragDel: "내 자랑 지우기…", bragDelQ: "내 자랑을 지울까요?", bragDelNote: "게시판과 지난 하이라이트에서 내 과수원이 사라지고 받은 별도 지워져요. 이웃과 서리 기록은 그대로예요.", bragDelGo: "게시물 지우기", bragDeleted: "게시물을 지웠어요", secretsH: (a, b) => `비밀 기록 ${a} / ${b}`, secretsNote: "과수원 곳곳에 숨은 작은 이야기예요. 찾으면 여기에 쌓여요.", fresh: "새로", toward: (a) => `${a}까지`, towardCareer: "직군 고르기까지", gateNote: "다섯 가지를 모두 채우면 직군을 하나 골라 새 띠를 열어요.", mainOf: (a) => `주 직군 · ${a}`, subOf: (a) => `부 직군 · ${a}`, pts: (a) => `전문 점수 ${a}`, master: "명인", stageN: (a) => `${a}단계`, noteNew: "새 쪽지", noteOff: "쪽지 받지 않음", noteNone: "아직 주고받은 쪽지가 없어요. 아래에서 말을 골라 보내 보세요.", remoteOn: (a) => `${a}에서 키우는 과수원을 보는 중`, takeQ: "여기서 이어 키울까요?", takeNote: (a, b) => `${a}의 과수원을 이 기기로 가져와 여기서 키워요. 그동안 ${b}의 과수원은 쉬어요.`, basketN: "큰 바구니…", sendBtn: "보내기"},
     crate: '창고', sell: '모두 팔기', sellFor: v => `모두 팔기 +${v}`,
     fullIn: t => `가득까지 ${t}`, full: '창고가 가득 찼어요', slow: '천천히 차는 중', field: (n, m) => `밭 ${n} / ${m}칸`, fieldFull: (n, m) => `밭 ${n} / ${m}칸 · 다 차서 바꿔 심을 수 있어요`,
     kinds: {eureka: '유레카 레몬', kumquat: '금귤', meyer: '마이어 레몬', calamansi: '깔라만시', lime: '라임', blood: '블러드 오렌지', yuja: '유자',
@@ -749,7 +802,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     trackLeft: t => `서리를 당했어요. ${t} 안에 되찾아 줄 수 있어요.`, giftWhich: '어떤 과일을 선물할까요?', basketWhich: '바구니에 어떤 과일을 담을까요?', saplingWhich: '어떤 묘목을 보낼까요?',
     roleWhich: '어느 일꾼을 보낼까요?', planWhich: '얼마나 깊이 들어갈까요?', plans: {light: '살짝', normal: '보통', deep: '깊숙이'},
     reqIn: n => `이웃 요청 ${n}`, accept: '수락', decline: '거절', block: '차단', reqOut: '보낸 요청', noAnswerYet: '아직 답이 없어요',
-    request: '이웃 요청', requested: '요청함', sorts: {new: '새로 시작한 과수원', similar: '비슷한 레벨', recent: '최근 활동', mentor: '선배·후배'}, more2: '다음 쪽', none: '찾은 과수원이 없어요.',
+    request: '이웃 요청', requested: '요청함', sorts: {new: '새로 시작한 과수원', similar: '비슷한 레벨', recent: '최근 활동', mentor: '선배·후배'}, more2: '다음 쪽', noFarms: '찾은 과수원이 없어요.',
     farmLine: (l, n, a) => `창고 레벨 ${l} · 이웃 ${n}명 · ${a}`, newFarm: '새로 시작', raidLeft: n => `오늘 남은 서리 ${n}번`, raidAwake: 'Mac이 켜져 있을 때만 서리를 보낼 수 있어요.',
     targetsBtn: '서리할 과수원 보기', raidGo: '서리하기', revenge: '되갚기', revengeLine: t => `서리꾼의 발자국을 따라가요 · ${t} 남음`, fillLine: (f, d) => `창고 ${f}% 참` + (d ? ' · 개가 짖는 중' : ''),
     noTargets: '지금 서리할 만한 과수원이 없어요.',
@@ -779,7 +832,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     poorThen: '그때는 코인이 모자랐어요', expired: '72시간이 지나 버려졌어요',
     done: {care: '밭을 치웠어요', clear: '개간을 시작했어요', seedling: '묘목을 심었어요', theme: '테마를 바꿨어요', dye: '옷 색을 바꿨어요', decor: '소품을 옮겼어요',
       nb_help: '물을 줬어요', nb_gift: '선물을 보냈어요', nb_add: '이웃이 됐어요', nb_name: '이름을 바꿨어요', nb_dispatch: '출장 보냈어요', nb_basket: '바구니 보냈어요', nb_sapling: '묘목 보냈어요',
-      nb_request: '이웃 요청을 보냈어요', nb_accept: '이웃이 됐어요', nb_decline: '요청을 거절했어요', nb_block: '차단했어요', raid_send: '서리를 보냈어요', raid_revenge: '되갚으러 갔어요', raid_recover: '되찾으러 갔어요',
+      nb_request: '이웃 요청을 보냈어요', nb_accept: '이웃이 됐어요', nb_decline: '요청을 거절했어요', nb_block: '차단했어요', block: '차단했어요', raid_send: '서리를 보냈어요', raid_revenge: '되갚으러 갔어요', raid_recover: '되찾으러 갔어요',
       mgr_set: '도담 설정을 바꿨어요', mgr_task: '할 일을 바꿨어요', strip_show: '띠를 바꿨어요', farm_share: '보냈어요', coop_insure: '보험을 바꿨어요'},
     why: {full: '이웃은 20명까지예요', already: '이미 이웃이에요', pending: '이미 요청했어요', cooldown: '며칠 뒤에 다시 요청할 수 있어요', closed: '요청을 받지 않는 과수원이에요',
       rate_limited: '잠시 뒤에 다시 해 보세요.', too_new: '새로 시작한 과수원은 하루 뒤부터 서리할 수 있어요.', busy: '그 일꾼은 이미 나가 있어요.', no_raids_left: '오늘 서리는 다 했어요. 내일 다시 해요.',
@@ -905,7 +958,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       lost: v => `잃은 것 ◎${v}`, nothingLost: '잃은 것은 없고, 잠깐 일이 멈췄어요.', paid: v => `보험으로 받은 것 ◎${v}`, noPay: '보험이 없어서 받은 것이 없어요.', ok: '확인',
       peddlerH: t => `행상이 왔어요 · ${t} 뒤 떠나요`, peddlerText: '4·5단계 물건을 종류마다 몇 개씩 비싸게 팔아요. 장터에 없을 때 기댈 곳이에요.',
       soldOut: '행상이 가져온 물건이 다 팔렸어요.', leftShelf: (n, p) => `${n}개 남음 · 선반에 ${p}개`, buy1: '1개 사기', buyN: n => `${n}개 사기`, most: '최대', less: '하나 적게', more: '하나 많게', qty: '개수',
-      parts: {browse: '둘러보기', mine: '내 진열', coop: '공판장'}, findH: '어떤 물건을 찾나요?', stallsOf: k => `${k} 파는 가판대`, refresh: '새로 고침', noStalls: '아직 진열한 가판대가 없어요',
+      parts: {browse: '둘러보기', mine: '내 진열', coop: '공판장'}, findH: '어떤 물건을 찾나요?', stallsOf: k => `${k} 파는 가판대`, blockDots: '차단…', blockQ: '이 과수원을 차단할까요?', blockText: '이 과수원의 글·작품·진열이 서로 보이지 않아요. 설정에서 풀 수 있어요.', moreOf: n => `${n} 더 보기`, refresh: '새로 고침', noStalls: '아직 진열한 가판대가 없어요',
       coopHas: '조합 공판장에서 언제든 살 수 있어요. 장터보다 조금 비싸요.', coopNot: '이 물건은 공판장에 없어요. 행상이 일주일에 한 번 들러 몇 개씩 팔아요.',
       toCoop: '공판장으로', wantDots: '구해요 걸기…', pickFirst: '물건을 고르면 그 물건을 파는 가판대가 보여요.',
       browseNote: '이웃 가판대가 먼저, 그다음 값이 싼 순서예요. 산 물건은 재료 선반에 들어가고, 판 사람 몫은 다음에 켤 때 들어가요.',
@@ -935,6 +988,13 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && a[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? merge(a[k], b[k]) : b[k]; return a; };
   if (en && self.LD_T) merge(T, self.LD_T({fmt: n => fmt(n), dur: s => dur(s), roleName: (r, k) => roleName(r, k), T}));
+  if (APP) { // 이 기기 기준 말로 덮고, Mac 에서만 되는 일(공방 만들기·쪽지 읽기 등)은 'Mac·PC' 로
+    merge(T, T.appOver);
+    const [re, to] = {ko: [/Mac/g, 'Mac·PC'], en: [/your Mac\b/g, 'your Mac or PC'], ja: [/Mac/g, 'Mac・PC'], 'zh-Hans': [/Mac/g, 'Mac/PC'], 'zh-Hant': [/Mac/g, 'Mac/PC']}[LANG];
+    const desk = v => typeof v === 'function' ? (...a) => v(...a).replace(re, to) : v.replace(re, to);
+    for (const k of ['seedling', 'stallMac', 'notesLine', 'notesLine2', 'labMac', 'workNoPic']) T[k] = desk(T[k]);
+    for (const k of ['bad_work', 'no_seal']) T.labWhy[k] = desk(T.labWhy[k]);
+  }
   // 윈도우판(상태의 platform 이 win)이면 연결 뒤 문구의 'Mac' 을 'PC' 로. 맥 앱은 platform 을 보내지 않는다.
   let pc = false;
   const toPC = t => t.replace(/Mac이/g, 'PC가').replace(/Mac을/g, 'PC를').replace(/Mac/g, 'PC');
@@ -961,17 +1021,18 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   $('name-in').placeholder = $('name-in').ariaLabel = T.nameIn; $('code-in').placeholder = $('code-in').ariaLabel = T.codeIn; $('q').placeholder = $('q').ariaLabel = T.qIn;
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (!ios) { const l = el('link'); l.rel = 'manifest'; l.href = 'manifest.json'; document.head.append(l); } // Android: 저장소를 같이 써서 키가 이어진다
+  if (APP) document.querySelector('footer').hidden = true; // 개인정보·버전은 모음 탭 앱 칸에
+  else if (!ios) { const l = el('link'); l.rel = 'manifest'; l.href = 'manifest.json'; document.head.append(l); } // Android: 저장소를 같이 써서 키가 이어진다
   $('home-tip').textContent = standalone ? '' : T.homeTip;
   $('retry').textContent = T.retry; $('sheet-cancel').textContent = T.cancel;
 
   // 키: QR 주소의 # 뒤 → localStorage. 저장된 키로 열었으면 주소에 다시 붙여 iOS 홈 화면에 추가할 때 따라가게 한다.
-  const hashKey = new URLSearchParams(location.hash.slice(1)).get('k');
+  const hashKey = APP ? null : new URLSearchParams(location.hash.slice(1)).get('k');
   if (hashKey && /^[0-9a-f]{64}$/.test(hashKey) && hashKey !== localStorage.getItem('ld-remote')) {
     localStorage.setItem('ld-remote', hashKey); localStorage.removeItem('ld-remote-last'); localStorage.removeItem('ld-remote-scroll'); // 다른 Mac 의 QR: 이전 과수원 캐시는 버린다
   }
-  const key = localStorage.getItem('ld-remote');
-  if (key && hashKey !== key) history.replaceState(null, '', location.pathname + location.search + '#k=' + key);
+  const key = APP ? 'app' : localStorage.getItem('ld-remote');
+  if (!APP && key && hashKey !== key) history.replaceState(null, '', location.pathname + location.search + '#k=' + key);
 
   const gate = (title, text, steps, pic) => {
     $('app').hidden = true; $('tabs').hidden = true; $('chip').hidden = true; $('gate').hidden = false;
@@ -981,8 +1042,15 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   };
   if (!key) { gate(T.welcome, T.welcomeText, T.steps); return; }
 
+  // 앱: 기기 연동으로 다른 기기(PC·Mac)에서 키우는 중이면 그 과수원을 운영 relay 로 본다(이 기기 응답의 sync.remote.key). null 이면 이 기기 게임.
+  // 페이지가 운영 주소를 직접 부르면 CORS 로 막혀 앱이 대신 전달한다(같은 출처 remote/view·command, 계약 gaps)
+  const RAPI = location.origin + '/lemondesk/api/remote/';
+  let remote = null, badKey = null;
+  const local = () => APP && !remote;
   const api = async (path, opt = {}) => {
-    const r = await fetch(API + path, {...opt, cache: 'no-store', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + key}});
+    const far = !!remote && !opt.home; // home: 다른 기기를 보는 중이어도 이 기기 게임에(연동·축하·받기)
+    if (APP && opt.body) { path += '?b=' + encodeURIComponent(opt.body); opt = {...opt, body: undefined}; } // 앱 가로채기는 POST 본문을 못 읽어 주소에 싣는다(확정 '앱 화면' core, 원격 전달도 같다)
+    const r = await fetch((far ? RAPI : API) + path, {...opt, home: undefined, cache: 'no-store', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + (far ? remote : key)}});
     const body = await r.json().catch(() => ({}));
     if (!r.ok) throw Object.assign(new Error(body.error || r.status), {status: r.status});
     return body;
@@ -1009,7 +1077,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   // 걸어 두고 동작이 끝날 때만 깨어난다. 동작 줄이기(calm)면 장식은 끄고 일꾼·개는 서 있는다.
   // 열어 둔 페이지가 옛 판으로 남지 않게: 화면에 돌아올 때(10분에 한 번) 서버의 V 와 다르면 다시 연다
   let vAt = Date.now();
-  function fresh() { if (Date.now() - vAt < 6e5) return; vAt = Date.now();
+  function fresh() { if (APP || Date.now() - vAt < 6e5) return; // 앱은 페이지가 앱 안에 들어 있다 vAt = Date.now();
     fetch(location.pathname + '?t=' + vAt, {cache: 'no-store'}).then(r => r.ok ? r.text() : '').then(t => { const m = /const V = '([^']+)'/.exec(t); if (m && m[1] !== V) location.reload(); }).catch(() => {}); }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fresh(); });
   addEventListener('pageshow', e => { if (e.persisted) { vAt = 0; fresh(); } });
@@ -1568,7 +1636,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     if (s) $('hint').textContent = has ? T.pan : T.upgrade;
     if (!has || !index) { $('hint').hidden = !(s && !has); return; }
     quiet = !data.online;
-    period = quiet ? 'night' : periodOf(s.hour ?? new Date().getHours());
+    period = quiet ? 'night' : local() && s.appPrefs?.light === false ? 'day' : periodOf(s.hour ?? new Date().getHours()); // 앱: 설정 '시간대에 따라 빛 바꾸기'
     scene.className = 'scene lemon ' + period;
     const g = then(THEME[s.theme] || null, PERIOD[period] || null), gk = g ? g.join() : '';
     if (gk !== tintKey) { clearScene(); built = ''; tint = g; tintKey = gk; } // 색 보정이 바뀌면 그림을 전부 새로(띠 장면은 key 로)
@@ -1754,9 +1822,9 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   scene.addEventListener('click', e => {
     const hit = x => { const r = x.getBoundingClientRect(); return e.clientX >= r.left + r.width * .2 && e.clientX <= r.right - r.width * .2 && e.clientY >= r.top + r.height * .04 && e.clientY <= r.bottom; };
     const w = [...crew.values(), ...(mgr ? [mgr] : [])].filter(w => hit(w.body)).sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0];
-    if (w) return poke(w);
+    if (w) { e.ldHit = true; return poke(w); }
     const d = [...dogs].reverse().find(d => hit(d.body));
-    if (d) { d.pet(); emote('heart', d); }
+    if (d) { e.ldHit = true; d.pet(); emote('heart', d); }
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') for (const w of crew.values()) if (w.standing()) w.interrupt([]); });
 
@@ -1824,7 +1892,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     const s = state(); if (!s) return;
     const land = landOf(s), full = s.trees >= land, v2 = !!s.plots;
     $('field').textContent = full && v2 ? T.fieldFull(s.trees, land) : T.field(s.trees, land);
-    const sig = s.kinds.map(k => k.kind).join() + '|' + (s.unlock ? s.unlock.kind : '') + '|' + full + v2;
+    const sig = s.kinds.map(k => k.kind).join() + '|' + (s.unlock ? s.unlock.kind : '') + '|' + full + v2 + local();
     if (sig !== plantSig) {
       plantSig = sig; plantRefs.length = 0;
       const tiles = s.kinds.map(k => {
@@ -1833,7 +1901,10 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
         const b = buy('', 'y', btn => full && v2 ? pickPlot(k.kind) : send({action: 'plant', kind: k.kind}, btn));
         t.append(pic, el('b', 'px', T.kinds[k.kind] || k.kind), sub);
         if (T.traits[k.kind]) t.append(el('span', 'trait', T.traits[k.kind]));
-        t.append(b, why); plantRefs.push({kind: k.kind, sub, b, why});
+        t.append(b);
+        let sw = null; // 앱: 밭이 덜 찼어도 바꿔 심기(관리 창 과일 메뉴)
+        if (local() && v2) { sw = el('button', 'btn y px swap', T.feat.swap); sw.type = 'button'; sw.onclick = () => pickPlot(k.kind); t.append(sw); }
+        t.append(why); plantRefs.push({kind: k.kind, sub, b, why, sw});
         return t;
       });
       if (s.unlock) {
@@ -1850,6 +1921,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       const k = s.kinds.find(x => x.kind === r.kind); if (!k) continue;
       r.sub.textContent = k.each != null ? T.owned(k.count, k.each) : T.ownedOld(k.count);
       if (full && v2) setBuy(r.b, r.why, T.swapBtn, k.price ?? null, T.fieldIsFull); else setBuy(r.b, r.why, T.plantBtn, k.cost, T.fieldIsFull);
+      if (r.sw) { r.sw.hidden = full || !s.trees; r.sw.disabled = busy() || k.price == null || k.price > s.coins; }
     }
   }
   function renderCrew() {
@@ -2008,20 +2080,29 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   function renderDeco() {
     const s = state(); $('deco-sec').hidden = !(s && v14()); if ($('deco-sec').hidden) return;
     const c = s.collections;
-    keep('deco', [s.theme, s.decor, (c.secrets || []).length, en, Farm.xmasSeason() && Farm.xmasOn()], () => {
+    keep('deco', [s.theme, s.decor, s.decorLock, (c.secrets || []).length, en, Farm.xmasSeason() && Farm.xmasOn()], () => {
       const themes = ['sunny', 'blossom', 'sunset', 'moon'];
       if ((c.secrets || []).length >= 20 || s.theme === 'garden') themes.push('garden'); // 비밀 20개를 다 찾으면
       const seg = el('div', 'seg'); seg.append(...themes.map(t => toggle(T.themes[t], (s.theme || 'sunny') === t, {action: 'theme', theme: t})));
       const props = panel(el('b', 'px', T.props)), open = (s.decor || []).filter(d => d.open), locked = (s.decor || []).length - open.length;
       for (const d of open) {
+        if (local()) { // 데스크톱 꾸미기: 놓기 스위치 + 0~1 자리
+          const r = el('div', 'prop fine'), name = T.propNames[d.id] || d.id, sw = swr(name, d.at != null, v => send({action: 'decor', prop: d.id, pos: v ? 0.5 : null}, null));
+          sw.title = T.feat.placeOn; r.append(sw);
+          if (d.at != null) { const sl = el('input', 'slide'), ends = el('div', 'ends'); Object.assign(sl, {type: 'range', min: 0, max: 1, step: 0.01, value: d.at, ariaLabel: T.feat.spotOf(name)}); sl.disabled = busy();
+            sl.onchange = () => send({action: 'decor', prop: d.id, pos: +sl.value}, null); ends.append(el('span', '', T.feat.left), el('span', '', T.feat.right)); r.append(sl, ends); }
+          props.append(r); continue;
+        }
         const r = el('div', 'prop'), g = el('div', 'seg'), cur = spotOf(d.at);
         g.setAttribute('role', 'group'); g.setAttribute('aria-label', T.propNames[d.id] || d.id);
         g.append(...SPOTS.map((at, i) => toggle(T.spots[i], cur === i, {action: 'decor', prop: d.id, pos: at})));
         r.append(el('span', '', T.propNames[d.id] || d.id), g); props.append(r);
       }
-      if (locked > 0) props.append(el('p', 'note', T.lockedN(locked)));
+      if (local() && s.decorLock) for (const d of s.decorLock) { const im = pic(D(`${d.id === 'prop-variety' ? 'prop-sapling' : d.id}-0`), 'ico off lockpic'); props.append(irow(im, d.name, `🔒 ${d.text}`)); }
+      else if (locked > 0) props.append(el('p', 'note', T.lockedN(locked)));
+      if (local()) props.append(el('p', 'note', T.feat.propsNote));
       const out = [panel(el('b', 'px', T.theme), seg), props];
-      if (Farm.xmasSeason()) { // 크리스마스 장식 스위치(12월에만): 폰 화면에만(localStorage, 맥 설정과 따로)
+      if (Farm.xmasSeason() && !local()) { // 크리스마스 장식 스위치(12월에만): 폰 화면에만(localStorage, 맥 설정과 따로)
         const g = pickSeg([[true, T.xmasOn], [false, T.xmasOff]], Farm.xmasOn(), v => { try { localStorage.setItem('xmas', v ? '1' : '0'); } catch (e) {} renderDeco(); if (index) renderScene(); });
         g.ariaLabel = T.xmas; out.splice(1, 0, panel(el('b', 'px', T.xmas), g, el('p', 'note', T.xmasNote)));
       }
@@ -2031,7 +2112,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   function renderMap() {
     const s = state(); $('map-sec').hidden = !(s && s.plots && v14()); if ($('map-sec').hidden) return;
     keep('map', [s.plots, landOf(s), en], () => {
-      const cells = s.plots.map((p, i) => { const d = el('div'); d.append(pic(`${S}tree-${p.kind}-${Math.min(7, p.stage)}.png`), document.createTextNode(String(i + 1))); d.title = d.ariaLabel = `${T.plot(i + 1)}, ${kindName(p.kind)}`; d.setAttribute('role', 'img'); return d; });
+      const cells = s.plots.map((p, i) => { const d = el(APP ? 'button' : 'div'); if (APP) { d.type = 'button'; d.onclick = () => window.ldJump(i); } d.append(pic(`${S}tree-${p.kind}-${Math.min(7, p.stage)}.png`), document.createTextNode(String(i + 1))); d.title = d.ariaLabel = `${T.plot(i + 1)}, ${kindName(p.kind)}`; if (!APP) d.setAttribute('role', 'img'); return d; });
       for (let i = s.plots.length; i < landOf(s); i++) { const d = el('div', 'dim', String(i + 1)); d.ariaLabel = T.plot(i + 1); cells.push(d); }
       return cells;
     });
@@ -2137,8 +2218,10 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       const d = el('div', 'prop'), head = el('b', 'px num'), img = taskImg(t.kind);
       if (img) head.append(pic(img, 'good'));
       head.append(taskText(t));
+      const pr = APP && (t.kind === 'worker' ? [state().workers.find(w => w.role === t.role)?.level || 0, t.target] : t.kind === 'land' ? [landOf(state()), t.target] : null);
       const sub = i >= n ? T.taskRest : !BUYS.has(t.kind) ? T.daily : M.buy === false ? T.buyOff : t.eta != null ? T.taskEta(T.about(t.eta)) : '';
       d.append(head);
+      if (pr && i < n) { const b = el('div', 'bar'), f = el('i'); f.style.width = `${Math.min(100, 100 * pr[0] / Math.max(1, pr[1]))}%`; b.append(f); d.append(b); }
       if (sub) d.append(el('div', 'note num', sub));
       d.append(row(i > 0 && act(T.taskUp, {action: 'mgr_task', op: 'up', i}), act(T.taskDel, {action: 'mgr_task', op: 'remove', i})));
       p.append(d);
@@ -2235,11 +2318,12 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       act(T.basket, () => choose(T.basketWhich, s.kinds.filter(k => k.each).map(k => {
         const count = Math.max(1, Math.floor((n.basketValue || 0) / k.each));
         return {label: `${kindName(k.kind)} ×${count}`, img: `${S}fruit-${k.kind}.png`, value: [k.kind, count]};
-      }), ([fruit, count]) => send({action: 'nb_basket', target: n.id, fruit, count, stamp})), {off: !n.canBasket}),
+      }), ([fruit, count]) => local() && s.stock ? later(0, () => basketSheet(n, s, fruit)) : send({action: 'nb_basket', target: n.id, fruit, count, stamp})), {off: !n.canBasket}),
       act(T.sapling, () => choose(T.saplingWhich, (n.saplings || []).map(k => ({label: kindName(k), img: `${S}tree-${k}-1.png`, value: k})),
         kind => send({action: 'nb_sapling', target: n.id, kind})), {off: !n.canSapling || !(n.saplings || []).length})));
     if (n.track > 0) p.append(el('p', 'note', T.trackLeft(dur(n.track))), row(act(T.recover, () => chooseRaid({action: 'raid_recover', target: n.id}), {need: awake})));
     if (s.market) p.append(row(act(T.w.noteDots, () => noteSheet(n), {cls: 'y', need: awake}))); // 2.3.3 정해진 말 쪽지(Mac 이 깨어 있을 때)
+    if (APP) p.append(row(act(T.w.blockDots, () => askBlock({action: 'nb_block', target: n.id}), {cls: 'y'})));
     return p;
   }
   function renderNb() {
@@ -2257,7 +2341,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       ...rin.map(r => {
         const h = el('b', 'px', nameOf(r)); if (r.stamp) { const i = pic(`${S}emote-${r.stamp}.png`); i.style.cssText = 'height:20px;margin-left:6px;vertical-align:-3px'; h.append(i); }
         return panel(h, el('p', 'note num', [r.level != null && T.goals.crate(r.level), r.seen != null && T.seen(agoH(r.seen))].filter(Boolean).join(' · ')),
-          row(act(T.accept, {action: 'nb_accept', target: r.id}, {cls: 'y', off: nbs.length >= 10}), act(T.decline, {action: 'nb_decline', target: r.id}), act(T.block, {action: 'nb_block', target: r.id})));
+          row(act(T.accept, {action: 'nb_accept', target: r.id}, {cls: 'y', off: nbs.length >= 10}), act(T.decline, {action: 'nb_decline', target: r.id}), act(T.block, () => askBlock({action: 'nb_block', target: r.id}))));
       }),
       rout.length && panel(el('b', 'px', T.reqOut), ...rout.map(r => el('p', 'note', `${nameOf(r)} · ${T.noAnswerYet}`))),
     ]);
@@ -2266,14 +2350,15 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     keep('nb-list', [nbs, s.kinds, s.workers.map(w => [w.level, w.away]), stamp, amNow(), en], () => nbs.length ? nbs.map(n => nbCard(n, s)) : [panel(el('p', 'note', T.noNb))]);
     $('sorts').replaceChildren(...['recent', 'similar', 'new', ...(v15() ? ['mentor'] : [])].map(k => { const b = el('button', '', T.sorts[k]); b.type = 'button'; b.setAttribute('aria-pressed', k === sort); b.onclick = () => { sort = k; page = 0; renderNb(); discover(); }; return b; }));
     const out = rout.map(r => r.id);
-    keep('found', [found, out, nbs.length, sort, en], () => !found ? [] : !(found.farms || []).length ? [el('p', 'note', T.none)] : [
+    keep('found', [found, out, nbs.length, sort, en], () => !found ? [] : !(found.farms || []).length ? [el('p', 'note', T.noFarms)] : [
       ...found.farms.map(f => {
         const h = el('b', 'px', nameOf(f)), tag = sort === 'mentor' ? (f.junior ? T.junior : T.senior) : f.junior && T.newFarm; // 1.15 선배·후배: junior 가 거짓이면 내 선배
         if (tag) h.append(el('span', 'tag', tag));
         const mini = el('div', 'mini'); for (const [k, st] of (f.look?.trees || []).slice(0, 6)) mini.append(pic(`${S}tree-${k}-${Math.min(7, st)}.png`));
         const asked = out.includes(f.id), d = el('div', 'prop');
         d.append(h, mini, el('span', 'note num', T.farmLine(f.level, f.neighbors, T.seen(agoH(f.seen)))),
-          row(act(asked ? T.requested : T.request, {action: 'nb_request', target: f.id, stamp}, {cls: 'y', off: asked || nbs.length >= 10})));
+          row(act(asked ? T.requested : T.request, {action: 'nb_request', target: f.id, stamp}, {cls: 'y', off: asked || nbs.length >= 10}),
+            APP && act(T.w.blockDots, () => askBlock({action: 'nb_block', target: f.id}, () => discover()), {cls: 'y'})));
         return d;
       }),
       found.more && row(act(T.more2, () => { page += 1; discover(); })),
@@ -2348,7 +2433,9 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   };
   const BENCHES = ['tree', 'friend', 'prop'];
   let bench = localStorage.getItem('ld-bench') || 'tree';
+  let appLab = null; // 앱: 데스크톱과 같은 공방(app-lab.js, 처음 그릴 때 불러온다)
   function renderLab(s) {
+    if (APP) { if (!appLab) { appLab = 1; const t = el('script'); t.src = 'app-lab.js' + V; t.onload = () => { appLab = window.ldAppLab({T, LANG, V, $, el, keep, act, send, choose, sheet, closeSheet, toast, pic, panel, row, state, busy, later, calm, obj, nameOf, openGuide, bridge, workPic, sealPic, sealOf, sealName}); appLab(state()); }; document.head.append(t); } else if (appLab !== 1) appLab(s); return; }
     const q = sealOf(s.seal), ws = s.works || [], nbs = s.neighbors || [];
     keep('lab', [q, ws, s.hosted, s.labSent, s.rank, s.village, nbs.map(n => [n.id, n.name]), bench, en], () => {
       if (!q) return [];
@@ -2449,7 +2536,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       }));
       const book = (title, list) => { const ic = el('div', 'icons'); for (const k of kinds) { const i = pic(`${S}fruit-${k}.png`, list.includes(k) ? '' : 'off'); i.title = list.includes(k) ? kindName(k) : '?'; ic.append(i); } return panel(el('b', 'px', title), ic); };
       const sc = (c.scrump || []).filter(k => kinds.includes(k)), gf = (c.gifted || []).filter(k => kinds.includes(k));
-      return [panel(el('b', 'px', T.dexH(have, kinds.length)), grid), gp, ...collected(c), panel(el('b', 'px num', T.secretsH((c.secrets || []).length, 20))),
+      return [panel(el('b', 'px', T.dexH(have, kinds.length)), grid), gp, ...collected(c), !(local() && s.secretList) && panel(el('b', 'px num', T.secretsH((c.secrets || []).length, 20))),
         book(T.scrumpH(sc.length, kinds.length), sc), book(T.giftedH(gf.length, kinds.length), gf), ...groups(c)];
     });
   }
@@ -2466,7 +2553,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   const openStrips = s => STRIPS.filter(k => k === 'orchard' || stripOf(s, k)?.open);
   let pick = null, wantPick = null, stripsN = 0, tab = 'today', town = null; // 폰에서 보고 있는 띠(처음엔 지난번에 고른 띠, 없으면 Mac 띠에 걸린 것)·아래 탭·마을 칸
   try { wantPick = localStorage.getItem('ld-pick'); town = localStorage.getItem('ld-town'); } catch (e) {}
-  const stripBar = () => { $('strips').hidden = stripsN < 2 || !['today', 'field', 'crew'].includes(tab); };
+  const stripBar = () => { $('strips').hidden = stripsN < 2 || !(APP ? WORK : ['today', 'field', 'crew']).includes(tab); };
   function titleText(t) { // 맥 Career.title 키: wish-<직군> / <직군>-<단계> / <직군>-master / <직군>-solo
     const m = /^(wish-)?(orchard|field|ranch|sea)(?:-(\d|master|solo))?$/.exec(t || ''); if (!m) return t || '';
     const k = jobName(m[2]); return m[1] ? T.titles.wish(k) : m[3] === 'master' ? T.titles.master(k) : m[3] === 'solo' ? T.titles.solo(k) : T.titles.stage(k, m[3]);
@@ -2505,23 +2592,25 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     keep('today-x', [on && s.forecast, on && s.strips.map(x => x?.value), open, en], () => on ? todayPanel(s, open) : []);
     // 마을: [직군 · 조합 · 장터 · 이웃]. 조합·장터는 직군을 고른 뒤에만(맥 사이드바와 같다)
     const c = on && s.career || {}, due = c.unspent > 0 || !!c.due;
-    const towns = on ? ['career', ...(C ? ['coop'] : []), ...(c.main ? ['market'] : []), 'nb'] : ['nb'];
+    const towns = [...(on ? ['career', ...(C ? ['coop'] : []), ...(c.main ? ['market'] : [])] : []), 'nb', ...(APP ? ['raid', 'lab'] : [])];
     if (!towns.includes(town)) town = towns[0];
-    const TN = {career: T.careerH, coop: T.w.coopH, market: T.marketH, nb: T.tNb};
+    const TN = {career: T.careerH, coop: T.w.coopH, market: T.marketH, nb: T.tNb, raid: T.raidH, lab: T.app.shell.lab};
     $('t-town').classList.toggle('dot', due); $('t-town').ariaLabel = due ? `${T.tTown}, ${c.unspent > 0 ? T.w.pointsH(c.unspent) : T.w.gateOpen}` : '';
     if (!$('t-town').ariaLabel) $('t-town').removeAttribute('aria-label');
     $('town-seg').hidden = towns.length < 2; $('town-seg').ariaLabel = T.tTown;
     keep('town-seg', [towns, town, due, c.main || c.wish, en], () => towns.map(k => {
-      const b = el('button', k === 'career' && due ? 'dot' : '', TN[k]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === town);
-      b.prepend(pic(k === 'career' ? `${S}career-emblem-${c.main || c.wish || 'orchard'}.png${V}` : `${S}${{coop: 'coop-coin', market: 'market-sign', nb: 'note-mailbox-flag'}[k]}.png${V}`));
-      b.onclick = () => { town = k; try { localStorage.setItem('ld-town', k); } catch (e) {} renderWork(); scrollTo(0, 0); };
+      const b = el('button', k === 'career' && due ? 'dot' : '', TN[k]); b.type = 'button'; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === town);
+      b.prepend(pic(k === 'career' ? `${S}career-emblem-${c.main || c.wish || 'orchard'}.png${V}` : `${S}${(APP ? APP_TOWN_ICON : {coop: 'coop-coin', market: 'market-sign', nb: 'note-mailbox-flag'})[k]}.png${V}`));
+      b.onclick = () => { const was = town; town = k; try { localStorage.setItem('ld-town', k); } catch (e) {} renderWork(); if (APP) { shellTop(); shellSlide('town', was); } else scrollTo(0, 0); };
       return b;
     }));
     for (const k of ['career', 'coop', 'market']) $(k).hidden = town !== k;
     $('town-nb').hidden = town !== 'nb';
-    keep('career', [on && s.career, on && s.wallet, on && s.strips.map(x => [x?.lock, x?.value]), ui, en], () => on ? careerPanel(s) : []);
+    if (APP) { $('town-raid').hidden = town !== 'raid'; $('town-lab').hidden = town !== 'lab'; }
+    keep('career', [on && s.career, on && s.wallet, on && s.strips.map(x => [x?.lock, x?.value]), ui, on && s.gateText, on && s.careerPath, en], () => on ? [...careerPanel(s), ...(APP ? careerMore(s) : [])] : []);
     keep('coop', [C, on && s.wallet, on && s.career?.main, en], () => C ? coopPanels(s) : []);
     keep('market', [on && s.stall, on && s.notes, on && s.market, C, on && s.wallet, on && s.career?.main, ui, en], () => on ? marketPanels(s) : []);
+    if (APP) shellWork(s);
   }
 
   // ── 2.3.3 폰에서 띠·직군·조합·장터·쪽지 전부(docs/research/phone-career-2.3.3.md 확정). 화면·문구·순서는 맥 관리 창
@@ -2644,7 +2733,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       const can = n => !n.look?.career || (n.look.career.main === k && n.look.career.stage >= 4), nbs = (s.neighbors || []).filter(can);
       p.append(row(act(T.share[k], () => choose(T.shareWho, nbs.map(n => ({label: nameOf(n), value: n.id})), target => send({action: 'farm_share', strip: k, target})), {cls: 'y', off: !nbs.length || !(st.keep > 0)}))); // 보관함이 비면 보낼 것이 없다
     }
-    const out = [p], field = [];
+    const out = [p], field = [], more = local() && s.farmMore?.[k];
     if (!st.plots) { const old = () => shop ? [] : [panel(el('p', 'note', T.update233))]; return {today: out, field: old(), crew: old()}; } // 2.3.2 이하 앱
     const tips = tipsOf(s).filter(t => (!t.strip || t.strip === k) && (t.kind !== 'buy' || (st.suggest && !shop)));
     if (st.suggest) { // 맥 FarmSuggestion
@@ -2653,6 +2742,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       out.push(panel(head(T.w.suggestH), irow(g.item && itemPic(g.item), title, g.cost > w ? T.w.short(short(g.cost - w)) : '',
         wbtn(T.w.buy, g.cost, {action: 'farm_buy', strip: k, what: g.what, plot: g.plot, item: g.item, role: g.role})), ...tips.flatMap(t => tipLines(s, t))));
     } else if (tips.length) out.push(panel(head(T.w.suggestH), ...tips.flatMap(t => tipLines(s, t))));
+    if (more?.week?.length) out.push(panel(head(more.weekH), ...more.week.map(x => irow(null, x.text, x.note)))); // 관리 창 FarmToday: 추천 다음 '이번 주'
     // 칸(맥 FarmPlotRow): 이름 · 상태 · 들이기/바꿔 들이기(들일 수 있는 종류와 값)
     const plots = panel(headQ(shop ? T.w.benchH(st.stage) : T.w.plotsH(T.w.part[k], st.stage, st.plots.length), shop ? 'work.workshop' : 'work.plots'));
     st.plots.forEach((x, i) => {
@@ -2669,6 +2759,8 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     if ((st.kept || []).length) field.push(panel(headQ(T.w.keptH(st.keep, st.keepCap), 'work.keep'), ...st.kept.map(a => a.item === 'fry'
       ? irow(itemPic(a.item), T.w.nOf(cropName(a.item), a.n), T.w.releaseOnly, act(T.w.release, {action: 'farm_release', item: 'fry'}, {cls: 'y'}))
       : irow(itemPic(a.item), T.w.nOf(cropName(a.item), a.n), T.w.bonus(a.bonus), act(T.w.sellV(short(a.value || 0)), {action: 'sell_kept', item: a.item}, {cls: 'y', off: !(a.value > 0)})))));
+    if (more) field.push(panel(headQ(more.masterH, 'career.master'), ...(more.masterLocked ? [irow(itemPic(more.master), more.masterLocked)]
+      : more.needs.map(n => irow(itemPic(n.item), n.name, null, el('span', 'note num', `${fmt(n.have)} / ${fmt(n.need)}`))))));
     const items = Object.entries(st.items || {}).sort((a, b) => ORDER2.indexOf(a[0]) - ORDER2.indexOf(b[0])).map(([c, n]) => `${cropName(c)} ${fmt(n)}`).join(' · ');
     const crate = panel(head(shop ? T.w.shelfH : T.crate), irow(null, T.w.crateLv(st.crateLevel, fmt(st.cap || 0)), items,
       wbtn(st.crateCost == null ? T.maxed : T.w.grow, st.crateCost ?? null, {action: 'farm_buy', strip: k, what: 'crate'})));
@@ -2805,7 +2897,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   /** 장터(맥 MarketView): 재료 선반 · 행상 · [둘러보기 | 내 진열 | 공판장] · 내 구해요. 둘러보기·진열·구해요는 Mac 이 깨어 있을 때만(지갑이 앱에 있다) */
   function marketPanels(s) {
     const out = [], stall = s.stall || [], M = s.market, C = s.coop, t = nowSec();
-    if (s.notes > 0) out.push(panel(line('note-mailbox-flag', (M ? T.notesLine2 : T.notesLine)(fmt(s.notes))))); // notes = 안 본 쪽지가 있는 이웃 수
+    if (s.notes > 0) out.push(panel(line('note-mailbox-flag', local() ? T.notesLine(fmt(s.notes)).split(' · ')[0] : (M ? T.notesLine2 : T.notesLine)(fmt(s.notes))))); // notes = 안 본 쪽지가 있는 이웃 수(앱은 이웃 카드의 쪽지에서 읽는다)
     if (!M || !C) { // 2.3.2 이하 앱: 보기만
       out.push(panel(line('market-sign', T.stallH, 'px'), ...(stall.length ? stall.map(x => line('item-' + x.item, T.stallRow(cropName(x.item), fmt(x.n), fmt(x.price)))) : [el('p', 'note', T.stallEmpty)]), el('p', 'note', T.stallMac)));
       return out;
@@ -2858,13 +2950,20 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       out.push(panel(top, ...(f == null ? [el('p', 'note', '…')] : f.length ? f.map(x => {
         const most = Math.min(x.n, Math.floor(w / Math.max(1, x.price))), name = el('b', '', x.name);
         if (x.neighbor) name.append(el('span', 'tag', T.w.neighbor));
-        return irow(null, name, T.w.leftN(x.n), el('span', 'num', `◎${short(x.price)}`), act(T.w.buyDots, () => buyFrom(x, most), {cls: 'y', need: awake, off: most < 1}));
+        return irow(null, name, T.w.leftN(x.n), el('span', 'num', `◎${short(x.price)}`), act(T.w.buyDots, () => buyFrom(x, most), {cls: 'y', need: awake, off: most < 1}), APP && blockMore(x, it));
       }) : [el('b', '', T.w.noStalls), el('p', 'note', has ? T.w.coopHas : T.w.coopNot),
         row(has && act(T.w.toCoop, () => { ui.part = 'coop'; ui.strip = cropStrip(it); renderWork(); }, {cls: 'y'}),
           act(T.w.wantDots, () => wantCount(it, wants), {cls: 'y', need: awake, off: wants.length >= M.wantsMax || wants.some(x => x.item === it)}))]), el('p', 'note', T.w.browseNote)));
     }
     out.push(wantsPanel(s));
     return out;
+  }
+  // 앱(심사 UGC): 맥 BlockMenu·윈도우 AskBlock 과 같다. 확인 → 차단(서로 안 보임) → 설정의 '차단한 과수원'에서 풀기
+  const askBlock = (cmd, after) => sheet(T.w.blockQ, () => [el('p', '', T.w.blockText),
+    segOf('seg list', Object.assign(el('button', 'bad', T.block), {type: 'button', onclick: () => { closeSheet(); blocksAsked = false; send(cmd).then(after); }}))]);
+  function blockMore(x, it) { // 장터 진열 줄 ⋯ → 차단…
+    const b = act('⋯', () => choose(x.name, [{label: T.w.blockDots, value: 1}], () => later(0, () => askBlock({action: 'block', what: 'listing', stall: x.stall}, () => find(it)))), {cls: 'y more', need: awake});
+    b.ariaLabel = T.w.moreOf(x.name); return b;
   }
   function buyFrom(x, most) { // 맥 StallRow 사기 팝오버(개수 · 모두 값). 숫자 입력 없이 몇 가지에서 고른다
     const ns = [...new Set([1, 2, 3, 5, 10, 20, most].filter(n => n >= 1 && n <= most))].sort((a, b) => a - b);
@@ -2908,21 +3007,512 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   const mutedMap = () => { try { return JSON.parse(localStorage.getItem('ld-muted') || '{}'); } catch (e) { return {}; } }; // ponytail: 상태에 muted 가 없어 폰이 고른 것을 기억, Mac 이 보내면 그것을 쓴다
   const phraseText = (p, item) => { const f = T.w.phrases[p]; return typeof f === 'function' ? f(item ? cropName(item) : T.w.goods) : f || ''; };
   function noteSheet(n) {
-    const r = {g: 0, p: null, item: null, stamp: null};
-    sheet(T.w.noteTitle(nameOf(n)), redraw => {
+    const r = {g: 0, p: null, item: null, stamp: null}; let rd = null;
+    if (local()) hush({action: 'notes_read', target: n.id}).then(() => { if ($('sheet').open && rd) rd(); });
+    sheet(T.w.noteTitle(nameOf(n)), redraw => { rd = redraw;
       const needs = r.p >= 6 && r.p <= 9, muted = n.muted ?? !!mutedMap()[n.id];
       const sel = el('select', 'field'); sel.ariaLabel = T.w.goods; sel.style.width = '100%';
       sel.append(new Option(T.w.pick, ''), ...STRIPS.map(k => { const g = document.createElement('optgroup'); g.label = T.strip[k]; g.append(...NOTE_ITEMS.filter(c => cropStrip(c) === k).map(c => new Option(cropName(c), c))); return g; }));
       sel.value = r.item || ''; sel.onchange = () => { r.item = sel.value || null; redraw(); };
       const stamps = pickSeg(STAMPS.map(k => [k, T.stamps[k], `${S}emote-${k}.png`]), r.stamp, v => { r.stamp = r.stamp === v ? null : v; redraw(); });
       const mute = pickSeg([[true, T.w.mute]], muted, () => { const m = mutedMap(); m[n.id] = !muted; try { localStorage.setItem('ld-muted', JSON.stringify(m)); } catch (e) {} n.muted = undefined; send({action: 'note_mute', target: n.id, on: !muted}); redraw(); });
-      return [pickSeg(T.w.groups.map((g, i) => [i, g]), r.g, v => { r.g = v; r.p = null; redraw(); }),
+      return [local() && threadView(n), pickSeg(T.w.groups.map((g, i) => [i, g]), r.g, v => { r.g = v; r.p = null; redraw(); }),
         pickSeg([0, 1, 2, 3, 4, 5].map(i => [r.g * 6 + i, phraseText(r.g * 6 + i, r.item)]), r.p, v => { r.p = v; redraw(); }, 'seg two'),
         needs && sel, el('p', 'note', `${T.w.stampH} ${T.w.optional}`), stamps, mute,
         r.p != null && el('p', 'num', phraseText(r.p, r.item)),
         row(act(T.w.sendNote, () => { closeSheet(); send({action: 'note', target: n.id, phrase: r.p, item: needs ? r.item : undefined, stamp: r.stamp || undefined}); }, {need: awake, off: r.p == null || (needs && !r.item)}))];
     });
   }
+
+  // ── 안드로이드 앱(APP 만): 처음 켠 사람 안내(오늘 탭 위), 앱 칸(모음 탭 맨 아래: 홈 화면 띠·기기 연동·개인정보·모든 기록 지우기·버전), 뒤로 가기 ──
+  // 다리 window.LemonApp(문자열만): version·setWallpaper·pickPhoto·clearPhoto·getPrefs/setPrefs({strip, lift})·openUrl·resetAll. 연동은 폰 명령 sync_*.
+  function renderHello() {
+    // 새 과수원에서 한 번 보면 고를 때까지 남는다(도담이 첫 몇 분 안에 나무를 사도 사라지지 않게): ld-app-hello '0' 보는 중, '1' 닫음
+    const s = state(), seen = localStorage.getItem('ld-app-hello'), on = APP && !!s && seen !== '1' && (seen === '0' || s.trees <= 1), box = $('hello');
+    if (on && seen !== '0') try { localStorage.setItem('ld-app-hello', '0'); } catch (e) {}
+    box.hidden = !on; if (!on || box.firstChild) return;
+    const go = f => () => { try { localStorage.setItem('ld-app-hello', '1'); } catch (e) {} box.hidden = true; f(); };
+    const b1 = act(T.app.plantGo, go(() => { showTab('field'); scrollTo(0, 0); }), {need: () => true}), b2 = act(T.app.stripGo, go(() => { showTab('set'); $('app-sec').scrollIntoView(); }), {cls: 'y', need: () => true});
+    box.append(panel(irow(pic(`${S}tree-eureka-6.png${V}`, 'ico'), el('b', 'px', T.app.helloH)), el('p', '', T.app.helloText), row(b1, b2)));
+  }
+  const bridge = (f, ...a) => { try { return self.LemonApp?.[f]?.(...a); } catch (e) { return undefined; } };
+  let prefs = null, sync = null; // prefs: 다리에서 한 번 읽고 바꿀 때 씀(+ ldPhoto), sync: 응답의 {available, state: off|holder|elsewhere, platform, label, code, expires}
+  const getPrefs = () => prefs ||= (() => { try { return {strip: 'm', lift: 1, ...JSON.parse(bridge('getPrefs') || '{}')}; } catch (e) { return {strip: 'm', lift: 1}; } })();
+  const setPrefs = x => { prefs = {...getPrefs(), ...x}; bridge('setPrefs', JSON.stringify({strip: prefs.strip, lift: prefs.lift, tilt: prefs.tilt !== false, stack: prefs.stack === true})); renderApp(); };
+  if (APP) { // 다리 콜백(확정 '앱 화면' core): 사진을 고르거나 지운 뒤, 모든 기록 지우기가 서버에서 실패했을 때(성공하면 앱이 닫힌다)
+    window.ldPhoto = has => { prefs = {...getPrefs(), photo: !!has}; renderApp(); };
+    window.ldReset = (ok, code) => { if (!ok) toast(T.app.resetFail); };
+  }
+  async function syncCmd(action, extra = {}) { // 실패는 result {ok: false, code}, 상태는 응답의 sync(accept)
+    const id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(16) + Math.random().toString(16).slice(2)).slice(0, 40), quiet = action === 'sync_status';
+    try {
+      const d = await api('command', {method: 'POST', home: true, body: JSON.stringify({id, action, ...extra})}), r = d.result || {};
+      take(d, true);
+      if (!quiet) toast(r.ok ? T.app.syncDone[action === 'sync_take' ? 'sync_redeem' : action] || '' : T.app.syncWhy[r.code] || T.app.syncFail);
+    } catch (e) { if (!quiet) toast(T.app.syncFail); }
+    if (data) render();
+    if (/^sync_(take|redeem|off)$/.test(action)) refresh(); // 보는 과수원(이 기기 / 다른 기기)이 바뀐다
+  }
+  function renderApp() {
+    if (!APP) return;
+    const A = T.app, sy = sync, st = !sy ? 'unknown' : sy.available === false ? 'fail' : sy.state, p = getPrefs(), until = sy?.code && sy.expires * 1000 - offset, pl = until > Date.now() ? {code: sy.code, until} : null;
+    $('app-sec').hidden = false;
+    keep('app-sec', [sy, pl && pl.code, p, en], () => {
+      const any = () => true, wide = b => { b.style.width = '100%'; b.style.marginTop = '8px'; return b; };
+      const strip = panel(el('p', 'note', A.stripNote), p.wall && el('p', 'chip on', A.wallOn), wide(act(p.wall ? A.wallAgain : A.setWall, () => bridge('setWallpaper'), {cls: p.wall ? 'y' : '', need: any})),
+        el('p', 'note tip', A.size), pickSeg(['s', 'm', 'l'].map((v, i) => [v, A.sizes[i]]), p.strip, v => setPrefs({strip: v})),
+        el('p', 'note tip', A.lift), pickSeg([0, 1, 2, 3].map(v => [v, A.lifts[v]]), p.lift ?? 1, v => setPrefs({lift: v})),
+        el('p', 'note tip', A.stack), pickSeg([[false, A.stacks[0]], [true, A.stacks[1]]], p.stack === true, v => setPrefs({stack: v})),
+        el('p', 'note tip', A.tilt), pickSeg([[true, A.tilts[0]], [false, A.tilts[1]]], p.tilt !== false, v => setPrefs({tilt: v})),
+        el('p', 'note tip', A.photo), row(act(A.pickPhoto, () => bridge('pickPhoto'), {cls: 'y', need: any}), act(A.clearPhoto, () => bridge('clearPhoto'), {cls: 'y', need: any, off: p.photo === false})),
+        el('p', 'note', A.photoNote));
+      const who = sy?.label || {mac: 'Mac', windows: 'PC', win: 'PC', android: 'Android'}[sy?.platform] || 'Mac';
+      const line = el('p', 'chip' + (st === 'holder' ? ' on' : ''), st === 'fail' ? A.syncFail : st === 'elsewhere' ? A.syncState.elsewhere(who) : A.syncState[st] || A.syncState.unknown);
+      const off = act(A.syncOffBtn, () => sheet(A.offQ, () => [el('p', '', A.offNote), row(act(A.syncOffBtn, () => { closeSheet(); syncCmd('sync_off'); }))]), {cls: 'y'});
+      const redeem = act(A.redeemBtn, () => {
+        const f = el('input', 'field'); Object.assign(f, {maxLength: 8, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, placeholder: A.redeemIn, ariaLabel: A.redeemIn});
+        sheet(A.redeemH, () => [f, el('p', 'note', A.redeemNote), row(act(A.redeemGo, () => { const c = f.value.replace(/[^0-9a-z]/gi, '').toUpperCase(); if (!c) return f.focus(); closeSheet(); syncCmd('sync_redeem', {code: c}); }, {cls: 'y'}))]);
+        f.focus();
+      }, {cls: 'y'});
+      const acts = st === 'off' ? row(act(A.syncOn, () => syncCmd('sync_on')), redeem) : st === 'holder' ? row(act(A.syncCodeBtn, () => syncCmd('sync_code')), off)
+        : st === 'elsewhere' ? row(act(A.redeemGo, () => syncCmd('sync_take')), off) : st === 'fail' ? row(act(T.retry, () => syncCmd('sync_status'), {cls: 'y'})) : null;
+      const sp = panel(el('p', 'note', A.syncNote), line, pl && el('b', 'px num pair', pl.code), pl && el('p', 'note', A.codeLeft(new Intl.DateTimeFormat(LANG, {hour: 'numeric', minute: '2-digit'}).format(pl.until))), acts);
+      if (pl) sp.querySelector('.pair').ariaLabel = A.codeIs(pl.code);
+      const priv = el('button', '', T.privacy); priv.type = 'button'; priv.onclick = () => bridge('openUrl', 'https://lemongrove.club/lemondesk/privacy.html');
+      const danger = (label, f) => { const b = el('button', 'bad', label); b.type = 'button'; b.onclick = f; return segOf('seg list', b); }; // 지우기는 초록(주 버튼) 대신 붉은 글 칸
+      const reset = el('button', 'bad', A.resetBtn); reset.type = 'button';
+      reset.onclick = () => { let step = 1; sheet(A.resetQ, redraw => step === 1
+        ? [el('p', '', A.resetNote), danger(A.resetGo, () => { step = 2; $('sheet-title').textContent = A.reset2Q; redraw(); })]
+        : [el('p', 'why', A.resetNote), danger(A.reset2Go, () => { closeSheet(); bridge('resetAll'); })]); };
+      const list = el('div', 'seg list'); list.append(priv, reset);
+      $('app-end')?.replaceChildren(el('h2', 'sec px', A.appH), panel(list, (() => { const v = el('p', 'note num', A.version(bridge('version') || '–')); v.onclick = () => { if (++taps === 7 && local()) hush({action: 'credits'}); }; return v; })()));
+      return [el('h2', 'sec px', A.stripH), strip, el('h2', 'sec px', A.syncH), sp];
+    });
+  }
+  if (APP) window.ldBack = () => { if (unfolded) { fold(); return true; } if ($('sheet').open) { closeSheet(); return true; } if (!WORK.includes(tab)) { showTab(workTab); shellTop(); return true; } return false; }; // 펼쳐 보기도 뒤로 가기로 접힌다 // 안드로이드 뒤로 가기: 시트를 닫았으면 true, 아니면 앱이 물러난다
+
+  // ── 안드로이드 앱 2차(page-features, docs/research/android-1.0.md '계약' core2): 데스크톱 관리 창에만 있던 화면, 축하 카드, 다른 기기 과수원 보기.
+  // 앱 전용 상태 키(stock·crewNames·appPrefs·rings·…)는 이 기기 게임만 보낸다. 다른 기기를 보는 동안(remote)과 웹에서는 키가 없어 안 보인다.
+  const F = T.feat, D = n => `/Sprites/${n}.png`; // D: 데스크톱 그림(앱만, MainActivity 가 내준다)
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(16) + Math.random().toString(16).slice(2)).slice(0, 40);
+  const kids = (...a) => a.filter(Boolean);
+  Object.assign(T.w.done, {sell_kind: (p, r) => T.sold(r.earned || 0), brag_post: () => F.posted, brag_delete: () => F.bragDeleted, board_open: () => '', dog_buy: () => '', worker_name: () => '', prefs_set: () => ''});
+  T.why.denied = F.denied;
+  /** 이 기기 응답: 다른 기기를 보는 중이면 연동 상태·축하 줄만 받는다 */
+  function take(d, home) { if (!d || !d.now) return; if (home && remote) { if (d.sync) sync = d.sync; celQueue(d.cel); } else accept(d); }
+  /** 버튼·알림 없이 보내는 명령(받기·읽음·축하 본 것). home: 다른 기기를 보는 중이어도 이 기기 게임에 */
+  async function hush(cmd, home = false) {
+    try { take(await api('command', {method: 'POST', home, body: JSON.stringify({id: uid(), ...cmd})}), home); } catch (e) {}
+    if (data) render();
+  }
+  /** 설정 줄(관리 창 Toggle): 이름 왼쪽, 스위치 오른쪽. 누르면 바로 바뀌어 보이고 명령은 뒤에서 */
+  const swr = (label, on, cmd, off) => {
+    const b = el('button', 'swr'); b.type = 'button'; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', !!on); b.disabled = !!off || busy();
+    b.append(el('span', '', label), el('i')); b.onclick = () => { b.setAttribute('aria-checked', !on); typeof cmd === 'function' ? cmd(!on) : send({...cmd, on: !on}, null); };
+    return b;
+  };
+  const meter = (v, max = 1) => { const b = el('div', 'bar'), i = el('i'); i.style.width = `${Math.max(0, Math.min(100, 100 * v / Math.max(1e-9, max)))}%`; b.append(i); b.ariaHidden = 'true'; return b; };
+  const loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  /** 데스크톱 그림 한 장: @2x 를 pt(= 화면 px) 크기로. 없으면 1x */
+  const sprite = n => loadImg(D(n + '@2x')).then(i => i ? {i, w: i.naturalWidth / 2, h: i.naturalHeight / 2} : loadImg(D(n)).then(j => j && {i: j, w: j.naturalWidth, h: j.naturalHeight}));
+
+  // 축하 카드(데스크톱 CelebrationShow·CelebrationFX 와 같은 그림·순서·시간, 2.5초): view·command 의 cel 줄을 하나씩, 보여 준 뒤 cel_seen
+  const cels = [], celIds = new Set(); let celBusy = false, celWarm = false;
+  function celQueue(list) {
+    if (!APP) return;
+    for (const c of list || []) if (c && c.id && !celIds.has(c.id)) { celIds.add(c.id); cels.push(c); }
+    if (!celBusy && cels.length && document.visibilityState === 'visible') {
+      // 첫 축하는 장면 그림이 다 깔린 뒤에(빈 하늘 위에 카드가 먼저 뜨던 것), 늦어도 8초
+      if (!celWarm) { celWarm = celBusy = true; Promise.race([sceneLoaded(), new Promise(r => later(8, r))]).then(() => { celBusy = false; celNext(); }); } else celNext();
+    }
+  }
+  async function sceneLoaded() { // 장면(index → 첫 그리기)이 쓰는 배경 그림이 모두 내려받아질 때까지
+    while (!index || (!scene.hidden && !world.childElementCount) || (farm.on && !farm.built)) await new Promise(r => later(0.2, r));
+    await new Promise(r => later(0.3, r)); // index 뒤 첫 renderScene 이 띠 장면을 걸 틈
+    while (farm.on && !farm.built) await new Promise(r => later(0.2, r));
+    const urls = new Set();
+    for (const e of scene.querySelectorAll('*')) for (const m of getComputedStyle(e).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)) urls.add(m[1]);
+    await Promise.all([...urls].map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); }));
+  }
+  function celNext() {
+    const c = cels.shift(); celBusy = !!c; if (!c) return;
+    celShow(c).then(() => { hush({action: 'cel_seen', ids: [c.id]}, true); later(0.3, celNext); });
+  }
+  const CEL_PAPER = {'card-career': [16, 29, 68, 104], 'card-master': [19, 31, 67, 104]}; // 맥 PixelCards.paper(순간 카드 종이 칸)
+  const celZoom = k => k === 'rainbow' || k === 'garden' ? 1 : ['gear', 'manager', 'task', 'career', 'master'].includes(k) ? 3.2 : 2.4; // 데스크톱 Celebration.Content 배율
+  const BackOut = p => { p = Math.max(0, Math.min(1, p)); return 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2; };
+  const EaseOut = p => { p = Math.max(0, Math.min(1, p)); return 1 - (1 - p) * (1 - p); };
+  const Wave = t => t < 0.55 ? 8 + 98 * BackOut(t / 0.55) : 96 + 10 * Math.exp(-(t - 0.55) * 6) * Math.cos((t - 0.55) * 9);
+  const Grow = t => BackOut(t / 0.5) * 0.7 + 0.3, Open = t => Math.max(0, 1 - t / 0.6), RayLen = t => Math.max(Wave(t) * 1.5, 150 * Grow(t));
+  const Halo = t => Math.min((52 + 4 * Math.sin(t * 7) + 30 * Math.max(0, 1 - t / 0.3) ** 2) * Grow(t), Wave(t) - 2);
+  const STARS = (() => { let seed = 7; const n = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296, o = [];
+    for (let i = 0; i < 26; i++) o.push({a: n() * Math.PI * 2, r: 55 + n() * 95, born: 0.08 + n() * 1.8, life: 0.45 + n() * 0.3, big: false});
+    for (let i = 0; i < 30; i++) o.push({a: n() * Math.PI * 2, r: 62 + n() * 70, born: 0.08 + n() * 0.55, life: 0.4 + n() * 0.25, big: true});
+    return o; })();
+  const starFrame = p => [0, 1, 2, 2, 1, 3][Math.min(5, Math.floor(p * 6))];
+  const rnd2 = (a, b) => a + Math.random() * (b - a);
+  async function celShow(c) {
+    const DUR = 2.5, paper = CEL_PAPER[c.frame], soft = calm; // 동작 줄이기면 카드만 나타났다 사라진다
+    const names = ['cel-ring-teal-0', 'cel-ray16-0', 'cel-ray8-0', 'cel-halo-0', 'cel-ring-flash-0', 'cel-ring-gold-0', 'fx-sparkle-0', 'fx-sparkle-1', 'fx-sparkle-2', 'fx-sparkle-3',
+      'cel-confetti-0', 'cel-confetti-1', 'cel-confetti-2', 'cel-confetti-3', 'cel-p-0', 'cel-p-1', 'cel-p-2', 'cel-p-3', 'cel-p-4', 'cel-p-5'];
+    const [fr, art, bn, ...fx] = await Promise.all([sprite(paper ? c.frame : 'cel-card-0'), c.art ? sprite(c.art) : null, sprite('cel-banner-0'), ...(soft ? [] : names.map(sprite))]);
+    const W = innerWidth, H = innerHeight, short2 = Math.min(W, H);
+    const big = Math.min(1.7, Math.max(1.2, short2 / 250)), k = Math.min(1.2, Math.max(0.6, short2 / 520)); // 폰 화면: 카드는 데스크톱(1.3~1.6)만큼, 빛은 짧은 변에 맞춰
+    const root = el('div', 'cel'); root.setAttribute('role', 'status');
+    const card = el('div', 'cel-card'), w = fr ? fr.w : 120, h = fr ? fr.h : 160;
+    Object.assign(card.style, {width: `${w}px`, height: `${h}px`, left: `${W / 2 - w / 2}px`, top: `${H / 2 - h / 2}px`, scale: String(big)});
+    if (fr) { fr.i.style.cssText = `left:0;top:0;width:${w}px;height:${h}px`; card.append(fr.i); }
+    const [inX, inY, inW, inH] = paper || [14, 18, 93, 126], floor = paper ? inY + inH - 4 : h - 30, gap = 6;
+    const nm = el('div', 'nm', c.name || ''); nm.style.width = `${paper ? inW - 12 : inW - 16}px`; card.append(nm);
+    let pic = null;
+    if (art) { pic = art.i; card.append(pic); }
+    if (bn) {
+      const b = el('div', 'bn'), t = el('span', '', c.title || ''); Object.assign(b.style, {width: `${bn.w}px`, height: `${bn.h}px`, left: `${w / 2 - bn.w / 2}px`, top: `${-8 - bn.h / 2}px`});
+      bn.i.style.cssText = `left:0;top:0;width:${bn.w}px;height:${bn.h}px`; b.append(bn.i, t); card.append(b);
+    }
+    const cv = document.createElement('canvas'), dpr = devicePixelRatio || 1;
+    if (!soft) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); root.append(cv); }
+    root.append(card); document.body.append(root);
+    // 글: 이름은 세 줄까지(넘치면 9pt 까지 줄인다), 리본 제목은 한 줄(폭 0.62, 8pt 까지)
+    for (let fs = 11; fs >= 9; fs--) { nm.style.fontSize = `${fs}px`; if (nm.offsetHeight <= fs * 1.25 * 3 + 1) break; }
+    const t = bn && card.querySelector('.bn span');
+    if (t) for (let fs = 12; fs >= 8; fs--) { t.style.fontSize = `${fs}px`; t.style.top = `${bn.h / 2 - 1 - fs * 0.6}px`; if (t.offsetWidth <= bn.w * 0.62) break; }
+    const nameH = nm.offsetHeight;
+    let pw = 0, ph = 0;
+    if (art) {
+      const maxH = floor - nameH - gap - (inY + 4);
+      let z = Math.min(celZoom(c.kind), (paper ? inW * 0.9 : w * 0.72) / art.w, maxH / art.h);
+      if (paper) z = Math.max(0.5, Math.floor(z * 2) / 2); // 종이 칸은 0.5 단위(픽셀이 고르게)
+      pw = art.w * z; ph = art.h * z;
+    }
+    const group = nameH + (art ? gap + ph : 0), bottom = Math.min(floor, Math.round(inY + inH / 2 + group / 2));
+    Object.assign(nm.style, {left: `${inX + inW / 2 - nm.offsetWidth / 2}px`, top: `${bottom - nameH}px`});
+    if (pic) pic.style.cssText = `left:${inX + inW / 2 - pw / 2}px;top:${bottom - nameH - gap - ph}px;width:${pw}px;height:${ph}px`;
+    if (c.sound) bridge('sound', c.sound);
+    root.animate([{opacity: 0}, {opacity: 1, offset: 0.08}, {opacity: 1, offset: 0.8}, {opacity: 0}], {duration: DUR * 1000, fill: 'both'});
+    if (!soft) {
+      const wd = Math.sqrt(51), b = -5 / wd, from = H / 2 - 40; // 맥 CASpringAnimation(damping 14, stiffness 100, 처음 속도 2, 0.7초): 화면 아래에서 솟아 가운데로
+      card.animate(Array.from({length: 15}, (_, i) => { const s = i * 0.05; return {translate: `0 ${from * (1 - (1 + Math.exp(-7 * s) * (-Math.cos(wd * s) + b * Math.sin(wd * s))))}px`}; }), {duration: 700, fill: 'both'});
+      card.animate([{scale: String(0.25 * big)}, {scale: String(big)}], {duration: 450, easing: 'cubic-bezier(0, 0, .58, 1)', fill: 'both'});
+      celFX(cv, fx, W, H, k, dpr, DUR);
+    }
+    await new Promise(ok => later(DUR + 0.1, ok));
+    root.remove();
+  }
+  /** 빛·별·색종이(CelebrationFX)와 레몬 조각(Burst): 한 캔버스에 프레임마다. 카드(DOM)는 그 위 */
+  function celFX(cv, fx, W, H, k, dpr, DUR) {
+    const g = cv.getContext('2d'), [teal, r16, r8, halo, flash, gold, ...rest] = fx, spark = rest.slice(0, 4), conf = rest.slice(4, 8), parts = rest.slice(8);
+    const cx = W / 2, cy = H / 2, cell = 1.5 * k, Z = 2 * k;
+    const pieces = (list, per, span, life, sp, grav, spin, size) => list.flatMap(p => p ? Array.from({length: Math.round(span * per)}, (_, j) => {
+      const a = rnd2(0, Math.PI * 2), v = rnd2(...sp) * k; return {p, born: j / per, life, vx: Math.cos(a) * v, vy: -Math.sin(a) * v, g: grav * k, spin: rnd2(...spin), z: size() * k};
+    }) : []);
+    const confetti = pieces(conf, 120, 0.15, 2.2, [140, 420], 170, [-3, 9], () => 2 * 0.8 * rnd2(0.8, 1.2)), burst = pieces(parts, 30, 0.35, 2, [180, 460], 260, [-2, 6], () => 2 * rnd2(0.6, 1.2));
+    const put = (sp, x, y, z, rot = 0, alpha = 1) => { if (!sp || alpha <= 0) return; g.save(); g.globalAlpha = alpha; g.translate(x, y); if (rot) g.rotate(rot); g.drawImage(sp.i, -sp.w * z / 2, -sp.h * z / 2, sp.w * z, sp.h * z); g.restore(); };
+    const at = (a, r) => [cx + Math.cos(a) * r * cell, cy - Math.sin(a) * r * cell];
+    const star = (t, z, pos, f) => { if (f == null || !spark[f]) return; const [x, y] = pos; put(spark[f], x, y, z); };
+    const t0 = performance.now();
+    const frame = now => {
+      const t = (now - t0) / 1000; if (t > DUR) return;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingEnabled = false;
+      const P = EaseOut((t - 0.1) / 0.65);
+      put(teal, cx, cy, Z * (Wave(t) + 6 + 30 * P) / 96, 0, t > 0.1 && t < 0.75 ? 1 - P : 0);
+      put(r16, cx, cy, Z * RayLen(t) / 150, -0.25 * t); // 맥(위가 +) 반시계 → 캔버스(아래가 +)
+      put(r8, cx, cy, Z * RayLen(t) / 150 * (1.05 + 0.15 * Open(t)), -(0.2 - 0.45 * t), 0.9);
+      put(halo, cx, cy, Z * Math.max(0.05, Halo(t)) / 52);
+      put(flash, cx, cy, Z * Wave(t) / 96, 0, Open(t));
+      put(gold, cx, cy, Z * Wave(t) / 96, 0.6 * t, 0.7);
+      for (let i = 0; i < 8; i++) {
+        const phi = i * Math.PI / 4, born = 0.15 + i * 0.035, a = 0.2 - 0.45 * t + phi, p = (t - born) / 0.5, tw = (t * 1.3 + i * 0.37) % 1;
+        star(t, 1.5 * k, at(a, Wave(t)), p >= 0 && p <= 1 ? starFrame(p) : null);
+        star(t, 1.1 * k, at(a, RayLen(t) * 0.92), t > 0.8 && tw < 0.18 ? [0, 2, 3][Math.min(2, Math.floor(tw / 0.06))] : null);
+      }
+      for (const s of STARS) { const p = (t - s.born) / s.life; star(t, (s.big ? 1.5 : 1) * k, at(s.a, s.r * Grow(t)), p >= 0 && p <= 1 ? starFrame(p) : null); }
+      for (const q of [...confetti, ...burst]) { const u = t - q.born; if (u < 0 || u > q.life) continue; put(q.p, cx + q.vx * u, cy + q.vy * u + q.g * u * u / 2, q.z, q.spin * u); }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  // 다른 기기(PC·Mac)에서 키우는 중: 위에 그 과수원을 보고 있다는 줄 + 여기서 이어 키우기(sync_take)
+  function renderRemote() {
+    const b = $('rbar'), on = APP && !!remote; b.hidden = !on; if (!on) return;
+    const who = sync?.label || {mac: 'Mac', windows: 'PC', win: 'PC'}[sync?.platform] || 'PC';
+    keep('rbar', [who, failed, data?.online, en], () => {
+      const t = el('div'); t.append(el('b', '', F.remoteOn(who))); if (failed) t.append(el('span', 'note', T.offline)); // 켜짐·꺼짐은 점으로(문구 'Mac …'은 PC 에 안 맞는다)
+      const go = act(T.app.redeemGo, () => sheet(F.takeQ, () => [el('p', '', F.takeNote(who, who)),
+        row(act(T.app.redeemGo, () => { closeSheet(); syncCmd('sync_take'); }, {need: () => true}))]), {cls: 'y', need: () => true});
+      return [el('i', awake() ? 'on' : ''), t, go];
+    });
+  }
+
+  // 자리 비운 동안(맥 AwaySummary): 앱을 다시 열 때, 지난번 앱을 내려놓을 때의 모습과 견준 한 줄. 처음 할 일(FirstSteps) 세 가지
+  let awayLine = null, awayAsk = true, onboarded = false, taps = 0, blocksAsked = false, bragAsked = false;
+  const snapOf = s => ({at: nowSec(), trees: s.trees, kinds: s.kinds.map(k => k.kind), crate: s.crate.level, workers: s.workers.reduce((a, w) => a + (w.level || 0), 0),
+    earned: s.card?.earned || 0, app: s.apprentice?.sold || 0, rings: s.rings?.n || 0});
+  const saveSnap = () => { const s = state(); if (local() && s?.appPrefs) try { localStorage.setItem('ld-away', JSON.stringify(snapOf(s))); } catch (e) {} };
+  function awayOf(s) {
+    let a = null; try { a = JSON.parse(localStorage.getItem('ld-away') || 'null'); } catch (e) {}
+    if (!a) { saveSnap(); return null; }
+    const n = snapOf(s), c = {sec: Math.max(0, n.at - a.at), trees: Math.max(0, n.trees - a.trees), kinds: n.kinds.filter(k => !a.kinds.includes(k)), crate: n.crate > a.crate ? n.crate : 0,
+      workers: Math.max(0, n.workers - a.workers), rings: Math.max(0, n.rings - a.rings), sold: Math.max(0, n.app - a.app)};
+    c.earned = c.sold ? Math.max(0, n.earned - a.earned) : 0; // ponytail: 이번 주 번 코인으로 잰다(주가 바뀌면 0). 견습 몫만 따로 없는 건 맥과 같다
+    if (!(c.trees || c.kinds.length || c.crate || c.workers || c.rings || c.sold)) return null;
+    return F.awayLine(c.sec >= 86400 ? F.days(Math.floor(c.sec / 86400)) : dur(c.sec), kids(c.trees && F.awayTrees(c.trees), c.kinds.length && F.awayKinds(c.kinds.map(kindName).join(', ')),
+      c.crate && F.awayCrate(c.crate), c.workers && F.awayWorkers(c.workers), c.rings && F.awayRings(c.rings), c.sold && F.awayApp(fmt(c.sold), short(c.earned))).join(' · '));
+  }
+  const goBook = (b, id) => { book = b; try { localStorage.setItem('ld-book', b); } catch (e) {} showTab('col'); shellSegs(); later(0.05, () => $(id)?.scrollIntoView({behavior: calm ? 'auto' : 'smooth'})); };
+  function todayFeat(s) {
+    const out = [];
+    if (awayLine) { const p = panel(irow(pic(`${S}crate-2.png`, 'ico'), el('span', '', awayLine))); p.classList.add('away'); out.push(p); }
+    const d = s.dispatchIn && s.sent + s.dispatchIn.left > nowSec() ? s.dispatchIn : null;
+    if (d) out.push(panel(irow(pic(D(`portrait-${d.role}${d.variant ? 'b' : ''}`), 'ico port'), F.dispatchIn(d.name || F.neighbor, T.roles[d.role] || d.role, dur(s.sent + d.left - nowSec())))));
+    const rot = s.compostLeft ? s.sent + s.compostLeft - nowSec() : 0;
+    if (rot > 0) out.push(panel(irow(itemPic('compost'), F.compost(dur(rot)))));
+    let hand = false; try { hand = !!localStorage.getItem('ld-sold-hand'); } catch (e) {}
+    const steps = [['sell', F.firstSell, hand || (s.card?.sold > 0 && !s.apprentice?.sold && !s.manager?.sold)], ['name', F.firstName, (s.crewNames || []).some(x => (x.name || '').trim())], ['kind', F.firstKind, s.kinds.length >= 2]];
+    if (s.kinds.length < 4 && steps.some(x => !x[2])) {
+      const go = {sell: () => { shellTop(); $('sell').animate([{scale: '1'}, {scale: '1.08'}, {scale: '1'}], {duration: calm ? 1 : 420, easing: 'cubic-bezier(.2, .8, .2, 1)'}); },
+        name: () => goBook('deco', 'f-looks'), kind: () => { showTab('field'); shellTop(); }};
+      const list = el('div', 'steps');
+      for (const [k, label, done] of steps) { const b = el('button', done ? 'done' : ''); b.type = 'button'; b.append(el('i'), el('span', '', label)); b.onclick = go[k]; if (done) b.ariaLabel = `${label} ✓`; list.append(b); }
+      out.push(panel(head(F.firstH), list));
+    }
+    return out;
+  }
+  // 처음 안내 세 쪽(데스크톱 Onboarding): 켜 두기만 해도 → 직접 하면 → 일꾼 이름(+효과음·다른 기기 이어 키우기). 끝나면 통계 동의를 한 번 묻는다
+  function onboard(s) {
+    let p = 0, snd = !!s.appPrefs.sound;
+    const f = el('input', 'field'); Object.assign(f, {maxLength: 12, autocomplete: 'off', placeholder: (s.crewNames || []).find(x => x.role === 'harvester')?.def || '', ariaLabel: F.on3});
+    f.style.width = '100%';
+    const end = () => {
+      try { localStorage.setItem('ld-onboard', '1'); } catch (e) {}
+      const n = f.value.trim(); if (n) send({action: 'worker_name', role: 'harvester', slot: 0, name: n}, null);
+      if (snd !== !!s.appPrefs.sound) hush({action: 'prefs_set', what: 'sound', on: snd});
+      later(0.5, askStats);
+    };
+    $('sheet').addEventListener('close', end, {once: true});
+    sheet(F.on1, redraw => {
+      $('sheet-title').textContent = [F.on1, F.on2, F.on3][p]; $('sheet-cancel').textContent = F.skip;
+      const dots = el('div', 'dots'); dots.ariaLabel = F.pageOf(p + 1); for (let i = 0; i < 3; i++) dots.append(el('i', i === p ? 'on' : ''));
+      const next = act(p < 2 ? F.next : F.start, () => { if (p < 2) { p++; redraw(); } else closeSheet(); }, {need: () => true});
+      const back = p > 0 && act(F.prev, () => { p--; redraw(); }, {cls: 'y', need: () => true});
+      const body = p === 0 ? [pic(D('KeyArt'), 'ob-art'), el('p', 'ob', F.on1Text)] : p === 1 ? [pic(`${S}crate-2.png`, 'ob-pic'), el('p', 'ob', F.on2Text)]
+        : [pic(D('portrait-harvester'), 'ob-pic'), f, swr(F.onSound, snd, v => { snd = v; }), (() => { const l = el('button', 'link', F.onRedeem); l.type = 'button'; l.onclick = () => { closeSheet(); showTab('set'); later(0.05, () => $('app-sec').scrollIntoView()); }; return l; })()];
+      return [...body, dots, row(back, next)];
+    });
+  }
+  function askStats() {
+    const s = state(); let asked = true; try { asked = !!localStorage.getItem('ld-stats-asked'); } catch (e) {}
+    if (asked || !local() || !s?.appPrefs || s.appPrefs.stats || $('sheet').open) return;
+    try { localStorage.setItem('ld-stats-asked', '1'); } catch (e) {}
+    sheet(F.statsQ, () => [el('p', '', F.statsWhy), el('p', 'note', F.statsSend), el('p', 'note', F.statsNot), el('p', 'note', F.statsLater),
+      row(act(F.statsNo, () => closeSheet(), {cls: 'y', need: () => true}), act(F.statsYes, () => { closeSheet(); hush({action: 'prefs_set', what: 'stats', on: true}); }, {need: () => true}))]);
+  }
+
+  // 기록 칸: 나이테 깃발(데스크톱 RingsFlag), 이번 주 카드(WeeklyCard 600×380, 늘 밝은 판), 자랑, 도전·숨은 도전·칭호
+  function tintCanvas(im, hue) { // 노랑(30~68°) 칸만 채도 0.78 배 → 색상 hue
+    const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+    if (hue === 52) return c;
+    const d = g.getImageData(0, 0, c.width, c.height), px = d.data;
+    for (let i = 0; i < px.length; i += 4) {
+      const r = px[i] / 255, gg = px[i + 1] / 255, b = px[i + 2] / 255, v = Math.max(r, gg, b), dd = v - Math.min(r, gg, b);
+      if (!(v > 0.35 && dd / v > 0.35)) continue;
+      let hh = v === r ? 60 * ((gg - b) / dd) : v === gg ? 60 * ((b - r) / dd + 2) : 60 * ((r - gg) / dd + 4); if (hh < 0) hh += 360;
+      if (hh < 30 || hh >= 68) continue;
+      const V = v * 255, sf = x => Math.round(V - (V - x) * 0.78);
+      [px[i], px[i + 1], px[i + 2]] = withHue(sf(px[i]), sf(px[i + 1]), sf(px[i + 2]), hue);
+    }
+    g.putImageData(d, 0, 0); return c;
+  }
+  async function flagArt(R, cv) { // 27×45pt, 왼쪽 아래 기준: 천 (4, 20) · 깃대 · 별 (7 + 6·(i % 3), 13 − 6·⌊i / 3⌋)
+    const p = 2; cv.width = 27 * p; cv.height = 45 * p; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+    const put = (im, x, y) => im && g.drawImage(im, Math.round(x * p), cv.height - Math.round(y * p) - (im.naturalHeight || im.height));
+    const [cloth, pole, st] = await Promise.all(['flag-cloth-0-0', 'flag-pole-0', 'flag-star-0'].map(n => loadImg(D(n + '@2x'))));
+    if (R.stars > 0 && cloth) put(tintCanvas(cloth, R.hue), 4, 20);
+    put(pole, 0, 0);
+    for (let i = 0; i < Math.min(5, R.stars || 0); i++) put(st, 7 + i % 3 * 6, 13 - Math.floor(i / 3) * 6);
+  }
+  const weekRange = t => { const d = x => { const z = new Date(x * 1000); return LANG === 'ko' ? `${z.getMonth() + 1}월 ${z.getDate()}일` : LANG === 'en' ? z.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : `${z.getMonth() + 1}月${z.getDate()}日`; };
+    return `${d(t)} – ${d(t + 6 * 86400)}`; };
+  async function weekArt(c) {
+    const [top, ...ics] = await Promise.all(['KeyArt', 'ui-fruit-eureka@2x', 'ui-fruit-meyer@2x', 'ui-coin@2x', 'ui-fruit-lime@2x'].map(n => loadImg(D(n)))); // 먼저 다 받고 한 번에 그린다(WebView 는 그리는 사이에 기다리면 판을 잃는다)
+    const W = 600, H = 380, k = 2, cv = document.createElement('canvas'); cv.width = W * k; cv.height = H * k;
+    const g = cv.getContext('2d'); g.scale(k, k); g.imageSmoothingEnabled = false; g.fillStyle = 'rgb(255,251,240)'; g.fillRect(0, 0, W, H);
+    const font = (wt, px) => `${wt} ${px}px system-ui, sans-serif`, ink = '#1D1D1F', gray = '#6E6E73';
+    if (top) g.drawImage(top, (W - top.naturalWidth / 2) / 2, (170 - top.naturalHeight / 2) / 2, top.naturalWidth / 2, top.naturalHeight / 2);
+    g.fillStyle = ink; g.font = font(700, 22); g.fillText(F.cardH, 20, 214);
+    g.fillStyle = gray; g.font = font(400, 14); g.textAlign = 'right'; g.fillText(weekRange(c.start), W - 20, 214); g.textAlign = 'left';
+    const cells = [[F.cardPicked, c.harvested], [F.cardSold, c.sold], [F.cardEarned, c.earned], [F.cardPlanted, c.planted]];
+    const bw = (W - 40 - 36) / 4, by = 232, bh = 104;
+    for (let i = 0; i < 4; i++) {
+      const [label, v] = cells[i], x = 20 + i * (bw + 12), im = ics[i];
+      g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x + 10, by); g.arcTo(x + bw, by, x + bw, by + bh, 10); g.arcTo(x + bw, by + bh, x, by + bh, 10); g.arcTo(x, by + bh, x, by, 10); g.arcTo(x, by, x + bw, by, 10); g.fill();
+      if (im) g.drawImage(im, x + 12, by + 12, im.naturalWidth / im.naturalHeight * 28, 28);
+      g.fillStyle = ink; g.font = font(700, 28); g.fillText(short(Math.max(0, v || 0)), x + 12, by + 72);
+      g.fillStyle = gray; g.font = font(400, 12); g.fillText(label, x + 12, by + bh - 12, bw - 24);
+    }
+    g.fillStyle = gray; g.font = font(400, 12); g.fillText('Lemon Desk · lemongrove.club/lemondesk', 20, H - 18);
+    return cv;
+  }
+  function recFeat(s) {
+    const out = [];
+    if (s.rings) {
+      const R = s.rings, fl = el('canvas', 'flag'); flagArt(R, fl);
+      out.push(el('h2', 'sec px', F.ringsN(fmt(R.n))), panel(irow(fl, F.ringsN(fmt(R.n)), F.ringsNext(fmt(R.need))), meter(R.progress), el('p', 'note', F.ringsNote)));
+    }
+    if (s.card) {
+      const im = el('img', 'wcard'); im.alt = F.cardH;
+      const share = self.LemonApp?.share ? act(F.shareImg, async () => { try { bridge('share', (await weekArt(s.card)).toDataURL('image/png'), F.cardH); } catch (e) {} }, {cls: 'y', need: () => true})
+        : navigator.canShare && act(F.saveImg, async () => { try { const cv = await weekArt(s.card), b = await new Promise(ok => cv.toBlob(ok)); await navigator.share({files: [new File([b], 'LemonDesk-week.png', {type: 'image/png'})]}); } catch (e) {} }, {cls: 'y', need: () => true});
+      weekArt(s.card).then(cv => { im.src = cv.toDataURL('image/png'); });
+      out.push(el('h2', 'sec px', F.cardH), panel(im, share ? row(share) : el('p', 'note', F.holdSave)));
+    }
+    const B = s.brag;
+    if (B?.available) {
+      const p = panel();
+      if (B.me) p.append(el('p', 'num', F.stars(fmt(B.me.stars || 0))), row(act(F.bragAgain, () => bragSheet(s), {cls: 'y'}), act(F.boardOpen, {action: 'board_open', target: B.me.id}, {cls: 'y', need: () => true})),
+        row(act(F.bragDel, () => sheet(F.bragDelQ, () => [el('p', '', F.bragDelNote), segOf('seg list', (() => { const b = el('button', 'bad', F.bragDelGo); b.type = 'button'; b.onclick = () => { closeSheet(); send({action: 'brag_delete'}); }; return b; })())]), {cls: 'y'})));
+      else p.append(row(act(F.bragBtn, () => bragSheet(s)), act(F.boardOpen, {action: 'board_open'}, {cls: 'y', need: () => true})));
+      out.push(el('h2', 'sec px', F.bkPost), p);
+    }
+    const A = s.achievements || [], goal = a => {
+      const d = el('div', 'goal ach' + (a.done ? ' done' : ''));
+      d.append(...kids(el('b', '', (a.done ? '✓ ' : '') + a.title), a.detail && el('span', 'note', a.detail),
+        el('span', 'note num', `${short(a.value || 0)} / ${short(a.target || 0)} · ${a.done || a.section !== 'hidden' ? a.reward || '' : F.veiled}`), !a.done && meter(a.value || 0, a.target || 1)));
+      return d;
+    };
+    for (const [sec, H, note] of [['challenge', F.chN, F.chNote], ['hidden', F.hidN, F.hidNote]]) {
+      const L = A.filter(a => a.section === sec).sort((a, b) => a.done - b.done); if (!L.length) continue;
+      out.push(el('h2', 'sec px num', H(L.filter(a => a.done).length, L.length)), panel(el('p', 'note', note), ...L.map(goal)));
+    }
+    if (B?.available) out.push(el('h2', 'sec px', F.title), panel(B.titles?.length ? chips(B.titles.map(String)) : el('p', 'note', F.noTitles)));
+    return out;
+  }
+  function bragSheet(s) { // 데스크톱 자랑하기 시트: 닉네임·소개 한 줄·대표 띠·칭호·진열장·배지(셋까지)
+    const B = s.brag, done = (s.achievements || []).filter(a => a.done), r = {strip: B.strip || 'orchard', title: B.title || '', kind: B.showcase || '', ids: [...(B.badges || [])]};
+    const nf = el('input', 'field'), tf = el('input', 'field');
+    Object.assign(nf, {maxLength: 12, value: B.nickname || '', placeholder: F.nickIn, ariaLabel: F.nick, autocomplete: 'off'}); Object.assign(tf, {maxLength: 40, value: B.text || '', placeholder: F.introIn, ariaLabel: F.intro, autocomplete: 'off'});
+    const strips = v20() ? openStrips(s) : ['orchard'];
+    const pv = B.preview, what = pv && el('div', 'preview'); // 시트 안 판(.panel)은 시트 손잡이가 붙어 따로 상자
+    if (what) what.append(el('b', '', pv.title), ...pv.rows.map(x => irow(null, x.text, x.note)),
+      (() => { const t = el('div', 'trees'); t.append(el('span', 'note', pv.treesH), ...(pv.trees || []).map(k => pic(`${S}fruit-${k}.png${V}`, 'tree'))); return t; })());
+    sheet(F.bragH, redraw => [el('p', 'note', F.nick), nf, el('p', 'note', F.intro), tf, what,
+      strips.length > 1 && el('p', 'note', F.lead), strips.length > 1 && pickSeg(strips.map(k => [k, T.strip[k], `${S}menu-${k}.png${V}`]), r.strip, v => { r.strip = v; redraw(); }), strips.length > 1 && el('p', 'note', F.leadNote),
+      el('p', 'note', F.title), B.titles?.length ? pickSeg([['', F.pickNone], ...B.titles.map(t => [t, t])], r.title, v => { r.title = v; redraw(); }, 'seg list') : el('p', 'note', F.noTitles),
+      el('p', 'note', F.showcase), B.showcases?.length ? pickSeg([['', F.pickNone], ...B.showcases.map(x => [x.kind, x.label])], r.kind, v => { r.kind = v; redraw(); }, 'seg list') : el('p', 'note', F.noShowcase),
+      el('p', 'note', F.badges), done.length ? (() => { const g = el('div', 'seg'); g.append(...done.map(a => { const b = el('button', '', a.title); b.type = 'button'; const on = r.ids.includes(a.id);
+        b.setAttribute('aria-pressed', on); b.disabled = !on && r.ids.length >= 3; b.onclick = () => { r.ids = on ? r.ids.filter(x => x !== a.id) : [...r.ids, a.id]; redraw(); }; return b; })); return g; })() : el('p', 'note', F.noBadges),
+      el('p', 'note', F.bragNote),
+      row(act(F.post, () => { if (!nf.value.trim()) return nf.focus(); closeSheet(); send({action: 'brag_post', name: nf.value.trim(), text: tf.value.trim(), strip: r.strip, title: r.title, ids: r.ids, kind: r.kind}); }))]);
+  }
+  /** 바구니(이웃 돕기 큰 바구니): 과일 → 개수(맥: min(창고, ⌊바구니 값 / 개당⌋, 창고 칸)) */
+  function basketSheet(n, s, fruit) {
+    const each = s.kinds.find(x => x.kind === fruit)?.each || 1, have = (s.stock || []).find(x => x.kind === fruit)?.n || 0;
+    const max = Math.max(0, Math.min(have, Math.floor((n.basketValue || 0) / each), s.crate.capacity)), r = {n: max};
+    sheet(`${F.basketN.replace(/…$/, '')} · ${kindName(fruit)}`, redraw => {
+      const sl = el('input', 'slide'); Object.assign(sl, {type: 'range', min: Math.min(1, max), max, step: 1, value: r.n, ariaLabel: kindName(fruit)}); sl.oninput = () => { r.n = +sl.value; redraw(); };
+      return [stepper(`${kindName(fruit)} ×${fmt(r.n)}`, r.n, Math.min(1, max), max, v => { r.n = v; redraw(); }), max > 1 && sl,
+        row(act(F.sendBtn, () => { closeSheet(); send({action: 'nb_basket', target: n.id, fruit, count: r.n, stamp}); }, {off: r.n < 1, need: awake}))];
+    });
+  }
+  /** 쪽지 대화(notes_read 로 받은 최근 대화) */
+  function threadView(n) {
+    const t = state()?.thread;
+    if (!t || t.id !== n.id) return el('p', 'note', F.loading);
+    if (!t.notes?.length) return el('p', 'note', F.noteNone);
+    const box = el('div', 'thread');
+    for (const x of t.notes.slice(-12)) {
+      const b = el('div', 'bub' + (x.mine ? ' mine' : ''));
+      if (x.stamp) b.append(pic(`${S}emote-${x.stamp}.png`, 'st'));
+      b.append(el('span', '', x.text || phraseText(x.phrase, x.item)), el('small', 'num', agoH(nowSec() - x.at)));
+      box.append(b);
+    }
+    later(0, () => { box.scrollTop = box.scrollHeight; });
+    return box;
+  }
+  function careerMore(s) { // 관문 다섯 조건(고르기 전) · 주·부 직군의 길(관리 창 GateSection·PathSection)
+    if (!local()) return [];
+    const out = [];
+    if (s.gateText?.length) {
+      const n = s.gateText.filter(g => g.done).length;
+      out.push(panel(head(`${F.towardCareer} · ${n} / ${s.gateText.length}`), ...s.gateText.map(g => { const d = el('div', 'goal' + (g.done ? ' done' : '')); d.append(el('span', 'num', `${g.done ? '✓ ' : ''}${g.text}`), meter(g.have, g.need)); return d; }),
+        el('p', 'note', F.gateNote)));
+    }
+    for (const P of s.careerPath || []) {
+      const path = el('div', 'path');
+      for (const c of P.cells || []) { const d = el('div', c.reached ? 'on' : ''); d.append(...kids(el('b', 'num', F.stageN(c.s)), ...(c.items || []).slice(0, 3).map(itemPic), c.why && el('span', 'note num', c.why))); path.append(d); }
+      const h = line(`career-emblem-${P.strip}`, `${(P.main ? F.mainOf : F.subOf)(jobName(P.strip))} · ${F.pts(P.points)}`, 'px');
+      if (P.points >= MASTER_PTS) h.append(el('span', 'tag', F.master));
+      out.push(panel(h, path));
+    }
+    return out;
+  }
+  const DOGS = [3000, 300000, 30000000]; // ponytail: 맥 Balance.Raid.dogCost(상태에 값이 없음), 바뀌면 같이
+
+  function renderFeat() {
+    if (!APP) return;
+    const s = state(), on = local() && !!s?.appPrefs;
+    renderRemote();
+    for (const id of ['f-today', 'f-clear', 'f-app', 'f-order', 'f-guard', 'f-rlog', 'f-rec', 'f-dex', 'f-looks', 'f-set']) $(id).hidden = !on;
+    $('sell-kind').hidden = !(on && (s.stock || []).some(x => x.sell > 0));
+    if (!on) return;
+    if (awayAsk) { awayAsk = false; awayLine = awayOf(s); }
+    let seen = true; try { seen = !!localStorage.getItem('ld-onboard'); } catch (e) {}
+    if (/[?&]onboard\b/.test(location.search) && !onboarded) seen = false; // 확인·캡처용 ?app=android&onboard
+    if (!seen && !$('sheet').open) { onboarded = true; if (s.trees <= 1 || /[?&]onboard\b/.test(location.search)) onboard(s); else { try { localStorage.setItem('ld-onboard', '1'); } catch (e) {} askStats(); } }
+    if (tab === 'set' && !blocksAsked) { blocksAsked = true; hush({action: 'blocks_load'}); }
+    if (tab === 'col' && book === 'rec' && !bragAsked && s.brag?.available) { bragAsked = true; hush({action: 'brag_me'}); }
+    keep('f-today', [awayLine, s.dispatchIn && Math.ceil((s.sent + s.dispatchIn.left - nowSec()) / 60), s.compostLeft && Math.ceil((s.sent + s.compostLeft - nowSec()) / 60), s.card?.sold, s.crewNames, s.kinds.length, en], () => todayFeat(s));
+    const L = landObj(s), cl = L.clearing > 0 ? L.clearing - (nowSec() - s.sent) : 0, tot = s.clearTotal || L.seconds || 0;
+    keep('f-clear', [cl > 0 && Math.ceil(cl / 60), tot, en], () => cl > 0 ? [panel(el('p', 'num', T.clearing(cl)), meter(tot - cl, tot))] : []);
+    keep('f-app', [s.apprentice, !!s.manager?.level, en], () => !s.apprentice ? [] : [panel(head(F.appH), swr(F.appOn, s.apprentice.on, {action: 'apprentice'}), el('p', 'note', s.manager?.level ? F.appNote2 : F.appNote))]);
+    keep('f-order', [s.orderSell, s.stand?.level, en], () => !(s.orderSell && s.stand?.level) ? [] : [panel(swr(F.ordBottles, s.orderSell.bottles, {action: 'order_switch', what: 'bottles'}), el('p', 'note', F.ordBottlesNote),
+      swr(F.ordFruit, s.orderSell.ingredients, {action: 'order_switch', what: 'ingredients'}), el('p', 'note', F.ordFruitNote))]);
+    keep('f-guard', [s.dogs, s.coins, en], () => {
+      const n = s.dogs || 0, why = el('span', 'why'), b = buy('', 'y', bb => send({action: 'dog_buy'}, bb)), pack = el('div', 'dogs');
+      setBuy(b, why, F.dogBuy, n < 3 ? DOGS[n] : null, T.maxed); b.style.width = '100%'; b.style.marginTop = '8px';
+      for (let i = 0; i < 3; i++) pack.append(pic(D(`dog-${'abc'[i]}-sit-0`), i < n ? '' : 'off'));
+      return [el('h2', 'sec px', F.guardH), panel(pack, head(F.dogs(n, 3)), el('p', 'note', F.dogNote(15, 5, 75)), b, why)];
+    });
+    const LOG = {back: F.logBack, caught: F.logCaught, raided: F.logRaided, chased: F.logChased, neighborChased: F.logNbChased, returned: () => F.logReturned, recovered: F.logRecovered};
+    keep('f-rlog', [s.raidLog, en], () => !(s.raidLog || []).length ? [] : [el('h2', 'sec px', F.logH),
+      panel(...s.raidLog.map(e => irow(pic(e.fruit ? `${S}fruit-${e.fruit}.png` : `${S}emote-heart.png`, 'ico'), (LOG[e.kind] || (() => ''))(fmt(e.count || 0)), agoH(nowSec() - e.at))))]);
+    keep('f-rec', [s.rings, s.card && [s.card.harvested, s.card.sold, s.card.earned, s.card.planted].map(short), s.brag, s.achievements, en], () => recFeat(s));
+    keep('f-dex', [s.secretList, en], () => {
+      const L2 = s.secretList || []; if (!L2.length) return [];
+      const g = el('div', 'secrets');
+      for (const x of L2) { const d = el('div', x.found ? '' : 'off'), im = pic(D(x.art)); if (!x.found) im.classList.add('off');
+        d.append(...kids(im, el('b', '', x.found ? x.name : '?'), el('span', 'note', x.found ? x.detail || x.hint : x.hint), x.fresh && el('span', 'tag', F.fresh))); g.append(d); }
+      return [panel(head(F.secretsH(L2.filter(x => x.found).length, L2.length)), el('p', 'note', F.secretsNote), g)];
+    });
+    keep('f-looks', [s.crewNames, s.workers.map(w => [w.looks, w.dyes, w.level]), en], () => {
+      const ws = s.crewNames || [];
+      if (!ws.length) return [el('h2', 'sec px', F.looksH), panel(el('p', 'note', F.looksNone))];
+      return [el('h2', 'sec px', F.looksH), ...ws.map(x => {
+        const w = s.workers.find(y => y.role === x.role) || {}, v = (w.looks || [])[x.slot] || 0, dye = (w.dyes || [])[x.slot] || 0, two = ws.filter(y => y.role === x.role).length > 1;
+        const f = el('input', 'field'); Object.assign(f, {maxLength: 12, value: x.name || '', placeholder: x.def || '', autocomplete: 'off', ariaLabel: `${T.roles[x.role] || x.role} · ${T.rename}`});
+        const save = act(T.rename, () => send({action: 'worker_name', role: x.role, slot: x.slot, name: f.value.trim()}), {cls: 'y'});
+        f.onkeydown = e => { if (e.key === 'Enter') save.click(); };
+        const looks = pickSeg([0, 1].map(i => [i, '', D(`portrait-${x.role}${i ? 'b' : ''}`)]), v, i => send({action: 'dye', role: x.role, slot: x.slot, variant: i, dye}, null), 'seg looks');
+        looks.ariaLabel = F.character; [...looks.children].forEach((b, i) => { b.ariaLabel = `${F.character} ${i + 1}`; b.disabled = busy(); });
+        return panel(irow(pic(D(`portrait-${x.role}${v ? 'b' : ''}`), 'ico port'), x.name || x.def || '', (T.roles[x.role] || x.role) + (two ? ` ${x.slot + 1}` : '')), row(f, save), el('p', 'note', F.character), looks);
+      })];
+    });
+    keep('f-set', [s.appPrefs, s.prefs, s.blocks, ui.denied, en], () => {
+      const P = s.appPrefs, N = s.prefs || {}, pref = (what, label) => swr(label, P[what], {action: 'prefs_set', what});
+      const BK = {post: F.bkPost, work: F.bkWork, listing: F.bkListing, rank: F.bkSeal, seal: F.bkSeal};
+      const blocks = s.blocks == null ? el('p', 'note', F.loading) : !s.blocks.length ? el('p', 'note', F.blocksNone)
+        : el('div', 'blk'); if (s.blocks?.length) for (const b of s.blocks) blocks.append(irow(null, b.name || '?', BK[b.kind] || '', act(F.unblock, {action: 'unblock', n: b.n}, {cls: 'y'})));
+      const nb = s.prefs ? [swr(F.listed, N.listed, {action: 'prefs_set', what: 'listed'}), swr(F.requests, N.requests, {action: 'prefs_set', what: 'requests'})] : [];
+      return [el('h2', 'sec px', F.soundH), panel(pref('sound', F.sound), pref('music', F.music), el('p', 'note', F.soundNote)),
+        el('h2', 'sec px', F.lightH), panel(pref('light', F.light), el('p', 'note', F.lightNote), pref('xmas', F.xmas), el('p', 'note', F.xmasNote), pref('celebrate', F.celebrate), el('p', 'note', F.celebrateNote)),
+        el('h2', 'sec px', F.notifyH), panel(...kids(pref('notify', F.notify), ui.denied && !P.notify && el('p', 'why', F.denied))),
+        el('h2', 'sec px', F.nbH), panel(...nb, pref('notes', F.notes), nb.length && el('p', 'note', F.nbNote)),
+        el('h2', 'sec px num', s.blocks?.length ? F.blocksN(s.blocks.length) : F.blocksH), panel(blocks, el('p', 'note', F.blocksNote)),
+        el('h2', 'sec px', F.statsH), panel(pref('stats', F.stats), el('p', 'note', F.statsNote))];
+    });
+  }
+  if (APP) document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveSnap(); else { awayAsk = true; prefs = null; renderApp(); celQueue([]); } }); // 돌아오면 배경화면을 정했는지 다시 읽는다
 
   // 결과: 누른 명령(pending)이나 예약해 둔 명령(localStorage, Mac 이 깨어 반영하면 결과가 온다)
   const queuedMap = () => { try { return JSON.parse(localStorage.getItem('ld-queued') || '{}'); } catch (e) { return {}; } };
@@ -2937,11 +3527,12 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     else { const q = queuedMap(); p = q[r.id]; if (!p) return; delete q[r.id]; saveQueued(q); late = true; }
     if (!late) override = null;
     if (r.discover) found = r.discover;
-    if (r.ok && p.action === 'unlock') party(T.newKind, `${S}tree-${p.kind}-6.png`, T.kinds[p.kind] || p.kind);
+    if (!r.ok && r.reason === 'denied') ui.denied = true; // 앱 알림 권한이 꺼져 있다(설정에 안내)
+    if (r.ok && p.action === 'unlock' && !local()) party(T.newKind, `${S}tree-${p.kind}-6.png`, T.kinds[p.kind] || p.kind);
     if (r.ok && p.action === 'sell' && !late) sold();
     if (p.action === 'market_find' && p.item === ui.item) ui.found = r.found || []; // 2.3.3 둘러보기 목록(실패면 빈 목록 + 안내)
     if (r.ok && p.action === 'market_buy' && ui.item && !late) later(0, () => find(ui.item)); // 남은 개수를 다시 받는다(맥도 사기 전에 다시 찾는다)
-    if (r.ok && p.action === 'career_choose') party(T.w.party, `${S}career-emblem-${p.strip}.png${V}`, T.strip[p.strip] || p.strip);
+    if (r.ok && p.action === 'career_choose' && !local()) party(T.w.party, `${S}career-emblem-${p.strip}.png${V}`, T.strip[p.strip] || p.strip);
     // 실패는 Mac 이 쓴 문장(message, Mac 언어)을 그대로. 옛 앱은 reason 만 보낸다
     // 서버 대리 결과의 message 는 한국어뿐이라 영어 화면은 code 로 고른다
     const W = p.action === 'farm_share' ? {...T.why, taken_week: T.shareWeek} : /^lab_/.test(p.action) ? {...T.why, ...T.labWhy} : T.why; // 2.0 보내기의 taken_week 는 보낸 사람 쪽 주 1번, 2.3 품종은 같은 code 가 뜻이 달라 따로
@@ -2958,7 +3549,8 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     $('chip').textContent = stale && !failed ? T.staleChip(T.ago((Date.now() - seenAt) / 1000)) : failed ? T.offline : data.online ? T.online : T.asleepChip;
     const q = Math.max(data.queued ?? s?.queued ?? 0, Object.keys(queuedMap()).length); // 예약 대기 수
     const note = failed ? T.offlineText : !s ? T.noState : !data.online && !stale ? (v14() ? T.asleepQ(ago) + (q ? T.queuedN(q) : '') : T.asleep(ago)) : '';
-    $('banner').hidden = !note; $('banner-text').textContent = note; $('retry').hidden = !failed;
+    if (APP) $('chip').hidden = true;
+    $('banner').hidden = !note || local(); $('banner-text').textContent = note; $('retry').hidden = !failed;
     document.querySelector('.hud').classList.toggle('dim', failed);
     for (const r of s?.results || []) settle(r);
     for (const [id, p] of pending) if (Date.now() - p.at > 8000) { pending.delete(id); override = null; toast(T.noAnswer); }
@@ -2968,21 +3560,32 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
       $('w-h').textContent = short(s.week.harvested); $('w-s').textContent = short(s.week.sold); $('w-e').textContent = short(s.week.earned);
       $('w-more').textContent = [T.seasons[s.season], s.dex != null && s.secrets != null ? T.dex(s.dex, s.secrets) : ''].filter(Boolean).join(' · ');
     }
-    renderPurse(); renderWork(); renderScene(); renderPlant(); renderCrew(); renderMgr(); renderSuggest(); renderFarm(); renderStand(); renderDeco(); renderMap(); renderNb(); renderRaid(); renderCol(); tick();
+    renderHello(); renderApp(); renderPurse(); renderWork(); renderScene(); renderPlant(); renderCrew(); renderMgr(); renderSuggest(); renderFarm(); renderStand(); renderDeco(); renderMap(); renderNb(); renderRaid(); renderCol(); renderFeat(); tick();
   }
 
   let timer;
   function accept(d) {
     offset = d.now * 1000 - Date.now(); data = d; failed = false; stale = false; seenAt = Date.now();
-    if (d.state) try { localStorage.setItem('ld-remote-last', JSON.stringify({d, at: seenAt})); } catch (e) {}
+    if (d.sync) sync = d.sync; // 앱: view·command 응답마다 기기 연동 상태
+    if (d.state?.appPrefs) try { localStorage.setItem('xmas', d.state.appPrefs.xmas ? '1' : '0'); } catch (e) {} // 앱: 데스크톱 설정 '크리스마스 장식'
+    celQueue(d.cel);
+    if (d.state && !APP) try { localStorage.setItem('ld-remote-last', JSON.stringify({d, at: seenAt})); } catch (e) {}
   }
   async function refresh() {
     clearTimeout(timer);
-    try { accept(await api('view')); } catch (e) {
-      if (e.status === 401) { localStorage.removeItem('ld-remote'); localStorage.removeItem('ld-remote-last'); history.replaceState(null, '', location.pathname); gate(T.lost, T.lostText, null, 'prop-sign-0'); return; }
+    try {
+      if (APP) {
+        const h = await api('view', {home: true}); if (h.sync) sync = h.sync;
+        const k = sync?.state === 'elsewhere' && sync.remote?.key !== badKey && sync.remote?.key || null;
+        if (k !== remote) { remote = k; data = null; pending.clear(); }
+        if (remote) { celQueue(h.cel); try { accept(await api('view')); } catch (e) { if (!data) accept(h); throw e; } } else accept(h); // 못 받으면 이 기기 사본을 보이고 줄에 '연결 안 됨'
+      } else accept(await api('view'));
+    } catch (e) {
+      if (e.status === 401 && remote) { badKey = remote; remote = null; } // 그 기기 연결 키가 끊겼다: 이 기기 과수원으로
+      if (e.status === 401 && !APP) { localStorage.removeItem('ld-remote'); localStorage.removeItem('ld-remote-last'); history.replaceState(null, '', location.pathname); gate(T.lost, T.lostText, null, 'prop-sign-0'); return; }
       failed = true;
     }
-    if (data) render(); else { $('app').hidden = false; $('chip').hidden = false; $('chip').textContent = T.offline; $('banner').hidden = false; $('banner-text').textContent = T.offlineText; $('retry').hidden = false; }
+    if (data) render(); else if (!APP) { $('app').hidden = false; $('chip').hidden = false; $('chip').textContent = T.offline; $('banner').hidden = false; $('banner-text').textContent = T.offlineText; $('retry').hidden = false; }
     if (document.visibilityState === 'visible') timer = setTimeout(refresh, pending.size ? 1000 : 5000);
   }
   // 명령: 서버가 Mac 의 처리 결과를 최대 3초 기다렸다가 새 상태와 함께 돌려준다. 그 전에 화면은 먼저 바꿔 둔다.
@@ -3003,7 +3606,7 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
     } catch (e) {
       pending.delete(id); override = null;
       if (cmd.action === 'market_find') ui.item = null;
-      toast(e.status === 409 ? (/^raid_/.test(cmd.action) ? T.raidAwake : /^(market_|note)/.test(cmd.action) ? T.awakeOnly : T.asleep('')) : e.status === 429 ? T.tooMany : T.why[e.message] || T.failed);
+      toast(e.status === 409 && !local() ? (/^raid_/.test(cmd.action) ? T.raidAwake : /^(market_|note)/.test(cmd.action) ? T.awakeOnly : T.asleep('')) : e.status === 429 ? T.tooMany : T.why[e.message] || T.failed);
     }
     if (data) render(); // 결과를 받은 버튼은 render 가 다시 풀어 준다
     clearTimeout(timer); timer = setTimeout(refresh, pending.size ? 1000 : 5000);
@@ -3016,13 +3619,260 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   };
   $('retry').onclick = refresh;
 
+  // ── 안드로이드 앱 겉모양(page-shell, docs/research/android-1.0.md 확정 2 '앱 화면 모양'). 모양은 app.css(APP 만), 여기서는 있는 조각을 한 번 옮겨 담는다.
+  // 메타포: 창가 책상. 위 창으로 과수원이 보이고(장면 헤더 #dock, 누르면 펼쳐 보기), 창턱에 창고·모두 팔기(#abar, 위에 붙음), 아래는 넘기는 장부.
+  // 지도 — 아래 탭 t-today = 일터: 띠 고르기 #strips + 분할 단추 #work-seg → tab-today(오늘) · tab-field(밭: #kinds·#farm 땅·#map-sec) · tab-crew(일꾼) · tab-stand(가판대 #stand, 과수원만)
+  //        t-town = 마을: #town-seg(renderWork) → career · coop · market · town-nb(이웃) · town-raid(서리 #raid) · town-lab(공방 #lab)
+  //        t-col = 수첩: #book-seg → book-dex(#col-old·#col) · book-rec(#week) · book-deco(#deco-sec)      t-set = 설정: tab-set(#guide-card·#app-sec)
+  //        창턱 #abar = 레몬 .hud(과수원) / #abar-farm(직군 띠, shellWork 가 그림). 고른 띠는 #abar.away 로 가른다.
+  const WORK = ['today', 'field', 'crew', 'stand'], APP_TOWN_ICON = {coop: 'menu-coop', market: 'menu-market', nb: 'menu-mail', raid: 'menu-boots', lab: 'seal-base'};
+  let workTab = 'today', book = 'dex', unfolded = null;
+  try { workTab = localStorage.getItem('ld-work') || 'today'; book = localStorage.getItem('ld-book') || 'dex'; } catch (e) {}
+  if (!WORK.includes(workTab)) workTab = 'today';
+  if (APP) {
+    const main = $('app'), hud = document.querySelector('.hud'), meta = hud.querySelector(':scope > div'), top2 = meta.querySelector('.top2'), r = el('div', 'arow');
+    r.append($('count'), top2.querySelector('.coins')); top2.replaceWith(r); hud.setAttribute('role', 'group'); hud.ariaLabel = T.crate;
+    const box = (id, ...kids) => { const d = el('div'); d.id = id; d.append(...kids); return d; };
+    const sec = (id, ...kids) => { const s = el('section'); s.id = 'tab-' + id; s.setAttribute('role', 'tabpanel'); s.hidden = true; s.append(...kids); main.append(s); return s; };
+    const bar = box('abar', hud, box('abar-farm')); bar.className = 'abar';
+    main.prepend($('dock'), bar);
+    const seg = id => { const g = el('div', 'aseg'); g.id = id; g.setAttribute('role', 'tablist'); g.append(el('i', 'thumb')); return g; };
+    $('strips').after(seg('work-seg'));
+    $('kinds').after($('farm'));
+    sec('stand', $('stand'));
+    const rh = document.querySelector('#nb-main > [data-t="raidH"]'); rh.hidden = true; // 칸 이름이 곧 제목
+    $('tab-town').append(box('town-raid', rh, $('raid')), box('town-lab', $('lab')));
+    $('tab-col').prepend(seg('book-seg'), box('book-dex', $('col-old'), $('col')), box('book-rec', $('week')), box('book-deco', $('deco-sec')));
+    sec('set', $('guide-card'), $('app-sec'));
+    const tabIcon = (id, img, label) => { const b = $(id); b.querySelector('img').src = `${S}${img}.png${V}`; if (label) { const s = b.querySelector('span'); s.textContent = label; s.removeAttribute('data-t'); } return b; };
+    $('t-field').hidden = $('t-crew').hidden = true;
+    tabIcon('t-today', 'menu-orchard', T.tWork); tabIcon('t-town', 'menu-coop'); tabIcon('t-col', 'menu-book', T.app.shell.book);
+    const ts = $('t-col').cloneNode(true); ts.id = 't-set'; ts.setAttribute('aria-controls', 'tab-set'); ts.setAttribute('aria-selected', 'false'); $('tabs').append(ts); tabIcon('t-set', 'menu-gear', T.app.shell.set);
+    // 장면 헤더: 펼쳐 보기 단추(빈 곳을 눌러도 펼친다), 펼친 동안 화면 전체가 접기 단추
+    const ufo = el('button', 'ufo'); ufo.type = 'button'; ufo.ariaLabel = T.app.shell.unfold; ufo.hidden = true; ufo.onclick = e => { e.stopPropagation(); unfold(); };
+    const ux = el('button', 'unf-x'); ux.type = 'button'; ux.ariaLabel = T.close; ux.hidden = true; ux.append(el('i'), el('span', '', T.app.shell.fold)); ux.onclick = e => { e.stopPropagation(); fold(); };
+    $('dock').append(ufo, ux);
+    scene.addEventListener('click', e => { if (!e.ldHit && !unfolded && canUnfold()) unfold(); });
+    addEventListener('resize', () => { if (!unfolded) ufo.hidden = !canUnfold(); });
+    // 밭 지도 칸 → 그 칸으로 장면이 미끄러지고, 닿으면 그 나무가 반짝(어느 나무인지)
+    window.ldJump = i => {
+      const s = state(); if (!s?.plots || !(i >= 0 && i < s.plots.length)) return;
+      if (pick && pick !== 'orchard') { pick = wantPick = 'orchard'; try { localStorage.setItem('ld-pick', 'orchard'); } catch (e) {} renderWork(); if (index) renderScene(); }
+      const how = calm ? 'auto' : 'smooth';
+      scrollTo({top: 0, behavior: how}); pan.scrollTo({left: Math.max(0, plotX(i) - pan.clientWidth / 2), behavior: how});
+      later(calm ? 0.05 : 0.55, () => puff('fx-sparkle', plotX(i) + 16, TREE_Y + 64));
+    };
+  }
+  if (APP) { // 2차 기능 칸(page-features): 있는 칸 옆에 한 번 끼운다. 내용은 renderFeat
+    const mk = id => { const d = el('div'); d.id = id; d.hidden = true; return d; };
+    const rb = mk('rbar'); rb.className = 'rbar'; $('app').prepend(rb);
+    const grp = el('div', 'sellgrp'), sk = el('button', 'btn px'); sk.id = 'sell-kind'; sk.type = 'button'; sk.hidden = true; sk.ariaLabel = T.feat.sellKindH;
+    const sl = $('sell'); sl.replaceWith(grp); grp.append(sl, sk);
+    sk.onclick = () => { const s = state(); choose(T.feat.sellKindH, (s?.stock || []).filter(x => x.sell > 0).map(x => ({label: T.feat.sellKind(kindName(x.kind), fmt(x.sell), short(x.value)), img: `${S}fruit-${x.kind}.png`, value: x.kind})),
+      kind => { flyCoins(); send({action: 'sell_kind', kind}, sk); }); };
+    $('sell').addEventListener('click', () => { try { localStorage.setItem('ld-sold-hand', '1'); } catch (e) {} }); // 처음 할 일 '직접 팔아 보기'
+    $('hello').after(mk('f-today')); $('farm').before(mk('f-clear')); $('mgr').before(mk('f-app')); $('stand').after(mk('f-order'));
+    $('raid').before(mk('f-guard')); $('raid').after(mk('f-rlog')); $('week').after(mk('f-rec')); $('col').after(mk('f-dex'));
+    $('deco-sec').after(mk('f-looks')); { const fs = mk('f-set'), ae = el('div'); ae.id = 'app-end'; $('app-sec').after(fs, ae); } // 설정: 안내서 → 홈 화면 띠·연동 → 소리·알림·이웃·차단·통계 → 앱(지우기·버전)은 맨 끝
+  }
+  /** 위 장면을 지나 내려와 있으면 창고 줄이 화면 위에 붙은 자리(내용 처음)로, 아니면 그대로 */
+  function shellTop() { const y = $('abar').offsetTop; if (scrollY > y) scrollTo(0, y); }
+  /** 칸이 바뀌는 움직임: 같은 줄 안(분할 단추·마을 칸·수첩 칸)은 옆으로, 아래 탭끼리는 살짝 올라오며 */
+  function shellSlide(group, was, now = group === 'town' ? town : group === 'book' ? book : tab) {
+    if (calm || was === now || !was) return;
+    const order = group === 'town' ? [...$('town-seg').children].map(b => b.dataset.k) : group === 'book' ? ['dex', 'rec', 'deco'] : tabs;
+    const target = group === 'town' ? $(now === 'nb' ? 'town-nb' : now === 'raid' ? 'town-raid' : now === 'lab' ? 'town-lab' : now) : group === 'book' ? $('book-' + now) : $('tab-' + now);
+    const same = group !== 'tab' || (WORK.includes(was) && WORK.includes(now)), dir = Math.sign(order.indexOf(now) - order.indexOf(was)) || 1;
+    target?.animate(same ? [{opacity: 0, transform: `translateX(${dir * 28}px)`}, {opacity: 1, transform: 'none'}] : [{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'none'}],
+      {duration: same ? 260 : 220, easing: 'cubic-bezier(.2, .8, .2, 1)'});
+  }
+  /** 분할 단추 한 벌: 고른 칸 뒤 잎빛 판(thumb)이 미끄러진다. 단추만 바꾸고 판은 그대로 둔다(옮겨 가는 움직임이 이어지게) */
+  function shellSeg(id, opts, cur, go) {
+    const g = $(id), sig = JSON.stringify([opts, cur]); if (g.dataset.sig === sig) return; g.dataset.sig = sig;
+    g.style.setProperty('--n', opts.length); g.style.setProperty('--i', Math.max(0, opts.findIndex(o => o[0] === cur)));
+    g.querySelectorAll('button').forEach(b => b.remove());
+    g.append(...opts.map(([k, label]) => { const b = el('button', '', label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === cur); b.onclick = () => go(k); return b; }));
+  }
+  function shellSegs() {
+    const fk = pick || 'orchard';
+    if (tab === 'stand' && fk !== 'orchard') return showTab('today');
+    shellSeg('work-seg', [['today', T.tToday], ['field', T.w.part[fk]], ['crew', T.w.crew], ...(fk === 'orchard' ? [['stand', T.app.shell.stand]] : [])], tab, k => { showTab(k); shellTop(); });
+    $('work-seg').ariaLabel = T.tWork;
+    shellSeg('book-seg', [['dex', T.app.shell.dex], ['rec', T.app.shell.rec], ['deco', T.decoH]], book, k => {
+      const was = book; book = k; try { localStorage.setItem('ld-book', k); } catch (e) {} shellSegs(); shellTop(); shellSlide('book', was);
+    });
+    $('book-seg').ariaLabel = T.app.shell.book;
+    for (const k of ['dex', 'rec', 'deco']) $('book-' + k).hidden = book !== k;
+  }
+  function shellTab(was) {
+    const work = WORK.includes(tab);
+    if (work) { workTab = tab; try { localStorage.setItem('ld-work', tab); } catch (e) {} }
+    $('t-today').setAttribute('aria-selected', work);
+    $('work-seg').hidden = !work;
+    shellSegs(); shellSlide('tab', was);
+  }
+  /** renderWork 끝에서: 창턱(고른 띠), 일터 아이콘, 칸 이름, 펼쳐 보기 단추 */
+  function shellWork(s) {
+    const k = pick || 'orchard', st = k !== 'orchard' && s && v20() && stripOf(s, k);
+    $('abar').classList.toggle('away', !!st);
+    const ti = $('t-today').querySelector('img'), src = `${S}menu-${k}.png${V}`; if (ti.getAttribute('src') !== src) ti.src = src;
+    keep('abar-farm', [st && [st.crate, st.cap, st.value, st.stage], k, s && s.wallet, en], () => {
+      if (!st) return [];
+      const h = el('div', 'panel hud'), m = el('div'), r = el('div', 'arow'), c = el('span', 'coins px num'), bar = el('div', 'bar'), fill = el('i');
+      h.setAttribute('role', 'group'); h.ariaLabel = T.crate;
+      c.append(pic(`${S}coop-coin.png${V}`), short(s.wallet || 0)); c.ariaLabel = T.wallet(fmt(s.wallet || 0));
+      r.append(el('div', 'count px num', `${fmt(st.crate || 0)} / ${fmt(st.cap || 0)}`), c);
+      fill.style.width = `${Math.min(100, 100 * (st.crate || 0) / Math.max(1, st.cap || 0))}%`; bar.append(fill); bar.ariaHidden = 'true';
+      m.append(r, bar, el('div', 'full', `${jobName(k)} · ${st.stage > 0 ? T.stage(st.stage) : T.resting}`));
+      const sell = st.value != null ? act(T.w.sellFor(short(st.value)), {action: 'farm_sell', strip: k}, {off: !(st.value > 0)}) : act(T.sell, {action: 'farm_sell', strip: k}, {off: !(st.crate > 0)});
+      h.append(pic(`${S}menu-${k}.png${V}`, 'crate'), m, sell); return [h];
+    });
+    shellSegs();
+    requestAnimationFrame(() => { $('dock').querySelector('.ufo').hidden = !!unfolded || !canUnfold(); }); // 장면(renderScene)을 그린 뒤에
+  }
+
+  // ── 펼쳐 보기(데스크톱 Unfold): 띠에 다 안 보이는 뒤쪽 나무들이 띠 위로 멀리까지 이어지는 밭처럼 솟는다. 배치 숫자·식은 Core UnfoldLayout.cs 그대로,
+  // 줄 그림은 윈도우 Unfold.Row.Image 순서(풀밭 면 디더 → 가장자리 풀 → 그늘 → 나무 → 밑동 풀포기 → 먼 색). 길이는 pt(= 장면 2px, 1 아트 픽셀 = 1px).
+  // ponytail: 나이테 깃발·바람 흔들림·크리스마스 장식은 뒤 줄에 그리지 않는다(띠 나무는 그대로). 자동으로 접히지 않고 누르거나 뒤로 가기로 접는다(폰은 일부러 연 화면).
+  const UL = {TreeY: 6, TreeHeight: 56, GroundTop: 14, Plot: 60, MaxHeight: 0.55, Lift: 0.65, SFar: 0.55, SRate: 0.86, Squeeze: 0.5, Fill: 0.8, MaxGap: 1.6, HazeStep: 0.085, HazeMax: 0.46,
+    Pad: 6, Back: 14, Dither: 8, Edge: 4, Wobble: [0, 1, -0.5, 0.5, -1, 0, 1.5, -1.5], Meadow: [160, 190, 82], Shadow: [114, 160, 62], GrassCalm: 0.45,
+    FarDay: [190, 220, 240], FarNight: [52, 84, 112], Bayer: [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]],
+    Grass: [['weeds-2', 0, 34, 13], ['land-wild-0', 17, 40, 19.5], ['weeds-1', 0, 34, 13], ['land-wild-1', 0, 40, 16.5], ['weeds-0', 0, 34, 13]], Bump: [0, -1.5, 1, -2.5, 0.5, -1, 1.5, -2]};
+  const uRound = v => Math.sign(v) * Math.round(Math.abs(v)); // Balance.Round(0.5 는 0 에서 먼 쪽)
+  const uScale = r => UL.SFar + (1 - UL.SFar) * UL.SRate ** r, uSpread = r => 1 - (1 - uScale(r)) * UL.Squeeze, uHaze = r => Math.min(UL.HazeMax, UL.HazeStep * r);
+  const uCounts = (behind, front) => { if (behind <= 0 || front <= 0) return []; const most = Math.max(1, uRound(front * UL.Fill)), rows = Math.ceil(behind / most);
+    return Array.from({length: rows}, (_, i) => Math.floor(behind / rows) + (i < behind % rows ? 1 : 0)); };
+  const uGap = (count, width, row) => Math.min(UL.MaxGap * UL.Plot, width / Math.max(1, count)) * uSpread(row);
+  const uOffset = (j, count, width, row) => (j - (count - 1) / 2 + (row % 2 === 1 ? 0.25 : -0.25)) * uGap(count, width, row);
+  const uBases = rows => { const y = [UL.TreeY]; for (let r = 1; r <= Math.max(1, rows); r++) y.push(y[r - 1] + 55 * uScale(r - 1) * UL.Lift); return y; };
+  const uHalf = (width, row) => (width / 2 + UL.Pad) * uSpread(row);
+  /** 띠에 보이는 나무 수(밭을 맨 앞으로 밀었을 때). w: 장면 폭(px) */
+  const uFront = (w, n) => Math.min(Math.max(0, Math.floor((w - plotX(0)) / 120) + 1), n);
+  function canUnfold() { // 과수원 장면이고, 가로로 눕혀도 다 안 보이는 나무가 있을 때
+    const s = state(); if (!APP || !s?.plots || !index || farm.on || scene.hidden) return false;
+    return s.plots.length > uFront(Math.max(innerWidth, innerHeight), s.plots.length);
+  }
+  const clamp8 = v => Math.max(0, Math.min(255, Math.round(v)));
+  function regrade(cv, m, a) { // 그림 전체에 곱·더하기(투명 픽셀은 그대로)
+    const x = cv.getContext('2d', {willReadFrequently: true}), d = x.getImageData(0, 0, cv.width, cv.height), p = d.data;
+    for (let i = 0; i < p.length; i += 4) if (p[i + 3]) { p[i] = clamp8(p[i] * m[0] + a[0]); p[i + 1] = clamp8(p[i + 1] * m[1] + a[1]); p[i + 2] = clamp8(p[i + 2] * m[2] + a[2]); }
+    x.putImageData(d, 0, 0); return cv;
+  }
+  /** 뒤 줄 하나(R 은 1부터). cx·width: 밭 가운데와 띠 나무 구간 폭, base·prev: 이 줄과 앞 줄 바닥(pt). im: 그림 이름 → 불러온 그림 */
+  function unfoldRow(R, list, cx, width, base, prev, last, night, im, tufts) {
+    const k = uScale(R), n = list.length, X = j => cx + uOffset(j, n, width, R), Y = j => base + UL.Wobble[(j * 5 + R * 2) % UL.Wobble.length] * k;
+    const from = R === 1 ? UL.GroundTop - 2 : prev, to = base + (last ? UL.Back * k : 0);
+    const halfAt = y => { const a = uHalf(width, R - 1), b = uHalf(width, R); return a + (b - a) * Math.min(1, Math.max(0, (y - prev) / (base - prev))); };
+    const hh = halfAt(prev) + 26, x0 = Math.floor(cx - hh), y0 = Math.floor(from), x1 = x0 + Math.ceil(2 * hh);
+    const y1 = Math.ceil(Math.max(base + UL.TreeHeight * k, to + 14 * k, base + UL.Dither) + 2);
+    const w = Math.ceil((x1 - x0) * 2), h = Math.ceil((y1 - y0) * 2), P = v => uRound(v * 2);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const x = cv.getContext('2d', {willReadFrequently: true}); x.imageSmoothingEnabled = false;
+    const g = tint || [1, 1, 1, 0, 0, 0], gr = v => v.map((c, i) => clamp8(c * g[i] + g[i + 3])), m = gr(UL.Meadow);
+    // 풀밭 면: 한 가지 색. 줄 사이·양 끝·맨 뒤 가장자리는 디더로 흩는다. py 는 그림 아래에서 센 줄
+    let d = x.createImageData(w, h), p = d.data;
+    const ya = P(from - y0), yb = P(to - y0), yc = P(to + (last ? UL.Edge : UL.Dither) - y0), edge = Math.max(1, P(UL.Edge));
+    for (let py = Math.max(0, ya); py < Math.min(h, yc); py++) {
+      const hw = halfAt(y0 + py / 2), xa = Math.max(0, P(cx - hw - x0)), xb = Math.min(w, P(cx + hw - x0)); if (xb <= xa) continue;
+      const up = py < yb ? 16 : 16 - Math.trunc((py - yb) * 16 / Math.max(1, yc - yb));
+      for (let px = xa; px < xb; px++) {
+        const side = Math.min(px - xa, xb - 1 - px), fill = side < edge ? Math.min(up, 2 + Math.trunc(side * 14 / edge)) : up;
+        if (UL.Bayer[py & 3][px & 3] >= fill) continue;
+        const i = ((h - 1 - py) * w + px) * 4; p[i] = m[0]; p[i + 1] = m[1]; p[i + 2] = m[2]; p[i + 3] = 255;
+      }
+    }
+    x.putImageData(d, 0, 0);
+    const put = (img, gx, gy, kk, flip = false) => { // 아래 가운데가 (gx, gy)
+      const pw = uRound(img.width * kk), ph = uRound(img.height * kk), dx = P(gx - x0) - uRound(pw / 2), dy = h - P(gy - y0) - ph;
+      if (!flip) return x.drawImage(img, dx, dy, pw, ph);
+      x.save(); x.translate(dx + pw, dy); x.scale(-1, 1); x.drawImage(img, 0, 0, pw, ph); x.restore();
+    };
+    const tuft = (q, gx, gy, small = false) => { // 풀 조각(면 색 쪽으로 가라앉힘)
+      const [name, cx0, cw, ch] = UL.Grass[small ? 4 : q % 4], key = name + m.join();
+      if (!tufts.has(key)) { const src = im.get(name); if (!src) return tufts.set(key, null);
+        const c = document.createElement('canvas'); c.width = P(cw); c.height = P(ch); c.getContext('2d').drawImage(src, P(cx0), 0, P(cw), P(ch), 0, 0, P(cw), P(ch));
+        const s = 1 - UL.GrassCalm; tufts.set(key, regrade(c, [s, s, s], m.map(v => v * UL.GrassCalm))); }
+      const t = tufts.get(key); if (t) put(t, gx, gy + (small ? 0 : UL.Bump[q % UL.Bump.length] * k), k, Math.trunc(q / 3) % 2 === 1);
+    };
+    [0.05, 0.36, 0.68, 0.97].forEach((a, q) => { const y = from + (to - from) * a; tuft(q * 2 + R, cx - halfAt(y) + 4 * k, y - 5 * k); tuft(q * 2 + R + 1, cx + halfAt(y) - 4 * k, y - 5 * k); });
+    if (last) { const hw = halfAt(to), c = Math.max(2, uRound(2 * hw / (24 * k))); for (let q = 0; q <= c; q++) tuft(q + R * 3, cx - hw + 2 * hw * q / c, to - 6 * k); }
+    // 나무 밑 짧은 그늘(픽셀 타원)
+    const sh = gr(UL.Shadow); d = x.getImageData(0, 0, w, h); p = d.data;
+    list.forEach((t, j) => {
+      if (t.stage < 2) return;
+      const big = t.stage >= 3, sw = P((big ? 34 : 14) * k), shh = P((big ? 7 : 4) * k), ex = P(X(j) - x0) - uRound(sw / 2), ey = h - P(Y(j) - 1.5 * k - y0) - shh;
+      for (let yy = Math.max(0, ey); yy < Math.min(h, ey + shh); yy++) for (let xx = Math.max(0, ex); xx < Math.min(w, ex + sw); xx++) {
+        const dx = (xx + 0.5 - ex - sw / 2) / (sw / 2), dy = (yy + 0.5 - ey - shh / 2) / (shh / 2); if (dx * dx + dy * dy > 1) continue;
+        const i = (yy * w + xx) * 4; p[i] = sh[0]; p[i + 1] = sh[1]; p[i + 2] = sh[2]; p[i + 3] = 255;
+      }
+    });
+    x.putImageData(d, 0, 0);
+    list.forEach((t, j) => {
+      const img = im.get(`tree-${t.kind}-${Math.min(7, Math.max(0, t.stage))}`); if (!img) return;
+      const tx = X(j), ty = Y(j); put(img, tx, ty, k);
+      if ((j * 7 + R * 3) % 3 === 0) tuft(j + R, tx + (j % 2 === 0 ? 11 : -11) * k, ty - 3 * k, true); // 셋 중 하나쯤 밑동 옆 풀포기
+    });
+    // 멀수록 대비를 낮추고 먼 색(낮은 하늘빛, 밤은 깊은 청록) 쪽으로. 반투명·흐림 없이 색만
+    const t = uHaze(R), far = night ? UL.FarNight : UL.FarDay;
+    regrade(cv, [1 - t, 1 - t, 1 - t], far.map((v, i) => (v * g[i] + g[i + 3]) * t));
+    return {cv, x0, y0, y1};
+  }
+  async function unfold() {
+    if (unfolded || !canUnfold()) return;
+    const me = unfolded = {rows: [], scroll: pan.scrollLeft};
+    const portrait = innerHeight > innerWidth, orient = !!self.LemonApp?.orient;
+    bridge('orient', 'landscape'); // 다리가 없으면(웹·옛 앱) 지금 방향 그대로
+    document.documentElement.classList.add('unfold');
+    const ux = $('dock').querySelector('.unf-x'); ux.hidden = false; $('dock').querySelector('.ufo').hidden = true;
+    if (portrait && orient) await new Promise(ok => { const t = setTimeout(ok, 900); addEventListener('resize', () => { clearTimeout(t); setTimeout(ok, 160); }, {once: true}); });
+    if (unfolded !== me) return;
+    pan.scrollLeft = 0; renderScene();
+    const s = state(), list = s.plots, n0 = uFront(pan.clientWidth, list.length), counts = uCounts(list.length - n0, n0);
+    if (n0 < 1 || !counts.length) return; // 눕혔더니 다 보이면 띠만 크게
+    const night = period === 'night', width = n0 * UL.Plot, cx = (plotX(0) + plotX(n0 - 1)) / 4, bases = uBases(counts.length), limit = scene.clientHeight * UL.MaxHeight / 2;
+    const names = new Set(UL.Grass.map(g => g[0])); list.forEach(t => names.add(`tree-${t.kind}-${Math.min(7, Math.max(0, t.stage))}`));
+    const im = new Map(await Promise.all([...names].map(async n => [n, index[n] ? await art(n).then(load).catch(() => null) : null])));
+    if (unfolded !== me) return;
+    const layer = el('div', 'unf'), tufts = new Map(); layer.ariaHidden = 'true';
+    const plan = []; let first = n0;
+    for (let r = 1; r <= counts.length; r++) { // 화면 높이의 55% 를 넘는 줄(과 그 나무)은 그리지 않는다(윈도우처럼 맨 뒤 줄 표시 전 높이로 견준다)
+      const b = bases[r], k = uScale(r); if (Math.ceil(Math.max(b + UL.TreeHeight * k, b + 14 * k, b + UL.Dither) + 2) > limit) break;
+      plan.push([r, first, counts[r - 1]]); first += counts[r - 1];
+    }
+    plan.forEach(([r, f, c], i) => {
+      const row = unfoldRow(r, list.slice(f, f + c), cx, width, bases[r], bases[r - 1], i === plan.length - 1, night, im, tufts);
+      Object.assign(row.cv.style, {left: row.x0 * 2 + 'px', bottom: row.y0 * 2 + 'px', width: row.cv.width + 'px', height: row.cv.height + 'px', zIndex: 100 - r});
+      layer.append(row.cv); me.rows.push(row);
+    });
+    pan.before(layer); me.layer = layer;
+    if (!calm) me.rows.forEach((row, i) => row.cv.animate([ // 솟아오름: 창 바닥 밑에서 올라와 살짝 넘쳤다 내려앉는다. 앞 줄부터 0.12초 간격
+      {transform: `translateY(${row.y1 * 2}px)`, easing: 'cubic-bezier(0, 0, .58, 1)'}, {transform: 'translateY(-5px)', offset: 0.72, easing: 'cubic-bezier(.42, 0, .58, 1)'}, {transform: 'none'}],
+      {duration: 460, delay: 120 * i, fill: 'backwards'}));
+  }
+  function fold() {
+    const me = unfolded; if (!me) return;
+    unfolded = null;
+    const done = () => {
+      me.layer?.remove(); document.documentElement.classList.remove('unfold'); bridge('orient', 'auto');
+      $('dock').querySelector('.unf-x').hidden = true;
+      requestAnimationFrame(() => { if (!pan.scrollLeft) pan.scrollLeft = me.scroll; $('dock').querySelector('.ufo').hidden = !canUnfold(); }); // 그동안 밀지 않았으면 원래 자리로
+    };
+    const n = me.rows.length;
+    if (calm || !n) return done();
+    me.rows.forEach((row, i) => row.cv.animate([{transform: 'none'}, {transform: `translateY(${row.y1 * 2}px)`}], // 뒤 줄부터 가라앉는다
+      {duration: 220, delay: 30 * (n - 1 - i), easing: 'cubic-bezier(.42, 0, 1, 1)', fill: 'forwards'}));
+    setTimeout(done, 250 + 30 * n);
+  }
+
   // 탭(마지막에 본 탭·띠·마을 칸은 localStorage). 확인·캡처용 ?tab=today|field|crew|town|col(옛 orchard|plant|nb 도) · ?strip=sea · ?town=coop
-  const tabs = ['today', 'field', 'crew', 'town', 'col'], OLD = {orchard: 'today', plant: 'field', nb: 'town'};
+  const tabs = APP ? [...WORK, 'town', 'col', 'set'] : ['today', 'field', 'crew', 'town', 'col'], OLD = {orchard: 'today', plant: 'field', nb: 'town'};
   const showTab = name => {
-    tab = name; tabs.forEach(t => { $('tab-' + t).hidden = t !== name; $('t-' + t).setAttribute('aria-selected', t === name); }); stripBar();
+    const was = tab;
+    tab = name; tabs.forEach(t => { $('tab-' + t).hidden = t !== name; $('t-' + t)?.setAttribute('aria-selected', t === name); }); stripBar();
     try { localStorage.setItem('ld-tab', name); } catch (e) {}
+    if (APP) shellTab(was);
   };
-  tabs.forEach(t => { $('t-' + t).onclick = () => { showTab(t); scrollTo(0, 0); }; }); // 장면은 아래에 고정이라 탭을 바꿔도 그대로
+  tabs.forEach(t => { const b = $('t-' + t); if (b) b.onclick = () => { showTab(APP && t === 'today' ? workTab : t); if (APP) shellTop(); else scrollTo(0, 0); }; }); // 장면은 아래에 고정이라 탭을 바꿔도 그대로(앱은 위 장면을 지나 내려와 있으면 창고 줄 아래부터)
   const qs = new URLSearchParams(location.search), qt = qs.get('tab');
   if (qt === 'nb') town = 'nb';
   if (qs.get('town')) town = qs.get('town');
@@ -3035,9 +3885,10 @@ const V = '?v=2025'; // 그림·문구 표를 다시 만들면 올린다(브라�
   // 마지막으로 본 과수원을 바로 그린다(서버가 Mac 을 기다리는 동안 빈 화면이 없게). 타임라인이 있어 숫자는 계속 흐른다.
   try {
     const last = JSON.parse(localStorage.getItem('ld-remote-last') || 'null');
-    if (last && last.d && last.d.state) { data = last.d; seenAt = last.at; stale = true; offset = 0; render(); }
+    if (last && last.d && last.d.state && !APP) { data = last.d; seenAt = last.at; stale = true; offset = 0; render(); }
   } catch (e) {}
-  if (!data) { $('app').hidden = false; $('tabs').hidden = false; $('chip').hidden = false; $('chip').textContent = T.connecting; tick(); }
+  if (!data) { $('app').hidden = false; $('tabs').hidden = false; $('chip').hidden = APP; $('chip').textContent = T.connecting; tick(); }
+  if (APP) syncCmd('sync_status');
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
   addEventListener('online', refresh);
   setInterval(() => { if (document.visibilityState === 'visible') { tick(); syncSky(); } }, 1000);

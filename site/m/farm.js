@@ -1101,6 +1101,7 @@
     });
     return {
       get on() { return on; },
+      get built() { return !!st; }, // 그림을 다 받아 장면을 지었는지(앱 첫 축하가 기다린다)
       /** 띠 장면을 건다(같은 상태면 그대로 두고 손님·우체통만 본다). s: 맥 FarmSceneState(재해·예보까지 채운 것), x: {key 색 보정, coop, notes}. 장면 폭(px) */
       show(s, x) {
         const xm = typeof ctx.xmas === 'function' ? !!ctx.xmas() : !!ctx.xmas; // 크리스마스: 켜짐·잠깐 눈(맥 withSky)

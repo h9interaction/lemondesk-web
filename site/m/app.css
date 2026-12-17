@@ -1,0 +1,305 @@
+/* 안드로이드 앱 모드(?app=android)만: 데스크톱 관리 창 결(design-system/lemondesk/pages/manage.md, 확정 2 '앱 화면 모양').
+   메타포: 창가 책상. 위 창으로 과수원이 내다보이고(장면 헤더), 창턱에 창고·모두 팔기(위에 붙는 줄), 아래는 넘기는 장부(일터·마을·수첩·설정).
+   글은 시스템 글꼴, 그림(나무·일꾼·아이콘)은 픽셀 그대로, 주 버튼은 '모두 팔기' 하나. 웹 원격 페이지는 이 파일을 읽지 않는다. */
+.app {
+  --a-bg: #FFF6D8; --a-card: #FFFFFF; --a-ink: #2A2116; --a-soft: #6B5E4C; --a-line: rgba(74, 46, 20, .12); --a-fill: rgba(74, 46, 20, .07);
+  --a-leaf: #2E7D32; --a-leaf-ink: #22622A; --a-tone: rgba(46, 125, 50, .12); --a-bad: #B3261E; --a-shadow: 0 1px 2px rgba(74, 46, 20, .06), 0 0 0 1px rgba(74, 46, 20, .05);
+  --a-ease: cubic-bezier(.2, .8, .2, 1);
+  --bg: var(--a-bg); --ink: var(--a-ink); --soft: var(--a-soft); --page-ink: var(--a-ink); --page-soft: var(--a-soft); --leaf: var(--a-leaf); --track: var(--a-fill);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  .app {
+    --a-bg: #1A1D12; --a-card: #25291C; --a-ink: #F2ECD8; --a-soft: #B9AF95; --a-line: rgba(242, 236, 216, .12); --a-fill: rgba(242, 236, 216, .08);
+    --a-leaf-ink: #93D497; --a-tone: rgba(120, 196, 124, .16); --a-bad: #F2B8B5; --a-shadow: 0 0 0 1px rgba(242, 236, 216, .06);
+    color-scheme: dark;
+  }
+  .app .aseg > .thumb { background: #3B4030; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); } /* 어두운 판 위에서도 고른 칸이 떠 보이게 */
+  .app .ufo, .app .unf-x i { background: rgba(37, 41, 28, .82); box-shadow: 0 0 0 1px rgba(242, 236, 216, .14); } /* 밤하늘에 흰 동그라미가 튀지 않게 */
+  .app .ufo::before { --c: #F2ECD8; }
+  .app .unf-x i::before, .app .unf-x i::after { background: #F2ECD8; }
+}
+.app body { font: 16px/1.45 system-ui, sans-serif; color: var(--a-ink); background: var(--a-bg); -webkit-tap-highlight-color: transparent; }
+.app .px, .app:lang(ja) .px, .app:lang(zh-Hans) .px, .app:lang(zh-Hant) .px { font-family: system-ui, sans-serif; font-weight: 600; letter-spacing: normal; }
+.app .num { font-variant-numeric: tabular-nums; }
+.app header.top { display: none; }
+.app .wrap { padding-top: 0; }
+.app .wrap:has(#app:not([hidden])) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.app :focus-visible { outline: 2px solid var(--a-leaf); outline-offset: 2px; }
+
+/* ── 창: 과수원 장면 헤더(화면 높이 약 28%, 밀어 보기). 장면 그림은 1 아트 픽셀 = 1px ── */
+.app .dock { position: relative; left: auto; right: auto; bottom: auto; z-index: 1; margin: 0 calc(50% - 50vw); }
+.app #dock .scene { zoom: 1; height: clamp(172px, 28svh, 280px); }
+.app body:has(input:focus, textarea:focus) .dock { display: block; }
+/* 창 하늘: 띠보다 높은 창이라 하늘을 세 단(매끈한 그라데이션 없이 면으로). 장면(띠 172px)은 창 바닥에 붙는다 */
+.app #dock .scene { background: linear-gradient(#A8D6EC 0 34%, #BFE3F2 34% 68%, #DDF1F8 68%); }
+.app #dock .scene.dawn { background: linear-gradient(#F2BCA6 0 34%, #F7CDB8 34% 68%, #FCE6D6 68%); }
+.app #dock .scene.dusk { background: linear-gradient(#EEA36A 0 34%, #F3B57E 34% 68%, #FADBB0 68%); }
+.app #dock .scene.night { background: linear-gradient(#0E1429 0 34%, #141B36 34% 68%, #222D55 68%); }
+.app #dock .scene.grey { background: linear-gradient(#9FB4BE 0 34%, #AFC2CB 34% 68%, #CFDCE1 68%); }
+.app #pan > div:not(.world) { top: calc(100% - 144px) !important; } /* 직군 띠 장면(farm.js)도 창 바닥에 */
+.app .hint { display: none; } /* '옆으로 밀어 보세요'는 장면 아래 글 대신 밀 수 있는 장면 자체로 */
+.ufo { position: absolute; top: 8px; right: 8px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 253, 243, .82); box-shadow: 0 1px 3px rgba(40, 30, 10, .18); touch-action: manipulation; transition: transform .16s var(--a-ease); }
+.ufo::before { content: ""; position: absolute; inset: 13px; --c: #2A2116; /* 네 귀퉁이 꺾쇠: 펼치기 */
+  background: linear-gradient(var(--c) 0 0) left top / 7px 2px, linear-gradient(var(--c) 0 0) left top / 2px 7px, linear-gradient(var(--c) 0 0) right top / 7px 2px,
+    linear-gradient(var(--c) 0 0) right top / 2px 7px, linear-gradient(var(--c) 0 0) left bottom / 7px 2px, linear-gradient(var(--c) 0 0) left bottom / 2px 7px,
+    linear-gradient(var(--c) 0 0) right bottom / 7px 2px, linear-gradient(var(--c) 0 0) right bottom / 2px 7px; background-repeat: no-repeat; }
+.ufo:active { transform: scale(.92); }
+
+/* 펼쳐 보기: 장면이 화면 전체(가로), 뒤 줄 그림(.unf canvas)이 띠 위로 솟는다 */
+.app.unfold body { overflow: hidden; }
+.app.unfold .dock { position: fixed; inset: 0; z-index: 40; margin: 0; }
+.app.unfold #dock .scene { height: 100%; }
+.app.unfold .pan { overflow: hidden; }
+.app.unfold .ufo { display: none; }
+.unf { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.unf canvas { position: absolute; image-rendering: pixelated; }
+.unf-x { position: absolute; inset: 0; z-index: 30; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.unf-x i { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 253, 243, .82); box-shadow: 0 1px 3px rgba(40, 30, 10, .18); }
+.unf-x i::before, .unf-x i::after { content: ""; position: absolute; left: 13px; top: 21px; width: 18px; height: 2px; background: #2A2116; transform: rotate(45deg); }
+.unf-x i::after { transform: rotate(-45deg); }
+.unf-x span { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; font: 600 14px/1.3 system-ui, sans-serif;
+  color: #FFF6D8; background: rgba(42, 33, 22, .72); white-space: nowrap; animation: unf-tip 3.2s .6s both; }
+@keyframes unf-tip { 0% { opacity: 0; transform: translate(-50%, -6px); } 10%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+/* ── 창턱: 창고·코인·모두 팔기. 장면이 위로 지나가면 화면 위에 붙는다 ── */
+.abar { position: sticky; top: 0; z-index: 6; margin: 0 -12px; padding: 10px 12px 8px; background: var(--a-bg); }
+.abar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; pointer-events: none; background: linear-gradient(var(--a-bg), transparent); }
+.app .abar .hud { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; margin: 0; padding: 10px 10px 10px 8px; }
+.app .abar .hud .crate { width: 48px; height: auto; align-self: center; }
+.app .abar .hud > div { min-width: 0; }
+.arow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; }
+.app .abar .hud .count { font-size: 17px; line-height: 1.25; font-weight: 650; }
+.app .abar .hud .coins { font-size: 15px; gap: 4px; color: var(--a-ink); }
+.app .abar .hud .coins img { width: 16px; height: auto; }
+.app .abar .hud .bar { height: 6px; margin: 5px 0 4px; }
+.app .abar .hud .full { font-size: 13px; line-height: 1.2; color: var(--a-soft); }
+.app .abar .hud .btn { grid-column: auto; margin: 0; }
+.app .abar .hud > img.crate[src*="menu-"] { width: 40px; margin: 0 4px; }
+/* 주 버튼(관리 창에 하나): 모두 팔기 */
+.app #sell, .app #abar-farm .btn:not(.y) { min-height: 52px; max-width: max(128px, 42vw); padding: 6px 16px; border-radius: 26px; background: var(--a-leaf); color: #fff; font-size: 16px;
+  line-height: 1.2; text-align: center; flex-direction: row; flex-wrap: wrap; white-space: normal; box-shadow: 0 1px 2px rgba(20, 60, 20, .25); }
+.app #sell:disabled, .app #abar-farm .btn:not(.y):disabled { background: var(--a-fill); color: var(--a-soft); box-shadow: none; opacity: 1; }
+/* 폰 폭: 숫자가 단추에 눌려 꺾이거나 가려지지 않게 창고 줄은 위, 모두 팔기는 아래 한 줄 전체 */
+@media (max-width: 599px) {
+  .app .abar .hud { grid-template-columns: 48px minmax(0, 1fr); gap: 10px 12px; }
+  .app .abar .hud > :last-child:not(img) { grid-column: 1 / -1; }
+  .app .abar .hud #sell, .app #abar-farm .hud > .btn { max-width: none; }
+  .app .abar .hud .sellgrp #sell { flex: 1 1 auto; }
+}
+/* 직군 띠를 볼 때는 창턱이 그 띠 것: 띠 카드 안의 창고 줄·모두 팔기는 빼서 두 번 보이지 않게 */
+.app #tab-today.away #strip > .panel:first-child > p:first-of-type,
+.app #tab-today.away #strip > .panel:first-child > .bar,
+.app #tab-today.away #strip > .panel:first-child > .row > .btn:not(.y) { display: none; }
+
+/* ── 장부 머리: 띠 고르기, 분할 단추(오늘 | 밭 | 일꾼 | 가판대), 마을·수첩 칸 ── */
+.app .strips { position: static; margin: 4px 0 0; padding: 0; background: none; box-shadow: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; }
+.app .strips::-webkit-scrollbar { display: none; }
+.app .strips button { flex: 0 0 auto; min-width: 0; min-height: 44px; padding: 4px 14px 4px 8px; border: 0; border-radius: 999px; background: var(--a-fill); color: var(--a-ink);
+  font: 600 14px/1.2 system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; transition: background-color .18s var(--a-ease), color .18s var(--a-ease); }
+.app .strips button img { height: 24px; margin: 0; }
+.app .seg.strips button[aria-selected="true"] { background: var(--a-tone); color: var(--a-leaf-ink); box-shadow: inset 0 0 0 1.5px var(--a-leaf); }
+.aseg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 10px 0 2px; padding: 3px; border-radius: 14px; background: var(--a-fill); }
+.aseg > .thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n, 4)); border-radius: 11px; background: var(--a-card);
+  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .26s var(--a-ease); box-shadow: 0 1px 3px rgba(40, 30, 10, .16), 0 0 0 .5px rgba(40, 30, 10, .08); }
+.aseg button { position: relative; z-index: 1; min-width: 0; min-height: 44px; padding: 4px 6px; border: 0; background: none; color: var(--a-soft); font: 500 15px/1.2 system-ui, sans-serif;
+  cursor: pointer; touch-action: manipulation; transition: color .2s var(--a-ease); overflow-wrap: anywhere; }
+.aseg button[aria-selected="true"] { color: var(--a-ink); font-weight: 700; } /* 주 버튼(모두 팔기)만 꽉 찬 초록: 고른 칸은 흰 판 */
+.app #town-seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; margin: 12px -12px 4px; padding: 0 12px 2px; }
+.app #town-seg::-webkit-scrollbar { display: none; }
+.app #town-seg button { flex: 0 0 auto; min-width: 0; min-height: 44px; padding: 4px 14px 4px 8px; border: 0; border-radius: 999px; background: var(--a-fill); color: var(--a-ink);
+  font: 600 14px/1.2 system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background-color .18s var(--a-ease); }
+.app #town-seg button img { height: 24px; width: auto; }
+.app #town-seg button[aria-selected="true"] { background: var(--a-tone); color: var(--a-leaf-ink); box-shadow: inset 0 0 0 1.5px var(--a-leaf); }
+
+/* ── 아래 탭: 일터 · 마을 · 수첩 · 설정(데스크톱 사이드바 묶음). 고른 칸은 아이콘 뒤 잎빛 알약 ── */
+.app .tabs { border: 0; border-image: none; background: var(--a-bg); box-shadow: 0 -1px 0 var(--a-line); padding: 6px 4px env(safe-area-inset-bottom); }
+.app .tabs button { min-height: 64px; color: var(--a-soft); font: 600 12.5px/1.2 system-ui, sans-serif; gap: 4px; max-width: 120px; }
+.app .tabs button img { height: 24px; width: auto; padding: 4px 18px; box-sizing: content-box; border-radius: 999px; transition: background-color .22s var(--a-ease); }
+.app .tabs button[aria-selected="true"] { color: var(--a-ink); box-shadow: none; }
+.app .tabs button[aria-selected="true"] img { background: var(--a-tone); }
+.app .tabs button:active img { background: var(--a-fill); }
+
+/* ── 카드·글·단추: 시스템 모양(관리 창 Form 처럼 둥근 흰 판) ── */
+.app .panel { border: 0; border-image: none; padding: 14px 16px; border-radius: 16px; background: var(--a-card); color: var(--a-ink); box-shadow: var(--a-shadow); }
+.app .panel > b.px, .app .panel > .top2 > b.px { font-size: 16px; font-weight: 650; }
+.app .sec { margin: 22px 4px 8px; font-size: 17px; font-weight: 700; color: var(--a-ink); }
+.app .note, .app .tile .sub, .app .card .sub, .app .hud .label { color: var(--a-soft); }
+.app .why { color: var(--a-bad); }
+.app .tile .trait { color: var(--a-leaf-ink); }
+.app .btn { min-height: 48px; padding: 6px 14px; border: 0; border-image: none; border-radius: 12px; background: var(--a-tone); color: var(--a-leaf-ink);
+  font: 600 15px/1.2 system-ui, sans-serif; transition: transform .12s var(--a-ease), background-color .18s var(--a-ease); }
+.app .btn.y { background: var(--a-fill); color: var(--a-ink); }
+.app .btn:active:not(:disabled), .app .btn[aria-busy="true"] { border: 0; border-image: none; transform: scale(.97); filter: brightness(.95); }
+.app .btn:disabled { border: 0; border-image: none; background: var(--a-fill); color: var(--a-soft); opacity: .7; }
+.app .btn small { font-size: 13px; font-weight: 600; opacity: .9; }
+.app .hud .btn { font-size: 16px; }
+.app .bar { height: 8px; border: 0; border-radius: 999px; background: var(--a-fill); overflow: hidden; }
+.app .bar i { border-radius: 999px; background: var(--a-leaf); }
+.app .field { border: 1px solid var(--a-line); border-radius: 12px; background: var(--a-card); color: var(--a-ink); }
+.app .field:focus { border-color: var(--a-leaf); outline: none; box-shadow: 0 0 0 3px var(--a-tone); }
+.app .seg button { min-height: 44px; border: 0; border-radius: 10px; background: var(--a-fill); color: var(--a-ink); font: 500 14px/1.25 system-ui, sans-serif;
+  transition: background-color .18s var(--a-ease), color .18s var(--a-ease); }
+.app .seg button[aria-pressed="true"], .app .seg button[aria-selected="true"] { background: var(--a-tone); color: var(--a-leaf-ink); box-shadow: inset 0 0 0 1.5px var(--a-leaf); font-weight: 600; }
+.app .seg button .st { color: inherit; opacity: .8; }
+.app .seg.list { gap: 0; border-radius: 12px; overflow: hidden; background: var(--a-fill); }
+.app .seg.list button { border-radius: 0; background: none; padding: 12px 14px; box-shadow: inset 0 -1px 0 var(--a-line); }
+.app .seg.list button:last-child { box-shadow: none; }
+.app .seg.list span { color: var(--a-soft); }
+.app .seg.list span.got { color: var(--a-ink); }
+.app .seg.list button.bad { color: var(--a-bad); }
+.app .items button, .app .plots button, .app .plots > div { border: 1px solid var(--a-line); border-radius: 12px; background: var(--a-card); color: var(--a-ink); }
+.app .items button[aria-pressed="true"] { background: var(--a-tone); border-color: var(--a-leaf); }
+.app #map button { padding: 2px 0 0; min-height: 76px; font-size: 13px; cursor: pointer; touch-action: manipulation; transition: transform .12s var(--a-ease); }
+.app #map button img { width: 100%; max-width: 62px; height: auto; }
+.app #map button:active { transform: scale(.95); background: var(--a-tone); }
+.app .tag, .app .chips span { border-radius: 999px; padding: 1px 8px; background: var(--a-tone); color: var(--a-leaf-ink); }
+.app .q { border: 0; border-radius: 50%; background: var(--a-fill); color: var(--a-soft); font: 700 13px/26px system-ui, sans-serif; }
+.app .gtip { border: 0; border-radius: 12px; background: var(--a-fill); }
+.app .gshot { border: 0; border-radius: 12px; }
+.app .work .pic { border-radius: 12px; background: var(--a-fill); }
+.app .raid-note { border-radius: 12px; border-left: 0; background: rgba(201, 138, 46, .16); color: var(--a-ink); }
+.app .pair { letter-spacing: 4px; }
+.app .goal .bar { height: 6px; }
+.app .dex img { image-rendering: pixelated; }
+.app .dex span { display: block; text-wrap: balance; } /* 이름이 한 글자만 다음 줄로 떨어지지 않게 */
+
+/* 시트: 아래에서 올라오는 판(손잡이), 알림: 아래 탭 위 */
+.app dialog.sheet { max-width: 560px; }
+.app dialog.sheet .panel { border-radius: 24px 24px 0 0; padding: 22px 16px calc(14px + env(safe-area-inset-bottom)); position: relative; }
+.app dialog.sheet .panel::before { content: ""; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--a-line); }
+.app dialog.sheet[open] { animation: sheet-in .3s var(--a-ease); }
+.app dialog.sheet[open]::backdrop { background: rgba(26, 20, 10, .45); animation: scrim-in .3s ease; }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes scrim-in { from { opacity: 0; } }
+.app #sheet-cancel { margin-top: 4px; }
+.app .toast, .app body:has(#app:not([hidden])) .toast { bottom: calc(86px + env(safe-area-inset-bottom)); border: 0; border-radius: 12px; padding: 12px 16px; font: 500 15px/1.35 system-ui, sans-serif;
+  color: #F7F1DE; background: #2F2A20; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after { transition-duration: 0s !important; }
+  .app dialog.sheet[open], .app dialog.sheet[open]::backdrop { animation: none; }
+  .unf-x span { animation: unf-tip-calm 3.2s .2s both; }
+  @keyframes unf-tip-calm { 0%, 100% { opacity: 0; } 8%, 85% { opacity: 1; } }
+}
+.app #deco-sec > .sec { display: none; } /* 수첩 칸 이름이 곧 제목 */
+@media (prefers-color-scheme: dark) { .app .off img, .app img.off { filter: brightness(0) invert(1); opacity: .16; } } /* 아직 없는 것: 어두운 판에서도 실루엣이 보이게 */
+
+/* ── 2차 기능(page-features): 설정 스위치 줄·과일별 팔기·다른 기기 보기 줄·축하 카드 등. 같은 창가 책상 결(흰 판, 잎빛 강조) ── */
+/* 스위치 줄(관리 창 Toggle): 이름 왼쪽, 잎빛 트랙 오른쪽. 켜면 작은 레몬빛 손잡이가 미끄러진다 */
+.swr { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 48px; padding: 8px 0; border: 0; background: none;
+  color: var(--a-ink); font: 500 15.5px/1.3 system-ui, sans-serif; text-align: left; cursor: pointer; touch-action: manipulation; }
+.swr i { flex: 0 0 auto; position: relative; width: 48px; height: 28px; border-radius: 14px; background: var(--a-fill); box-shadow: inset 0 0 0 1px var(--a-line); transition: background-color .2s var(--a-ease); }
+.swr i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFFDF6; box-shadow: 0 1px 2px rgba(40, 30, 10, .3);
+  transition: transform .24s cubic-bezier(.3, 1.4, .5, 1), background-color .2s var(--a-ease); }
+.swr[aria-checked="true"] i { background: var(--a-leaf); box-shadow: none; }
+.swr[aria-checked="true"] i::after { transform: translateX(20px); background: #FFF3B0; }
+.swr:active i::after { width: 26px; }
+.swr:disabled { opacity: .55; cursor: default; }
+.panel > .note + .swr, .panel > .swr + .swr { border-top: 1px solid var(--a-line); }
+.swr + .note { margin: -4px 0 8px; }
+.panel > .note:last-child { margin-bottom: 0; }
+/* 과일별 팔기: 모두 팔기 옆에 붙은 좁은 칸(한 덩어리 단추, 오른쪽만 나뉜다) */
+.sellgrp { display: flex; align-items: stretch; gap: 2px; }
+.app .sellgrp #sell { border-radius: 26px 8px 8px 26px; }
+.app .sellgrp:has(#sell-kind[hidden]) #sell { border-radius: 26px; }
+.app #sell-kind { flex: 0 0 auto; width: 48px; min-height: 52px; padding: 0; border-radius: 8px 26px 26px 8px; background: var(--a-leaf); color: #fff; box-shadow: 0 1px 2px rgba(20, 60, 20, .25); }
+.app #sell-kind::before { content: ""; width: 8px; height: 8px; margin: -4px 3px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.app #sell-kind:disabled { background: var(--a-fill); color: var(--a-soft); box-shadow: none; }
+/* 다른 기기의 과수원을 보는 중: 창 위에 붙은 쪽지 한 장 */
+.rbar { display: flex; align-items: center; gap: 12px; margin: 10px 0 8px; padding: 10px 10px 10px 14px; border-radius: 16px; background: var(--a-card); box-shadow: var(--a-shadow), inset 4px 0 0 var(--a-leaf); }
+.rbar > i { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--a-soft); opacity: .5; }
+.rbar > i.on { background: var(--a-leaf); opacity: 1; animation: rbar-on 2.4s ease-in-out infinite; }
+@keyframes rbar-on { 50% { box-shadow: 0 0 0 5px var(--a-tone); } }
+.rbar > div { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rbar b { font-size: 14.5px; font-weight: 650; line-height: 1.25; }
+.rbar .note { font-size: 13px; }
+.rbar .btn { flex: 0 0 auto; min-height: 44px; padding: 6px 12px; font-size: 14px; }
+/* 오늘: 자리 비운 동안·처음 할 일 */
+.app #f-today .panel + .panel, .app #f-today .panel { margin-top: 10px; }
+.app .panel.away { background: var(--a-tone); box-shadow: none; }
+.app .panel.away .irow span { color: var(--a-ink); font-size: 14.5px; }
+.steps { display: grid; gap: 2px; margin-top: 8px; }
+.steps button { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 4px 2px; border: 0; background: none; color: var(--a-ink); font: 500 15px/1.3 system-ui, sans-serif; text-align: left; cursor: pointer; }
+.steps i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--a-line); position: relative; transition: background-color .2s var(--a-ease); }
+.steps .done i { background: var(--a-leaf); box-shadow: none; }
+.steps .done i::after { content: ""; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.steps .done span { color: var(--a-soft); text-decoration: line-through; text-decoration-color: var(--a-line); }
+.app .tile .swap { min-height: 40px; margin-top: 6px; font-size: 14px; }
+.app #f-clear .panel, .app #f-app .panel, .app #f-order .panel { margin-top: 10px; }
+.app #f-app .panel { margin: 0 0 10px; }
+/* 집 지키기: 개 세 자리(없는 자리는 실루엣) */
+.dogs { display: flex; gap: 6px; align-items: flex-end; margin: 2px 0 8px; }
+.dogs img { height: 44px; width: auto; image-rendering: pixelated; }
+.app .irow img.port, .app .irow img.ico.port { width: 44px; height: 44px; object-fit: contain; image-rendering: pixelated; border-radius: 12px; background: var(--a-fill); }
+/* 꾸미기: 놓기 스위치 + 자리 슬라이더 */
+.prop.fine { display: block; padding: 2px 0 6px; }
+.prop.fine + .prop.fine { border-top: 1px solid var(--a-line); }
+.slide { width: 100%; height: 32px; margin: 2px 0 0; accent-color: var(--a-leaf); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--a-soft); }
+.seg.looks button { min-height: 64px; }
+.seg.looks button img { height: 48px; width: auto; image-rendering: pixelated; }
+/* 기록: 나이테 깃발, 이번 주 카드 */
+canvas.flag { width: 54px; height: 90px; image-rendering: pixelated; }
+.wcard { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--a-line); margin-bottom: 8px; }
+.goal.ach { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--a-line); }
+.goal.ach b { font-size: 15px; font-weight: 600; }
+.goal.ach.done b { color: var(--a-leaf-ink); }
+/* 비밀 기록: 찾은 것은 그림·이름·이야기, 못 찾은 것은 실루엣과 힌트 */
+.secrets { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+.secrets > div { display: grid; gap: 2px; align-content: start; padding: 10px; border-radius: 12px; background: var(--a-fill); }
+.secrets img { height: 40px; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; justify-self: start; image-rendering: pixelated; }
+.secrets b { font-size: 14px; }
+.secrets .note { font-size: 12.5px; line-height: 1.35; }
+.secrets .tag { justify-self: start; font-size: 12px; }
+/* 직군의 길: 다섯 단계 칸 */
+.path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+.path > div { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 76px; padding: 6px 2px; border-radius: 10px; background: var(--a-fill); text-align: center; }
+.path > div.on { background: var(--a-tone); box-shadow: inset 0 0 0 1.5px var(--a-leaf); }
+.path b { font-size: 12px; }
+.path img { height: 22px; width: auto; }
+.path .note { font-size: 11px; line-height: 1.25; }
+.path > div:not(.on) img { opacity: .45; }
+/* 쪽지 대화: 말풍선(내 말은 오른쪽 잎빛) */
+.thread { display: flex; flex-direction: column; gap: 6px; max-height: 38svh; overflow-y: auto; margin-bottom: 10px; padding: 4px 2px; }
+.bub { align-self: flex-start; max-width: 82%; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: var(--a-fill); font-size: 14.5px; }
+.bub.mine { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--a-tone); }
+.bub .st { height: 20px; width: auto; }
+.bub small { flex-basis: 100%; font-size: 11.5px; color: var(--a-soft); }
+.blk .irow { padding: 4px 0; }
+/* 처음 안내 */
+.ob-art { display: block; width: 100%; height: auto; border-radius: 14px; image-rendering: pixelated; }
+.ob-pic { display: block; height: 96px; width: auto; margin: 4px auto; image-rendering: pixelated; }
+.ob { white-space: pre-line; font-size: 15.5px; line-height: 1.5; }
+.dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 2px; }
+.dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--a-line); transition: width .24s var(--a-ease), background-color .24s var(--a-ease); }
+.dots i.on { width: 18px; background: var(--a-leaf); }
+.link { border: 0; background: none; padding: 10px 0; color: var(--a-leaf-ink); font: 600 14.5px/1.3 system-ui, sans-serif; text-align: left; cursor: pointer; }
+/* 축하 카드(데스크톱과 같은 그림, 화면 가운데 2.5초, 누름은 막지 않는다) */
+.cel { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; overflow: hidden; }
+.cel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cel-card { position: absolute; transform-origin: 50% 50%; }
+.cel-card img { position: absolute; image-rendering: pixelated; }
+.cel-card .nm { position: absolute; text-align: center; font: 700 11px/1.25 system-ui, sans-serif; color: #4A2E14; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; } /* 일·중 이름이 끝 한 글자만 다음 줄로 넘어가던 것 */
+:lang(ja) .cel-card .nm, :lang(zh) .cel-card .nm { word-break: normal; } /* keep-all 은 한국어용: 일·중은 문장 전체가 한 낱말로 묶여 균형이 안 먹는다 */
+.cel-card .bn { position: absolute; }
+.cel-card .bn span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 12px/1.2 system-ui, sans-serif; color: #6B4000; }
+@media (prefers-reduced-motion: reduce) { .rbar > i.on { animation: none; } }
+/* 3차 gaps: 자랑하기 시트 '올라가는 내용'(관리 창 카드) · 나무 줄(작은 과일 그림이 줄 바꿈) */
+.preview { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--a-line); border-radius: 14px; }
+.preview .trees { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 1px; margin-top: 8px; }
+.preview .trees .note { flex-basis: 100%; margin-bottom: 2px; }
+.preview .trees img.tree { width: 16px; height: auto; image-rendering: pixelated; }
+/* 잠긴 소품 실루엣: 그림 폭이 제각각이라 같은 칸(관리 창 54×44)에 맞춰 글 줄이 한 줄로 서게 */
+.irow > img.lockpic { width: 48px; height: 36px; object-fit: contain; flex: none; image-rendering: pixelated; }
+
+/* 첫 그리기 전(스크립트가 숨기기 전)에 웹 footer(한국어 링크)가 잠깐 보이던 것 */
+footer { display: none; }
+
+/* 두 칸 격자 안의 카드는 줄 간격(gap)만: '.panel + .panel' 위 여백 때문에 둘째 카드가 10px 내려앉던 것 */
+.app .grid > .panel + .panel { margin-top: 0; }
+/* 첫 인사 '홈 화면에 두기'가 이 칸으로 내려올 때 위에 붙은 창턱(약 154px)에 머리·'배경화면으로 설정'이 가리지 않게 */
+.app #app-sec { scroll-margin-top: 172px; }
+/* 장터 진열 줄 ⋯(차단…): 사기 단추 옆 작은 칸(누르는 곳 48) */
+.app .irow > .btn.more { min-width: 48px; width: 48px; padding: 0; font-size: 18px; letter-spacing: 0; }

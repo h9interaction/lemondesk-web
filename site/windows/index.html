@@ -195,6 +195,7 @@
   .backlink { margin-top: 56px; }
   @media (max-width: 480px) { .winpage h1 { font-size: 22px; } .cmd { flex-direction: column; align-items: stretch; padding: 12px; } }
   body { padding-bottom: 0; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -203,7 +204,11 @@
   <p class="brand px"><a href="../" aria-label="Lemon Desk 소개로 돌아가기"><img src="../icon.webp?v=2" width="192" height="192" alt=""></a><a href="../" style="text-decoration:none">Lemon Desk</a><a class="lang" href="../en/windows/" hreflang="en" lang="en">English</a></p>
 </header>
 
-<main class="wrap winpage">
+<main class="wrap winpage" data-beta-over hidden>
+    <h1>Windows판은 이제 Microsoft Store에서 받아요</h1>
+    <p>무료 베타 받기는 2026년 12월 31일에 마쳤어요. 이미 설치한 분은 지금처럼 계속 쓰면 돼요. 새로 받으려면 <a href="https://apps.microsoft.com/search?query=Lemon%20Desk">Microsoft Store</a>에서 받아 주세요. 베타를 쓰던 PC라면 스토어판이 같은 과수원을 이어서 읽어요.</p>
+</main>
+<main class="wrap winpage" data-beta>
     <h1>Windows에서는 한 줄로 설치해요</h1>
     <p>PowerShell에 아래 한 줄을 붙여 넣으면 설치 파일을 받아, 올려 둔 파일과 똑같은지 확인한 뒤 설치해요. 브라우저 경고나 'Windows의 PC 보호' 창이 뜨지 않고, 관리자 권한도 필요 없어요.</p>
     <div class="cmd"><code>irm https://github.com/cbs9799/lemondesk-web/releases/download/windows/install.ps1 | iex</code><button type="button" data-copy-win data-done="복사했어요">복사</button></div>
@@ -234,6 +239,9 @@
 </footer>
 
 <script>
+// 무료 베타 받기는 무료 기간까지(대표 2026-12-17). 지나면 data-beta 를 지우고 data-beta-over 를 보인다. install.ps1·scripts/beta-site.py 와 같은 날
+const BETA_END=Date.parse('2027-01-01T00:00:00+09:00');
+if(Date.now()>=BETA_END){document.querySelectorAll('[data-beta]').forEach(e=>e.remove());document.querySelectorAll('[data-beta-over]').forEach(e=>e.hidden=false)}
 const WIN='irm https://github.com/cbs9799/lemondesk-web/releases/download/windows/install.ps1 | iex';
 document.querySelectorAll('[data-copy-win]').forEach(b=>b.addEventListener('click',async()=>{const t=b.querySelector('span')||b,was=t.textContent;
   try{await navigator.clipboard.writeText(WIN);t.textContent=b.dataset.done;setTimeout(()=>t.textContent=was,2500)}catch{}}));

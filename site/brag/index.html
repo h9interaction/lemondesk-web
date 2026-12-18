@@ -89,31 +89,6 @@
   .bug-form .send { align-self: flex-start; background: var(--lemon); color: #23511F; border: 0; border-radius: 10px; padding: 10px 20px; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
   .bug-form .send:disabled { opacity: .5; cursor: default; }
   .bug-form input[type=file] { font: inherit; }
-  /* 2.4.0 내 신고: 보낸 글마다 꼬리표 하나. 받음 → 살펴봄 → 반영 세 칸이 차오르고, 반영되면 레몬색 */
-  .bug-mine { margin-top: 24px; max-width: 720px; }
-  .bug-mine h3 { margin: 0 0 4px; color: var(--ink); font-size: 18px; }
-  .bug-list { list-style: none; padding: 0; margin: 8px 0 0; }
-  .bug-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .bug-item .when { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .bug-item details { grid-column: 1; min-width: 0; }
-  .bug-item summary { cursor: pointer; list-style: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); border-radius: 4px; }
-  .bug-item summary::-webkit-details-marker { display: none; }
-  .bug-item summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .bug-item details[open] summary { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .bug-item .shot-n { font-size: 13px; color: var(--muted); }
-  .bug-state { grid-column: 2; grid-row: 1 / span 2; align-self: start; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-  .bug-state .tag { border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; white-space: nowrap; background: var(--lemon-soft); color: var(--ink); }
-  .bug-state .tag.fixed { background: var(--lemon); color: #23511F; }
-  .bug-state .tag.declined { background: transparent; color: var(--muted); border: 1px solid var(--line); }
-  .bug-state .tag a { color: inherit; }
-  .track { display: flex; gap: 3px; }
-  .track i { width: 18px; height: 4px; border-radius: 2px; background: var(--line); transform-origin: left; }
-  .track i.on { background: var(--lemon); animation: fill .5s cubic-bezier(.2, .8, .2, 1) both; }
-  .track i.on:nth-child(2) { animation-delay: .12s; } .track i.on:nth-child(3) { animation-delay: .24s; }
-  .track.stop i.on { background: var(--muted); }
-  @keyframes fill { from { transform: scaleX(0); } }
-  .bug-item .reply { grid-column: 1 / -1; font-size: 14px; color: var(--ink); background: var(--lemon-soft); border-radius: 8px; padding: 8px 12px; margin-top: 4px; }
-  @media (prefers-reduced-motion: reduce) { .track i.on { animation: none; } }
 
   /* 하이라이트 */
   .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
@@ -291,12 +266,7 @@
  <section id="v-bug" role="tabpanel" aria-labelledby="t-bug" hidden>
   <h2 data-t="bugTitle">버그 신고·건의</h2>
   <p class="muted" data-t="bugLead">게임을 하다 이상한 점을 찾았거나 바라는 점이 있다면 알려 주세요. 운영자만 읽고, 게시판에는 보이지 않아요.</p>
-  <p class="empty" id="bug-closed" data-t="bugClosed">버그 신고·건의는 Lemon Desk 앱에서 열어야 쓸 수 있어요. 앱의 관리 창 › 설정 › '버그 신고·건의…'를 눌러 주세요(최근에 게임을 켠 과수원만 쓸 수 있어요). 보낸 신고가 어떻게 처리됐는지도 거기서 열면 볼 수 있어요.</p>
-  <div class="bug-mine" id="bug-mine" hidden>
-    <h3 data-t="bugMine">내 신고</h3>
-    <p class="muted" style="font-size:14px" data-t="bugMineLead">이 과수원에서 보낸 신고와 처리 상태예요. 나만 볼 수 있어요.</p>
-    <ol class="bug-list" id="bug-list"></ol>
-  </div>
+  <p class="empty" id="bug-closed" data-t="bugClosed">버그 신고·건의는 Lemon Desk 앱에서 열어야 쓸 수 있어요. 앱의 관리 창 › 설정 › '버그 신고·건의…'를 눌러 주세요(최근에 게임을 켠 과수원만 쓸 수 있어요).</p>
   <form class="bug-form" id="bug-form" hidden>
     <label for="bug-text" data-t="bugText">어떤 일이 있었나요? 바라는 점도 좋아요</label>
     <textarea id="bug-text" maxlength="2000" required aria-describedby="bug-count" placeholder="무엇을 하다가, 무엇이 어떻게 됐는지 적어 주세요."></textarea>
@@ -331,7 +301,7 @@
     const home = document.querySelector('.foot a[data-t="home"]');
     if (home) { home.nextSibling?.remove(); home.remove(); } // 뒤의 ' · ' 도
   }
-const MV = '?v=2028'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 꼬리표(폰 V 와 같이 올린다)
+const MV = '?v=2022'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 꼬리표(폰 V 와 같이 올린다)
 // 언어: 폰 페이지(site/m/index.html)와 같은 판정. 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js)를 먼저 받는다
 ((main) => {
   const lang = (() => { for (const l of navigator.languages || [navigator.language || '']) { const s = l.toLowerCase(); if (/^(ko|en|ja)\b/.test(s)) return s.slice(0, 2); if (/^zh\b/.test(s)) return /hant|-(tw|hk|mo)\b/.test(s) ? 'zh-Hant' : 'zh-Hans'; } return 'en'; })();
@@ -360,16 +330,13 @@ const MV = '?v=2028'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     updatesLead: 'Every new version shows up here. Mac and Windows get the same features (read "Mac" as "PC" on Windows).',
     latest: 'Latest', download: 'Mac App Store', notesFail: "Couldn't load the updates. Please refresh in a moment.",
     bugTab: 'Bugs & ideas', bugTitle: 'Report a bug or suggest an idea', bugLead: 'Found something odd in the game, or have an idea? Let us know. Only the team reads these; they never appear on the board.',
-    bugClosed: "Bug reports have to be opened from the Lemon Desk app. In the app, go to the window › Settings › 'Report a Bug or Suggest…' (only orchards played recently can report). Open it the same way to see what happened to reports you sent.",
+    bugClosed: "Bug reports have to be opened from the Lemon Desk app. In the app, go to the window › Settings › 'Report a Bug or Suggest…' (only orchards played recently can report).",
     bugText: 'What happened? Ideas are welcome too', bugImages: 'Screenshots (optional, up to 3 · you can paste them)', bugSend: 'Send',
     bugPrivacy: "Check that your screenshots don't show your name or other windows. Reports are kept for 180 days along with the app version and OS.",
     bugPlaceholder: 'What were you doing, and what went wrong?', bugExpired: 'This page has expired. Open it again from the app.',
     bugShort: 'Please write a little more (5 characters or more).', bugTooMany: 'Up to 3 screenshots.', bugBadImage: "Couldn't read that image. Try a PNG or JPEG.",
     bugSending: 'Sending…', bugThanks: 'Thanks! We got your message.', bugFail: "Couldn't send it. Please try again in a moment.", bugLimit: "You've sent a lot today. Please try again tomorrow.",
     bugRemove: 'Remove',
-    bugMine: 'My reports', bugMineLead: 'Reports sent from this orchard and where they stand. Only you can see them.',
-    bugState: {new: 'Received', review: 'Looking into it', planned: v => v ? `Coming in ${v}` : 'Coming soon', fixed: v => v ? `Fixed in ${v}` : 'Done', declined: 'Not planned'},
-    bugShots: n => n === 1 ? '1 screenshot' : `${n} screenshots`,
     cmtN: n => n ? `Comments ${n}` : 'Comment', cmtEmpty: 'No comments yet.', cmtLabel: 'Comment', cmtHolder: 'Leave a comment', cmtSend: 'Post',
     cmtNoTicket: 'Open the board from the Lemon Desk app to leave a comment.', cmtExpired: 'This page has expired. Open the board again from the app to comment.',
     cmtDelete: 'Delete', cmtDelAsk: 'Delete this comment?', cmtReportAsk: 'Report this comment? Comments with several reports are hidden.',
@@ -425,8 +392,6 @@ const MV = '?v=2028'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     bugTooMany: '스크린샷은 3장까지예요.', bugBadImage: '이 이미지를 읽지 못했어요. PNG 나 JPEG 로 올려 주세요.',
     bugSending: '보내는 중…', bugThanks: '고마워요! 잘 받았어요.', bugFail: '보내지 못했어요. 잠시 뒤에 다시 해 주세요.', bugLimit: '오늘은 많이 보냈어요. 내일 다시 해 주세요.',
     bugRemove: '빼기',
-    bugState: {new: '받았어요', review: '살펴보는 중', planned: v => v ? `${v}에 들어가요` : '다음 판에 들어가요', fixed: v => v ? `${v}에 반영됐어요` : '처리했어요', declined: '이번엔 하지 않아요'},
-    bugShots: n => `스크린샷 ${n}장`,
     cmtN: n => n ? `댓글 ${n}` : '댓글 쓰기', cmtEmpty: '아직 댓글이 없어요.', cmtLabel: '댓글', cmtHolder: '댓글을 남겨 주세요', cmtSend: '남기기',
     cmtNoTicket: '앱에서 게시판을 열면 댓글을 쓸 수 있어요', cmtExpired: '시간이 지나 댓글을 쓸 수 없어요. 앱에서 게시판을 다시 열어 주세요.',
     cmtDelete: '지우기', cmtDelAsk: '이 댓글을 지울까요?', cmtReportAsk: '이 댓글을 신고할까요? 신고가 여러 번 쌓이면 숨겨져요.',
@@ -1160,46 +1125,11 @@ const MV = '?v=2028'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     if (bugReady) return;
     const t = sessionStorage.getItem('ld-bug');
     if (!t) return;
-    let chk;
-    try { chk = await api('bugs/ticket?t=' + encodeURIComponent(t)); }
+    try { await api('bugs/ticket?t=' + encodeURIComponent(t)); }
     catch (e) { sessionStorage.removeItem('ld-bug'); $('bug-closed').textContent = e.status === 409 ? T.bugExpired : T.bugFail; return; }
     bugReady = true;
-    loadMine();
-    if (chk.used) { $('bug-closed').textContent = T.bugThanks; return; } // 이 표로 이미 보냄: 목록만
     $('bug-closed').hidden = true; $('bug-form').hidden = false;
     if (T.bugPlaceholder) $('bug-text').placeholder = T.bugPlaceholder;
-  }
-  // 2.4.0 내 신고: planned 인데 그 판이 이미 공개됐으면(releases.json) 반영됨으로 보여 준다
-  async function loadMine() {
-    let mine, out = [];
-    try {
-      [mine, out] = await Promise.all([api('bugs/mine?t=' + encodeURIComponent(sessionStorage.getItem('ld-bug'))),
-        fetch('../releases.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => [])]);
-    } catch (e) { return; }
-    const shipped = new Set(out.map(r => r.version)), list = $('bug-list');
-    list.textContent = '';
-    mine.bugs.forEach(b => {
-      const st = b.status === 'planned' && shipped.has(b.version) ? 'fixed' : b.status;
-      const li = el('li', 'bug-item'), d = el('details'), sm = el('summary', null, b.text);
-      d.append(sm);
-      const meta = el('p', 'when', new Date(b.created * 1000).toLocaleDateString(LANG, {year: 'numeric', month: 'short', day: 'numeric'}) + (b.app && b.app !== '?' ? ' · ' + b.app : ''));
-      if (b.images) meta.append(' · ', el('span', 'shot-n', T.bugShots(b.images)));
-      const side = el('div', 'bug-state'), word = T.bugState[st], tag = el('span', 'tag ' + st);
-      const label = typeof word === 'function' ? word(b.version) : word;
-      if (st === 'fixed' && shipped.has(b.version)) { // 판 번호 → 업데이트 소식의 그 판
-        const a = el('a', null, label); a.href = '#v' + b.version;
-        a.onclick = e => { e.preventDefault(); showView($('t-updates')); loadNotes().then(() => $('v' + b.version)?.scrollIntoView({behavior: calm ? 'auto' : 'smooth'})); };
-        tag.append(a);
-      } else tag.textContent = label;
-      const step = {new: 1, review: 2, planned: 2, fixed: 3, declined: 2}[st] || 1, track = el('span', 'track' + (st === 'declined' ? ' stop' : ''));
-      track.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < 3; i++) track.append(el('i', i < step ? 'on' : null));
-      side.append(tag, track);
-      li.append(d, side, meta);
-      if (b.note) li.append(el('p', 'reply', b.note));
-      list.append(li);
-    });
-    $('bug-mine').hidden = !mine.bugs.length;
   }
   $('bug-text').oninput = e => { $('bug-count').textContent = `${e.target.value.length} / 2000`; };
   // 브라우저에서 줄인다: 긴 변 1600px, JPEG. 1.4MB 를 넘으면 더 줄인다(서버 한 장 상한 1.5MB)
@@ -1246,8 +1176,8 @@ const MV = '?v=2028'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     $('bug-send').disabled = true; $('bug-note').textContent = T.bugSending;
     try {
       await api('bugs', {method: 'POST', body: JSON.stringify({ticket: sessionStorage.getItem('ld-bug'), text, images: shots})});
+      sessionStorage.removeItem('ld-bug');
       $('bug-form').hidden = true; $('bug-closed').hidden = false; $('bug-closed').textContent = T.bugThanks;
-      loadMine(); // 표는 1시간 동안 목록 보기에 쓴다(쓰기는 한 번)
     } catch (err) {
       $('bug-send').disabled = false;
       $('bug-note').textContent = err.status === 409 ? T.bugExpired : err.status === 429 ? T.bugLimit : T.bugFail;

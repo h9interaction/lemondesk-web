@@ -18,13 +18,13 @@
 <meta name="theme-color" content="#1A1D12" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../icon.png?v=2">
 <link rel="icon" href="sprites/icon-64.png">
-<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2035" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/galmuri11-bold.woff2?v=2024" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2035) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Galmuri"; src: url(fonts/galmuri11-bold.woff2?v=2024) format("woff2"); font-display: swap; }
   /* 일·중: 갈무리에 없는 가나·한자는 Fusion Pixel 12px(SIL OFL 1.1, Ark Pixel 바탕, 언어별 글자 모양). 그 언어 페이지에서만 받는다(scripts/m-font.py) */
-  @font-face { font-family: "PixJA"; src: url(fonts/fusion-ja.woff2?v=2035) format("woff2"); font-display: swap; }
-  @font-face { font-family: "PixSC"; src: url(fonts/fusion-zh-hans.woff2?v=2035) format("woff2"); font-display: swap; }
-  @font-face { font-family: "PixTC"; src: url(fonts/fusion-zh-hant.woff2?v=2035) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixJA"; src: url(fonts/fusion-ja.woff2?v=2024) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixSC"; src: url(fonts/fusion-zh-hans.woff2?v=2024) format("woff2"); font-display: swap; }
+  @font-face { font-family: "PixTC"; src: url(fonts/fusion-zh-hant.woff2?v=2024) format("woff2"); font-display: swap; }
   :root { --bg: #FFF6D8; --ink: #4A2E14; --soft: #7A5B3A; --page-ink: #4A2E14; --page-soft: #7A5B3A; --leaf: #5E9A12; --track: #E4D3A6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #1A1D12; --page-ink: #F4E9C8; --page-soft: #C2B58E; } }
   * { box-sizing: border-box; }
@@ -49,7 +49,7 @@
   #dock .scene { border: 0; background: none; zoom: .5; } /* 데스크톱 띠처럼 하늘·테두리 없이, 화면 폭 끝까지(뒤 내용이 비친다). 0.5배(높이 86px, 같은 폭에 두 배 넓게) */
   .wrap:has(#app:not([hidden])) { padding-bottom: calc(186px + env(safe-area-inset-bottom)); }
   body:has(#app:not([hidden])) .toast { bottom: calc(168px + env(safe-area-inset-bottom)); }
-  .wide .dock { position: relative; } /* 말풍선(.tipb.chat)의 기준 */
+  .wide .dock { position: static; }
   .wide #dock .scene { zoom: 1; }
   body:has(input:focus, textarea:focus) .dock { display: none; } /* 키보드가 올라오면 입력할 자리를 남긴다 */
 
@@ -178,13 +178,6 @@
   .seg .sw { flex: 1 1 0; min-width: 0; max-width: 52px; }
   .prop { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 10px; font-size: 15px; }
   .mini { display: flex; align-items: flex-end; height: 40px; margin: 4px 0; overflow: hidden; }
-  /* 2.4.0 이웃 엽서: 띠 그림(1pt = 2px)을 0.36배로. 바닥은 결 무늬를 이어 깐다 */
-  .look { position: relative; height: 62px; margin: 6px 0 4px; overflow: hidden; border: 2px solid #5B3A1A; background: linear-gradient(#CFEAF5, #EAF6FA); }
-  .look .lw { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(62px / .36); zoom: .36; background-repeat: repeat-x; background-position: left bottom; image-rendering: pixelated; }
-  .look .lp { position: absolute; image-rendering: pixelated; height: auto; max-width: none; }
-  .look .lp.z { z-index: 2; } .look .lp.veh { object-fit: none; object-position: left bottom; height: 82px; }
-  .look .lflag { position: absolute; right: 30px; bottom: 28px; width: 54px; height: 90px; z-index: 3; }
-  .look .lwide { position: absolute; left: 4px; top: 3px; padding: 1px 6px; background: rgba(255, 248, 225, .92); border: 1px solid #5B3A1A; font-size: 11.5px; color: #3B2A14; }
   .mini img { height: 38px; width: auto; margin-right: -14px; }
   .tag { display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 13px; background: #E4F2C8; color: #2F5208; vertical-align: 2px; }
   .icons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
@@ -244,40 +237,11 @@
   #strip > .panel, #strip-field > .panel, #strip-crew > .panel, #today-x > .panel, #career > .panel, #market > .panel, #coop > .panel { margin-top: 10px; }
   /* 2.3.3 폰 조작(맥 관리 창 일터·직군·조합·장터): 한 줄(그림·이름·설명·버튼), 물건 칸, 시트 안 입력 */
   .irow { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-  /* 2.4.0 다음 목표 실루엣·전용 장비 그림·띠 위 물음표 팻말·힌트 말풍선 */
-  .sil { filter: brightness(0) opacity(.38); }
-  .irow.goal img.ico { width: 44px; height: 36px; object-fit: contain; object-position: center bottom; }
-  .irow > .vpic { flex: none; width: 96px; height: 72px; zoom: .6; background-repeat: no-repeat; image-rendering: pixelated; }
-  .scene .sp.ask { display: flex; justify-content: center; padding-top: 10px; box-sizing: border-box; font: 700 15px Galmuri, monospace; color: #FFE58A; text-shadow: 0 1px 0 #5B3A1A; }
-  .tipb { position: absolute; z-index: 4; left: 10px; top: 10px; max-width: min(78%, 300px); padding: 7px 10px; border: 2px solid #5B3A1A; background: #FFF8E1; color: #3B2A14;
-    font-size: 13.5px; line-height: 1.3; text-align: left; cursor: pointer; box-shadow: 0 2px 0 rgba(91, 58, 26, .35); }
-  .tipb::after { content: ""; position: absolute; left: 18px; bottom: -8px; border: 6px solid transparent; border-top-color: #5B3A1A; border-bottom: 0; }
-  #dock .scene .tipb { zoom: 2; } .wide #dock .scene .tipb { zoom: 1; } /* 아래 띠는 0.5배라 말풍선 글자만 원래 크기로 */
-  .tipb.in { animation: tipIn .32s cubic-bezier(.2, .9, .3, 1.25) both; } .tipb.out { animation: tipIn .24s ease-in reverse both; }
-  @keyframes tipIn { from { opacity: 0; transform: translateY(6px) scale(.92); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .tipb.in, .tipb.out { animation: fade .3s both; } .tipb.out { animation-direction: reverse; } }
-  @keyframes fade { from { opacity: 0; } }
-  /* 2.4.0 띠 말풍선(맥 StripHints.bubble 결, 힌트 말풍선과 같은 크림 판·진갈색 글): 일꾼 머리 위, 꼬리는 --tx, 화면 가장자리 안으로 */
-  .tipb.chat { position: absolute; z-index: 6; left: 0; top: 0; max-width: none; padding: 3px 8px 4px; font-size: 12px; line-height: 1.25; white-space: nowrap; pointer-events: none; cursor: default; }
-  .tipb.chat::after { left: calc(var(--tx, 18px) - 6px); }
-  .tipb.chat.in { animation: chatIn .28s ease-out both; transform-origin: var(--tx, 50%) calc(100% + 8px); } .tipb.chat.out { animation: fade .25s linear reverse both; }
-  @keyframes chatIn { from { transform: scale(.4); } 70% { transform: scale(1.08); } to { transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .tipb.chat.in { animation: fade .4s both; } }
   .irow > div { flex: 1; min-width: 0; }
-  /* 2.4.0 흔적 단계 점(맥 기록 '우리 과수원 흔적')·모자 칩(맥 꾸미기 모자, 폰은 보기만) */
-  .dots { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: 2px; } .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(91, 58, 26, .22); } .dots i.on { background: #E9B92C; box-shadow: inset 0 0 0 1px #A87A12; }
-  .hats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .hats > span { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 38px; background: rgba(201, 165, 107, .18); border: 2px solid transparent; color: var(--page-soft); font-size: 16px; }
-  .hats > span.on { border-color: #5B3A1A; background: rgba(255, 229, 138, .45); }
-  .hats img { max-width: 34px; max-height: 28px; image-rendering: pixelated; } .hats .lk { position: absolute; right: -5px; bottom: -6px; font-size: 11px; }
   .irow > div > * { display: block; }
   .irow b { font-size: 15px; font-weight: 600; }
   .irow > .btn { flex: 0 0 auto; min-width: 96px; min-height: 44px; font-size: 15px; }
   .irow > .ico { margin: 0; height: 28px; }
-  .gate .gtxt { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; line-height: 1.35; text-align: left; } /* 2.4.0 장비 관문 잠김 줄 */
-  .gate .lk { flex: none; padding-top: 3px; line-height: 0; color: var(--soft); }
-  .gogoal { width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-  .gogoal:active { transform: translateY(1px); }
   .qrow { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 6px; }
   .qrow > .btn { min-width: 48px; min-height: 44px; }
   .qrow > .field { width: 96px; min-height: 44px; text-align: center; }
@@ -469,9 +433,9 @@
 </dialog>
 
 <script src="motion.js?v=1150"></script>
-<script src="farm.js?v=2033"></script>
+<script src="farm.js?v=2026"></script>
 <script>
-const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
+const V = '?v=2026'; // 그림·문구 표를 다시 만들면 올린다(브라우저 캐시)
 // 언어(docs/research/steam-growth.md '확정: 아시아 언어'): 기기 언어 순서대로 ko·en·ja·zh-Hans·zh-Hant 중 처음 맞는 것, 없으면 en.
 // 일·중은 영어 표 위에 덮을 문구 표(l10n/<언어>.js, 빠진 열쇠는 영어)를 먼저 받는다. 게시판(site/brag)도 같은 판정
 ((main) => {
@@ -689,30 +653,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     adjs: ['Sleepy', 'Busy', 'Shy', 'Lazy', 'Tangy', 'Sparkly', 'Plucky', 'Quiet', 'Hungry', 'Humming', 'Sunny', 'Breezy'], farm: (a, f) => `${a} ${f} orchard`,
     awakeOnly: 'This works while your Mac is awake.', notesLine2: n => `Notes from ${n} ${n === '1' ? 'neighbor' : 'neighbors'} · read them on your Mac`,
     // 2.3.3 폰 조작(영어는 맥 Localizable.xcstrings 그대로, 폰에만 있는 줄은 새로)
-    e24: {wide: 'Expand Plots', wideNote: 'Adds one more plot. Each new plot costs a little more.', wideAt: n => `You can expand from crate level ${n}`,
-      wideN: n => `${n} plots added`, findIn: n => `${n} more to the next find`, rings: n => `Rings ${n}`,
-      nextH: 'Coming Up', goal: {find: 'Find', building: 'New building look', treasure: 'Rare gift', land: 'Land find', vehicle: 'To expand more'},
-      by: {wide: (a, b) => `Plots added ${a} / ${b}`, level: (a, b) => `Crate level ${a} / ${b}`, plots: (a, b) => `Orchard plots ${a} / ${b}`, tier: (a, b, v) => `${v} stage ${a} / ${b}`},
-      gear: {field: ['Hoe', 'Pitchfork', 'Wheel plow', 'Golden plow'], ranch: ['Wooden pail', 'Copper milk can', 'Shears', 'Golden cowbell'], sea: ['Bamboo trap', 'Net', 'Little sailboat', 'Golden anchor']},
-      gearAt: (n, g) => `${g} at level ${n}`,
-      vH: 'Special Vehicle', v: {orchard: 'Excavator', field: 'Tractor', ranch: 'Hay truck', sea: 'Boat'},
-      vDo: {orchard: 'Clears brush faster', field: 'Replanted plots start a little grown', ranch: 'Animals grow a little faster', sea: 'Brings in a little more'},
-      vNow: (a, b) => `Now ${a}% · next level ${b}%`, vLv: n => `Level ${n}`, vBuy: 'Get', vUp: 'Upgrade', vNone: 'Not yet', gate: (v, n) => `You need the ${v} (stage ${n}) to expand further`, vGo: 'See Vehicle',
-      hint: {insure: 'Disaster insurance keeps you covered', keep: 'Your storage is almost full', points: 'You have unspent expertise points', wideopen: 'You can expand your plots now',
-        findsoon: 'One more plot and something new turns up', treasuresoon: 'One more plot and a rare gift turns up', buildingsoon: 'One more crate level and the building changes',
-        buildingwide: 'One more plot and the building changes', giftset: 'No ginseng? Make the set with pearls', fry: 'Release fry to the sea or send them to a neighbor',
-        landfind: 'Clear one more plot for a new find', landtreasure: 'Clear one more plot for a rare gift', landclear: 'Clear the brush on the right to grow your orchard'},
-      done: {wide: 'Added a plot', vehicle: 'Got the vehicle'},
-      chatter: 'Show chatter bubbles on the strip', chatterNote: 'Workers say a little something when they pass each other or high-five, and when you tap a worker or an animal. Only on this device.',
-      grain: g => `Orchard style: ${g}`, grains: {field: 'Meadow', forest: 'Forest', garden: 'Flower Garden', artisan: 'Expert'},
-      tracesH: (a, b) => `Our orchard's traces ${a} / ${b}`, tracesNote: 'Little traces appear around the strip depending on how you tend your orchard. Neighbors see them on your postcard too.',
-      dname: {stall: 'Stall Awning', mailbox: 'Mailbox Full of Letters', laundry: 'Art Clothesline', spyglass: 'Spyglass', signpost: "Strip's-End Signpost", wave: 'Heart Balloon', lantern: 'Eave Lanterns', pots: 'Season Pots', visit: "Regular's flower path"},
-      dneed: {stall: n => `Sell ${n} lemons`, mailbox: n => `Help or gift neighbors ${n} times`, laundry: n => `${n} workshop pieces`, spyglass: n => `${n} kinds of scrumped fruit`, signpost: n => `Widen strips by ${n} spots`,
-        wave: n => `Pick ${n} times by clicking the strip`, lantern: n => `${n} days selling between midnight and 4 a.m.`, pots: n => `${n} Sky Diary entries`, visit: n => `Visited on ${n} days`},
-      dNone: 'Not yet', dNext: 'Next look', dHow: 'How to get', dDone: 'Fully grown',
-      hatH: 'Hat', hats: {none: 'No hat', straw: 'Straw hat', ribbon: 'Ribbon', flower: 'Flower hat', bandana: 'Bandana', beanie: 'Beanie', captain: "Captain's hat", gold: 'Little gold crown'},
-      hatNeed: {straw: '1 find', ribbon: t => `Title · ${t}`, flower: '4 finds', bandana: v => `Ride the ${v}`, beanie: 'Visited on 30 days', captain: v => `Ride the ${v}`, gold: '1 rare gift'},
-      vTier: {orchard: ['Mini Digger', 'Yellow Excavator', 'Big Excavator', 'Golden Excavator'], field: ['Power Tiller', 'Small Tractor', 'Big Tractor', 'Combine Harvester'], ranch: ['Handcart', 'Small Truck', 'Milk Tanker', 'Lemon Ranch Truck'], sea: ['Rowboat', 'Sailboat', 'Small Fishing Boat', 'Big Fishing Boat']}},
     w: {coins: n => `${n} co-op coins`, buy: 'Buy', short: v => `${v} co-op coins short`, sellFor: v => `Sell All ◎${v}`, nowHit: k => `Now: ${k}`, auto: 'Auto-plant in season',
       suggestH: 'Suggested', putIn: (n, k) => `Put ${k} in plot ${n}`, unlockX: k => `Unlock ${k}`, growShop: 'Expand the Workshop', growCrate: 'Expand the Crate',
       part: {orchard: 'Plots', field: 'Plots', ranch: 'Pens', sea: 'Sea'}, benchH: n => `Workshop Bench · Stage ${n}`, plotsH: (k, n, m) => `${k} · Stage ${n} · ${m} plots`,
@@ -975,30 +915,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     adjs: ['졸린', '부지런한', '수줍은', '느긋한', '새콤한', '반짝이는', '씩씩한', '조용한', '배고픈', '콧노래 부르는', '햇살 가득한', '바람 부는'], farm: (a, f) => `${a} ${f} 과수원`,
     awakeOnly: 'Mac이 깨어 있을 때 돼요.', notesLine2: n => `쪽지가 온 이웃 ${n}명 · 읽기는 Mac에서 해요`,
     // 2.3.3 폰 조작(맥 관리 창 FarmWorkView·CareerView·CoopView·MarketView·NoteSheet 문구 그대로)
-    e24: {wide: '칸 넓히기', wideNote: '칸을 하나 더 들여요. 넓힐수록 다음 칸이 조금씩 비싸져요.', wideAt: n => `창고 레벨 ${n}부터 넓힐 수 있어요`,
-      wideN: n => `넓힌 칸 ${n}칸`, findIn: n => `다음 발견물까지 ${n}칸`, rings: n => `나이테 ${n}`,
-      nextH: '다음에 열리는 것', goal: {find: '발견물', building: '건물 새 모습', treasure: '귀한 선물', land: '땅 발견물', vehicle: '더 넓히려면'},
-      by: {wide: (a, b) => `넓힌 칸 ${a} / ${b}`, level: (a, b) => `창고 레벨 ${a} / ${b}`, plots: (a, b) => `과수원 칸 ${a} / ${b}`, tier: (a, b, v) => `${v} ${a}/${b}단계`},
-      gear: {field: ['호미', '쇠스랑', '바퀴 쟁기', '황금 쟁기'], ranch: ['나무 양동이', '구리 우유통', '털깎이 가위', '황금 워낭'], sea: ['대나무 통발', '그물', '작은 돛배', '황금 닻']},
-      gearAt: (n, g) => `레벨 ${n}에 ${g}`,
-      vH: '전용 장비', v: {orchard: '포크레인', field: '트랙터', ranch: '건초 트럭', sea: '배'},
-      vDo: {orchard: '풀숲을 더 빨리 개간해요', field: '다시 심은 칸이 조금 자란 채로 시작해요', ranch: '동물이 조금 더 빨리 자라요', sea: '거두는 양이 조금 늘어요'},
-      vNow: (a, b) => `지금 ${a}% · 다음 레벨 ${b}%`, vLv: n => `레벨 ${n}`, vBuy: '들이기', vUp: '올리기', vNone: '아직 없어요', gate: (v, n) => `${v}(${n}단계)가 있어야 더 넓힐 수 있어요`, vGo: '장비 보기',
-      hint: {insure: '재해 보험을 들어 두면 든든해요', keep: '보관함이 거의 찼어요', points: '안 준 전문 점수가 있어요', wideopen: '이제 칸을 넓힐 수 있어요',
-        findsoon: '한 칸만 더 넓히면 새 발견물이 생겨요', treasuresoon: '한 칸만 더 넓히면 귀한 선물이 생겨요', buildingsoon: '창고 레벨을 하나 더 올리면 건물이 새 모습이 돼요',
-        buildingwide: '한 칸만 더 넓히면 건물이 새 모습이 돼요', giftset: '인삼이 없으면 진주로 세트를 만들 수 있어요', fry: '치어는 바다에 놓아주거나 이웃에게 보낼 수 있어요',
-        landfind: '한 칸만 더 개간하면 새 발견물이 나와요', landtreasure: '한 칸만 더 개간하면 귀한 선물이 나와요', landclear: '오른쪽 풀숲을 개간해 밭을 넓혀 보세요'},
-      done: {wide: '칸을 넓혔어요', vehicle: '장비를 들였어요'},
-      chatter: '띠에서 말풍선 보기', chatterNote: '일꾼끼리 스치거나 하이파이브할 때, 일꾼·동물을 누를 때 짧은 말이 떠요. 이 기기에만 적용돼요.',
-      grain: g => `과수원 결: ${g}`, grains: {field: '들판', forest: '숲', garden: '꽃정원', artisan: '장인'},
-      tracesH: (a, b) => `우리 과수원 흔적 ${a} / ${b}`, tracesNote: '과수원을 가꾸는 방식에 따라 띠 곳곳에 작은 흔적이 생겨요. 이웃 엽서에도 보여요.',
-      dname: {stall: '가판대 차양', mailbox: '편지 꽂힌 우체통', laundry: '작품 빨랫줄', spyglass: '망원경', signpost: '띠 끝 이정표', wave: '하트 풍선', lantern: '처마 등불', pots: '계절 화분', visit: '단골 꽃길'},
-      dneed: {stall: n => `레몬 ${n}개 팔기`, mailbox: n => `이웃 돕기·선물 ${n}번`, laundry: n => `공방 작품 ${n}점`, spyglass: n => `서리한 과일 ${n}종`, signpost: n => `띠 칸 ${n}칸 넓히기`,
-        wave: n => `띠를 눌러 ${n}번 따기`, lantern: n => `밤 0~4시에 판 날 ${n}일`, pots: n => `하늘 일기 ${n}칸`, visit: n => `들른 날 ${n}일`},
-      dNone: '아직 없는 흔적', dNext: '다음 모습', dHow: '생기는 법', dDone: '다 자랐어요',
-      hatH: '모자', hats: {none: '모자 없음', straw: '밀짚모자', ribbon: '리본', flower: '꽃 모자', bandana: '두건', beanie: '털모자', captain: '선장 모자', gold: '금빛 작은 관'},
-      hatNeed: {straw: '발견물 1개', ribbon: t => `칭호 · ${t}`, flower: '발견물 4개', bandana: v => `${v} 타기`, beanie: '들른 날 30일', captain: v => `${v} 타기`, gold: '귀한 선물 1개'},
-      vTier: {orchard: ['미니 굴삭기', '노란 포크레인', '큰 포크레인', '황금 포크레인'], field: ['경운기', '작은 트랙터', '큰 트랙터', '콤바인'], ranch: ['손수레', '작은 트럭', '우유 탱크 트럭', '레몬 목장 트럭'], sea: ['나룻배', '돛배', '작은 어선', '큰 어선']}},
     w: {coins: n => `조합 코인 ${n}`, buy: '사기', short: v => `조합 코인이 ${v} 모자라요`, sellFor: v => `모두 팔기 ◎${v}`, nowHit: k => `지금 ${k}`, auto: '제철 자동 심기',
       suggestH: '추천', putIn: (n, k) => `${n}번 칸에 ${k} 들이기`, unlockX: k => `${k} 해금`, growShop: '공방 넓히기', growCrate: '창고 넓히기',
       part: {orchard: '밭', field: '밭', ranch: '우리', sea: '바다'}, benchH: n => `공방 작업대 · ${n}단계`, plotsH: (k, n, m) => `${k} · ${n}단계 · ${m}칸`,
@@ -1072,7 +988,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && a[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? merge(a[k], b[k]) : b[k]; return a; };
   if (en && self.LD_T) merge(T, self.LD_T({fmt: n => fmt(n), dur: s => dur(s), roleName: (r, k) => roleName(r, k), T}));
-  { const fb = T.w.done.farm_buy; Object.assign(T.w.done, {farm_buy: (p, r) => p.what === 'wide' ? T.e24.done.wide : fb(p, r), vehicle_buy: () => T.e24.done.vehicle}); } // 2.4.0
   if (APP) { // 이 기기 기준 말로 덮고, Mac 에서만 되는 일(공방 만들기·쪽지 읽기 등)은 'Mac·PC' 로
     merge(T, T.appOver);
     const [re, to] = {ko: [/Mac/g, 'Mac·PC'], en: [/your Mac\b/g, 'your Mac or PC'], ja: [/Mac/g, 'Mac・PC'], 'zh-Hans': [/Mac/g, 'Mac/PC'], 'zh-Hant': [/Mac/g, 'Mac/PC']}[LANG];
@@ -1210,7 +1125,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     const u = x => Math.max(0, Math.min(255, Math.round(x * 255)));
     return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i].map(u);
   }
-  function recolor(im, colors, hue, g, band = null) { // band: [lo, hi) 색상 범위 안의 색만 hue 로(맥 CGImage.colors(hue:), 2.4.0 직군 작업복)
+  function recolor(im, colors, hue, g) {
     const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
     const x = c.getContext('2d'); x.drawImage(im, 0, 0);
     const d = x.getImageData(0, 0, c.width, c.height), px = d.data, set = colors && new Set(colors.map(h => parseInt(h, 16))), memo = new Map();
@@ -1218,13 +1133,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     for (let i = 0; i < px.length; i += 4) {
       if (!px[i + 3]) continue;
       let r = px[i], gg = px[i + 1], b = px[i + 2];
-      if (set || band) {
-        const k = r << 16 | gg << 8 | b;
-        if (band && !memo.has(k)) { const v = Math.max(r, gg, b) / 255, d = v - Math.min(r, gg, b) / 255; let hh = -1;
-          if (v > 0.35 && d / v > 0.35) { hh = v === r / 255 ? 60 * ((gg - b) / 255 / d) : v === gg / 255 ? 60 * ((b - r) / 255 / d + 2) : 60 * ((r - gg) / 255 / d + 4); if (hh < 0) hh += 360; }
-          memo.set(k, hh >= band[0] && hh < band[1] ? withHue(r, gg, b, hue) : null); }
-        if (band ? memo.get(k) : set.has(k)) { if (!memo.has(k)) memo.set(k, withHue(r, gg, b, hue)); [r, gg, b] = memo.get(k); }
-      }
+      if (set) { const k = r << 16 | gg << 8 | b; if (set.has(k)) { if (!memo.has(k)) memo.set(k, withHue(r, gg, b, hue)); [r, gg, b] = memo.get(k); } }
       if (g) { r = ch(r, g[0], g[3]); gg = ch(gg, g[1], g[4]); b = ch(b, g[2], g[5]); }
       px[i] = r; px[i + 1] = gg; px[i + 2] = b;
     }
@@ -1233,11 +1142,10 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   }
   /** 그림 주소(불러온 뒤에 돌려줘서 바꿔 끼울 때 빈 칸이 안 보인다). dye: 색상(도), lit: 빛나는 것(랜턴·감정 표시)은 보정하지 않는다 */
   function art(name, dye = null, lit = false, pre = null) { // pre: 띠 색 보정보다 먼저 거는 보정(밤의 뒤 층·구름)
-    const band = dye && typeof dye === 'object' ? dye : null; // 2.4.0 {band, hue}: 직군 작업복(염색표 없음)의 옷 색 범위만
-    const url = S + name + '.png' + V, colors = !band && dye != null && index[name] ? index[name][3] : null, g = lit ? null : then(pre, tint);
-    if (!g && !colors && !band) return load(url).then(() => url, () => url);
-    const key = `${name}|${band ? band.band.join('-') + ':' + band.hue : colors ? dye : '-'}|${g ? tintKey + (pre ? '+' + pre.join() : '') : '-'}`;
-    if (!looks.has(key)) looks.set(key, load(url).then(im => band ? recolor(im, null, band.hue, g, band.band) : recolor(im, colors, dye, g)).catch(() => url));
+    const url = S + name + '.png' + V, colors = dye != null && index[name] ? index[name][3] : null, g = lit ? null : then(pre, tint);
+    if (!g && !colors) return load(url).then(() => url, () => url);
+    const key = `${name}|${colors ? dye : '-'}|${g ? tintKey + (pre ? '+' + pre.join() : '') : '-'}`;
+    if (!looks.has(key)) looks.set(key, load(url).then(im => recolor(im, colors, dye, g)).catch(() => url));
     return looks.get(key);
   }
   /** 그림(또는 시트)을 요소에 건다. clip 이 있으면 프레임을 넘긴다(맥 CAKeyframeAnimation contents, discrete).
@@ -1333,7 +1241,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     coinBurst();
     for (const w of crew.values()) hop(w);
     [...crew.values()].sort(() => Math.random() - .5).slice(0, 2).forEach(w => emote('star', w));
-    const who = chatCrew(); if (who.length && Math.random() < Farm.Chatter.saleChance) chat('orchard', 'sale', who[Math.floor(Math.random() * who.length)].body, {click: true}); // 2.4.0
   }
 
   // ── 일꾼(맥 Worker): 계획(단계 목록)을 하나씩 실행한다 ─────────────────────────────
@@ -1496,7 +1403,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     const b = crew.get(w.role + '-1'); if (calm || !b) return null;
     const [l, r] = w.x <= b.x ? [w, b] : [b, w], mid = Math.round((l.x + r.x) / 2), v = view();
     if (r.x - l.x <= 48 || l.x < v.l || r.x > v.r) return null; // 둘 다 화면 안에 있을 때만
-    const cheer = {t: 'run', f: () => { puff('fx-cheers', mid, WORKER_Y + l.h() + 2, 0.15); hop(l); hop(r); chat('orchard', 'highfive', l.body, {reply: 'highfiveReply', b: r.body}); }}; // 2.4.0 과수원의 하이파이브 = 건배
+    const cheer = {t: 'run', f: () => { puff('fx-cheers', mid, WORKER_Y + l.h() + 2, 0.15); hop(l); hop(r); }};
     const left = [{t: 'walk', x: mid - 18, anim: 'walk'}, idle(0.4), cheer, idle(2)], right = [{t: 'walk', x: mid + 18, anim: 'walk'}, idle(2.4)];
     b.interrupt(b === l ? left : right);
     return w === l ? left : right;
@@ -1512,7 +1419,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   }
   function poke(w) { // 일꾼을 누르면: 깜짝 놀라 폴짝, 손을 흔들거나(그림이 있으면) 하트
     emote('bang', w, 0.7); hop(w);
-    if (w !== mgr) chat('orchard', Farm.Chatter.pokeKind(w, 'orchard'), w.body, {click: true}); // 2.4.0
     const heart = {t: 'run', f: () => emote('heart', w)};
     w.interrupt(w.owns('wave') ? [idle(0.5), heart, rest(w, 'wave'), idle(1)] : [idle(0.5), heart, idle(1.6)]);
   }
@@ -1583,12 +1489,11 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     clouds.push(e); later(s, () => { e.remove(); clouds = clouds.filter(c => c !== e); });
   }
   function flyBirds(W) {
-    const s = state(), mine = s && s.grain ? `detail-bird${['sparrow', 'swallow', 'canary', 'gull'][seedLooks(s.seed).bird]}` : null, bird = mine && index[mine] ? mine : 'bird'; // 2.4.0 집마다 지나가는 새
-    if (!index[bird]) return;
+    if (!index.bird) return;
     const right = Math.random() < .5, y = rnd(96, 116), n = anyOf([1, 1, 2, 2, 3]), f = right ? 1 : -1;
     for (let k = 0; k < n; k++) {
       const by = Math.round(y + (k % 2) * 10 - k * 4), lag = 26 * k, b = ent(12, by, sky2);
-      loop(b.body, bird, 0.09, {offset: k * 0.13});
+      loop(b.body, 'bird', 0.09, {offset: k * 0.13});
       b.body.animate(discrete([0, -1, -2, -1, 0, 1], 'transform', v => `translateY(${v}px) scaleX(${f})`), {duration: 720, iterations: Infinity});
       const s = drift(b.el, right ? -40 - lag : W + 40 + lag, right ? W + 40 : -40, rnd(84, 100));
       later(s, () => b.el.remove());
@@ -1703,8 +1608,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
 
   // ── 상태 → 장면 ─────────────────────────────
   let trees = [], crew = new Map(), dogs = [], decor = [], depth = [], depthKey = '', lantern = null, glow = null, crateEl = null, sparkle = null, crateIdx = -1; // trees: 칸 번호 → 나무(보이는 칸 ± 2칸만, 나머지는 빈칸)
-  let orRig = null, endKey = ''; // 2.4.0 과수원 포크레인·끝 천 덮개(syncEndless)
-  let fenceEls = [], propEls = [], propKey = ''; // 2.4.0 폰 동기화: 결 울타리, 꾸미기 소품(syncProps)
   let weeds = new Map(), weedStage = 0; // 1.13 칸 번호 → 잡초·낙엽 더미 {el, name}
   let groundEnd = 0, fieldEnd = 0, wild = '', built = '', laidOut = '', treesBuilt = false, plotCount = 0, landSeen = 0, wasAway = new Set();
   let restore = +localStorage.getItem('ld-remote-scroll') || 0; // 밭을 민 위치(1.12): 다시 열면 처음 그릴 때 되돌린다
@@ -1712,23 +1615,18 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   function clearScene() { // 색 보정이 바뀌면 그림을 전부 새로 건다(맥 redrawAll)
     for (const w of crew.values()) w.stop(); for (const d of dogs) d.stop(); if (mgr) mgr.stop();
     mgr = stand = standBusy = null; shelfEls = []; shelfSig = ''; wxEls = []; wxKey = ''; xmasEls = []; xmasKey = '';
-    if (orRig) orRig.stop(); orRig = null; endKey = '';
-    fenceEls = []; propEls = []; propKey = '';
     crew = new Map(); dogs = []; trees = []; decor = []; weeds = new Map(); clouds = []; butterflies = []; depth = []; depthKey = ''; lantern = glow = crateEl = sparkle = null; crateIdx = -1; treesBuilt = false; skyStarted = false; laidOut = '';
     world.replaceChildren(ground, yard, lip); yard.replaceChildren(); sky.replaceChildren(); sky2.replaceChildren();
     for (const [k, p] of looks) if (!k.endsWith('|-')) { looks.delete(k); p.then(u => u.startsWith('blob:') && URL.revokeObjectURL(u)); }
   }
   // 2.3.3 띠 장면(farm.js, 맥 FarmScene): 고른 띠의 상태 → 맥 FarmSceneState(물때·장면 단계·예보 구름은 폰이 계산, 계획서 '상태 키')
-  const farm = Farm.create({pan, calm, art, index: () => index, url: f => S + f + V, nowSec, quiet: () => quiet, xmas: Farm.xmasOn, chat: (...a) => chat(...a)});
+  const farm = Farm.create({pan, calm, art, index: () => index, url: f => S + f + V, nowSec, quiet: () => quiet, xmas: Farm.xmasOn});
   function farmView(s) {
     const k = pick, st = k && k !== 'orchard' && v20() ? stripOf(s, k) : null;
     if (!st || !st.open || !Array.isArray(st.plots)) return null; // 칸 정보가 없는 옛 앱은 과수원 장면
     const fc = (s.forecast || []).find(e => (e.strips || []).includes(k) && e.kind !== 'poor');
     return {strip: k, stage: Math.max(1, st.stage || 0), pens: st.plots.map(p => p.c ?? null), growth: st.plots.map(p => p.g ?? 2), disaster: st.disaster || null,
-      tide: Math.floor(nowSec() / 3600) % 2 === 0 ? 'flood' : 'ebb', workers: (st.workers || []).filter(w => w.level > 0).map(w => w.role), forecast: fc ? fc.kind : null, poor: st.poor || [],
-      wide: st.wide || 0, wideOpen: st.wideCost != null, level: st.crateLevel || 0, vehicle: st.vehicle || 0, // 2.4.0 넓힌 칸·창고 단계 건물·탈것
-      gear: (st.workers || []).filter(w => w.level > 0).map(w => Farm.gearTier(w.level)), look: st.look || null, decor: st.decor || null, // 2.4.0 폰 동기화: 장비·꾸미기
-      details: st.decor ? Object.fromEntries((s.details || []).map(d => [d.id, d.stage])) : null, grain: s.grain || null};
+      tide: Math.floor(nowSec() / 3600) % 2 === 0 ? 'flood' : 'ebb', workers: (st.workers || []).filter(w => w.level > 0).map(w => w.role), forecast: fc ? fc.kind : null, poor: st.poor || []};
   }
   function renderScene() {
     const s = state(), has = !!(s && s.plots);
@@ -1738,7 +1636,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     if (s) $('hint').textContent = has ? T.pan : T.upgrade;
     if (!has || !index) { $('hint').hidden = !(s && !has); return; }
     quiet = !data.online;
-    syncHint(s);
     period = quiet ? 'night' : local() && s.appPrefs?.light === false ? 'day' : periodOf(s.hour ?? new Date().getHours()); // 앱: 설정 '시간대에 따라 빛 바꾸기'
     scene.className = 'scene lemon ' + period;
     const g = then(THEME[s.theme] || null, PERIOD[period] || null), gk = g ? g.join() : '';
@@ -1756,159 +1653,18 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     const n = s.plots.length, land = landOf(s);
     wild = s.land != null && n >= land ? (landObj(s).clearing > 0 ? 'land-clearing-0' : `land-wild-${land % 2}`) : '';
     fieldEnd = plotX(Math.min(land - 1, n)) + 68;
-    groundEnd = fieldEnd + (wild ? 120 : 0); // 2.4.0 천 덮개는 풀숲 앞에 서서 땅을 더 넓히지 않는다(맥과 같은 폭)
+    groundEnd = fieldEnd + (wild ? 120 : 0);
     world.style.width = groundEnd + 'px';
     if (restore && pan.clientWidth) { pan.scrollLeft = restore; restore = 0; } // 땅이 넓어져도 저절로 밀지 않는다(맥 띠와 같게)
     $('hint').hidden = groundEnd <= pan.clientWidth;
-    if (laidOut !== `${n}|${land}|${s.season}|${wild}|${grainOf(s)}|${s.seed}`) { laidOut = `${n}|${land}|${s.season}|${wild}|${grainOf(s)}|${s.seed}`; layout(s); }
+    if (laidOut !== `${n}|${land}|${s.season}|${wild}`) { laidOut = `${n}|${land}|${s.season}|${wild}`; layout(s); }
     if (treesBuilt && landSeen && land > landSeen) puff('fx-sparkle', plotX(land - 1), TREE_Y + 20); // 개간이 끝나 새 칸이 열린 순간
     landSeen = land;
-    syncTrees(s); syncDepth(s); syncProps(s); syncEndless(s); syncWeeds(s); syncWorkers(s); syncDogs(s); syncCrate(); syncStandScene(s); syncWeather(); syncXmas();
+    syncTrees(s); syncDepth(s); syncWeeds(s); syncWorkers(s); syncDogs(s); syncCrate(); syncStandScene(s); syncWeather(); syncXmas();
     lantern.hidden = glow.hidden = period !== 'night';
   }
-  // 2.4.0 과수원 끝(맥 OrchardView.syncMystery·syncVehicle): 풀숲이 보일 때 그 너머 다음 땅 발견물·귀한 선물이 천에 덮여 있고 물음표 팻말,
-  // 포크레인은 첫 칸 앞에 섰다가 개간하는 동안 풀숲 앞에서 판다. ponytail: 결 소품·흔적 디테일(빈 소품 자리)은 폰 상태에 결·흔적이 없어 아직 안 그린다
-  const orNext = s => (v20() && stripOf(s, 'orchard')?.next || []).filter(g => g.kind === 'land' || g.kind === 'treasure').sort((a, b) => a.at - b.at)[0];
-  function syncEndless(s) {
-    const ov = v20() ? stripOf(s, 'orchard') : null, land = landOf(s), next = orNext(s);
-    const t = Farm.vehicleTier(ov?.vehicle || 0), clearing = landObj(s).clearing > 0, key = [wild && next ? next.kind + next.id : '', land, t, calm].join();
-    if (orRig) orRig.job = clearing ? plotX(land) - 112 : null;
-    if (key === endKey) return;
-    endKey = key; for (const e of world.querySelectorAll('.mys')) e.remove();
-    if (wild && next) [['farm-mystery-cloth-0', 0, 5.01], ['farm-mystery-sign-0', -34, 5.02]].forEach(([name, dx, z], i) => { // 맥과 같게: 땅 끝 안, 앞 풀(5)보다 앞
-      const e = sp(z, plotX(land) + 44 + dx, 8, 'mys'); show(e, name);
-      if (!i && next.kind === 'treasure') twinkle(e, index[name], 2, 4);
-    });
-    if (orRig) orRig.stop(); orRig = null;
-    const vn = `vehicle-orchard-${t}`;
-    if (t > 0 && index[vn + '-move']) { orRig = rig(vn, plotX(0) - 64, 27); orRig.job = clearing ? plotX(land) - 112 : null; }
-  }
-  /** 은은한 반짝임(맥 StripFX.twinkle): 그림(e, 크기 info px) 위 spots 자리에서 period 초마다 번갈아 */
-  function twinkle(e, info, spots, period) {
-    const d = index['fx-sparkle']; if (calm || !d || !info) return;
-    const [fw, fh, n] = d, steps = Math.max(n, Math.round(period / 0.12));
-    for (let k = 0; k < spots; k++) {
-      const fx = [0.28, 0.7, 0.5, 0.18, 0.84][k % 5], fy = [0.72, 0.55, 0.88, 0.4, 0.3][k % 5], c = sp(1, Math.round(info[0] * fx), Math.round(info[1] * fy - fh / 2), '', e);
-      show(c, 'fx-sparkle', {lit: true, clip: {keyTimes: [...Array(n).keys()].map(f => f / steps), duration: period}, offset: period * (1 - k / spots)});
-      c.animate([{opacity: 1}, {opacity: 1, offset: n / steps}, {opacity: 0, offset: n / steps}, {opacity: 0}], {duration: period * 1000, iterations: Infinity, delay: -period * 1000 * (1 - k / spots)});
-    }
-  }
-  /** 탈것(맥 VehicleRig, px): 대기 자리 park 에 섰다가 job(px, null 이면 대기)으로 가서 일한다. 10pt/초·바퀴 0.15초·끝 0.25초 감속, 0.8배 */
-  function rig(pre, park, z) {
-    const r = ent(z, WORKER_Y), sc = 0.8; let x = park, gen = 0;
-    const set = (f, per) => { show(r.body, pre + '-' + f, per ? {clip: Motion.even(frames(pre + '-' + f), per)} : {}); };
-    const face = d => Object.assign(r.body.style, {transform: `scale(${d * sc}, ${sc})`, transformOrigin: '50% 100%'});
-    const at = (s, f) => { const g = gen; later(s, () => { if (g === gen && !resting()) f(); else if (g === gen) at(5, f); }); };
-    r.el.style.transform = `translateX(${x}px)`; face(1); set('move');
-    const o = {job: null, stop() { gen++; r.el.remove(); }};
-    const go = tx => {
-      const d = Math.abs(tx - x); if (d < 1) return 0;
-      const dir = tx > x ? 1 : -1, cruise = Math.max(0, d - 2.5) / 20, dur = cruise + 0.25;
-      face(dir); set('move', 0.15);
-      r.el.animate([{transform: `translateX(${x}px)`, easing: 'linear'}, {transform: `translateX(${tx - dir * 2.5}px)`, offset: cruise / dur, easing: 'ease-out'}, {transform: `translateX(${tx}px)`}], {duration: dur * 1000});
-      r.el.style.transform = `translateX(${tx}px)`; x = tx; return dur;
-    };
-    const bounce = () => r.lift.animate([{translate: '0 0'}, {translate: '0 1px'}, {translate: '0 -1px'}, {translate: '0 0'}].map(f => ({...f, easing: 'steps(1, end)'})), {duration: 300});
-    const cycle = () => {
-      const target = o.job;
-      at(go(Math.round(target ?? park)), () => {
-        bounce(); set('move');
-        if (target == null) return at(8 + Math.random() * 8, () => { bounce(); at(0.6, cycle); });
-        const loops = 2 + Math.floor(Math.random() * 2);
-        at(0.3, () => set('work', 0.15));
-        at(0.3 + loops * 2 * 3 * 0.15, () => { set('move'); at(0.6 + Math.random(), cycle); });
-      });
-    };
-    if (!calm) at(0.8 + Math.random() * 1.7, cycle);
-    return o;
-  }
-  // 2.4.0 띠 힌트 말풍선(4-3, 상태 hints = 맥 Orchard.hints, 문구는 id 의 '-' 앞으로 이 페이지 표에서): 보고 있는 띠의 첫 힌트를 8초.
-  // 같은 힌트는 하루 한 번, 모두 합쳐 30분에 한 번(이 기기에만 적는다). 누르면 그 힌트가 가리키는 칸으로
-  let tipEl = null;
-  function syncHint(s) {
-    if (tipEl && tipEl.dataset.k !== (pick || 'orchard')) { tipEl.remove(); tipEl = null; } // 띠를 바꾸면 그 띠 말풍선은 걷는다
-    if (tipEl || !data.online || document.visibilityState !== 'visible' || unfolded) return;
-    const k = pick || 'orchard', now = Date.now(), key = h => String(h.id).split('-')[0];
-    let seen = {}; try { seen = JSON.parse(localStorage.getItem('ld-hints') || '{}') || {}; } catch (e) {}
-    if (now - (seen._ || 0) < 30 * 60e3) return;
-    const h = (Array.isArray(s.hints) ? s.hints : []).find(h => h && (h.strip || 'orchard') === k && (key(h) === 'vehicle' || T.e24.hint[key(h)]) && now - (seen[h.id] || 0) > 86400e3);
-    if (!h) return;
-    seen[h.id] = seen._ = now; try { localStorage.setItem('ld-hints', JSON.stringify(seen)); } catch (e) {}
-    const veh = key(h) === 'vehicle', b = tipEl = el('button', 'tipb px in', veh ? gateText(k, +String(h.id).split('-')[2] || undefined) : T.e24.hint[key(h)]); b.type = 'button'; b.dataset.k = k; // 2.4.0 vehicle-<띠>-<단계>
-    const drop = () => { if (tipEl !== b) return; tipEl = null; b.className = 'tipb px out'; setTimeout(() => b.remove(), 320); };
-    b.onclick = e => { e.stopPropagation(); e.ldHit = true; drop(); veh ? goVehicle(k) : goPage(h.page); };
-    scene.append(b); setTimeout(drop, 8000);
-  }
-  // ── 2.4.0 띠 말풍선(맥 Chatter·StripHints.bubble, 계획서 보충 3). 규칙은 farm.js Chatter, 글은 chatter.json(페이지 언어 → en).
-  // 말풍선은 띠 위(#dock 기준)에 화면 좌표로 띄운다: 일꾼 머리 위 꼬리, 몸은 보이는 띠 안으로, 대화는 서로 반대쪽으로 기운다
-  let chatEls = [], chatSeen = new Map(), chatTicks = 0, chatSky = null; const chatNow = /[?&]chatter=(\w+)/.exec(location.search)?.[1] || null;
-  Object.assign(Farm.Chatter, {lang: LANG, watching: () => document.visibilityState === 'visible' && !unfolded && !scene.hidden});
-  fetch('chatter.json' + V).then(r => r.ok ? r.json() : null).then(j => { if (j) Farm.Chatter.table = j; }).catch(() => {});
-  function say(text, host, lean = 0, avoid = null) {
-    const dock = $('dock'), D = dock.getBoundingClientRect(), H = host.getBoundingClientRect(), Pn = pan.getBoundingClientRect(), Sc = scene.getBoundingClientRect(), pt = Sc.height / 86;
-    const b = el('div', 'tipb chat px in', text); b.style.visibility = 'hidden'; dock.append(b);
-    const w = b.offsetWidth, h = b.offsetHeight, tip = H.left + H.width / 2 - D.left, lo = Pn.left - D.left + 2, hi = Pn.right - D.left - 2;
-    let cx = tip + lean * (w / 2 - 8); if (hi - lo > w + 4) cx = Math.min(Math.max(cx, lo + w / 2), hi - w / 2);
-    const tx = Math.min(Math.max(tip - (cx - w / 2), 8), w - 8);
-    Object.assign(b.style, {left: Math.round(cx - w / 2) + 'px', top: Math.round(Math.max(Sc.top - D.top + 1, H.top + 4 * pt - D.top - h - 7)) + 'px', visibility: ''}); b.style.setProperty('--tx', Math.round(tx) + 'px');
-    if (avoid) { const a = avoid.getBoundingClientRect(), r = b.getBoundingClientRect(); if (a.left < r.right && r.left < a.right && a.top < r.bottom && r.top < a.bottom) avoid.remove(); }
-    chatEls.push(b);
-    setTimeout(() => { b.className = 'tipb chat px out'; setTimeout(() => { b.remove(); chatEls = chatEls.filter(x => x !== b); }, 270); }, Farm.Chatter.shown * 1000);
-    return b;
-  }
-  /** a(그림 요소) 머리 위에 kind 한 줄(띠 위로는 넘지 않게 내린다, 맥과 같게), reply 가 있으면 0.6초 뒤 b 가 답한다. 띠당 한 번에 하나(새로 띄우면 떠 있던 건 지운다) */
-  function chat(strip, kind, a, {reply = null, b = null, click = false, sound = false} = {}) {
-    const C = Farm.Chatter; if (!a || !a.isConnected || !C.allow(strip, click)) return;
-    const first = C.line(kind, sound); if (!first) return;
-    for (const e of chatEls) e.remove(); chatEls = [];
-    const cx = x => { const r = x.getBoundingClientRect(); return r.left + r.width / 2; }, lean = b ? (cx(b) < cx(a) ? 1 : -1) : 0;
-    say(first, a, lean); C.mark(strip, b ? 2 : 1, click);
-    if (reply && b) setTimeout(() => { const t = b.isConnected && C.line(reply); if (t) say(t, b, -lean, chatEls[chatEls.length - 1]); }, C.reply * 1000);
-  }
-  /** 말풍선을 띄울 과수원 일꾼(손님 빼고, 보이는 구간 안) */
-  const chatCrew = () => { const v = view(); return [...crew.values()].filter(w => !w.guest && !w.el.hidden && w.x > v.l + 6 && w.x < v.r - 6); };
-  /** 1초마다: 두 일꾼이 걷다 스치면 대화(30%, 20초에 한 번), 5초마다 시간대 인사·날씨(비·눈)가 바뀐 순간(맥 syncChatter·chatTick) */
-  function chatTick() {
-    const s = state(); if (!s || scene.hidden || !Farm.Chatter.table) return;
-    if (farm.on) return farm.chatTick(s.hour ?? new Date().getHours(), chatNow);
-    const ws = chatCrew(), xs = new Map(ws.map(w => [w, w.el.getBoundingClientRect().left]));
-    const seen = chatSeen; chatSeen = xs;
-    for (let i = 0; i < ws.length; i++) for (const b of ws.slice(i + 1)) {
-      const a = ws[i]; if (a.standing() && b.standing()) continue;
-      const a0 = seen.get(a), b0 = seen.get(b), a1 = xs.get(a), b1 = xs.get(b), k = scene.getBoundingClientRect().height / 86;
-      if (a0 == null || b0 == null || (a0 - b0) * (a1 - b1) >= 0 || Math.abs(a1 - b1) >= 24 * k || !Farm.Chatter.passOK('orchard')) continue;
-      return chat('orchard', 'pass', a.body, {reply: 'passReply', b: b.body});
-    }
-    if (chatNow && ++chatTicks % 5 === 2) { // 확인용 ?chatter=<상황|동물>(맥 -chatterNow): 5초마다 그 말풍선을 간격·확률 없이
-      const v = [...ws].sort((a, b) => a.x - b.x), C = Farm.Chatter;
-      if ((chatNow === 'pass' || chatNow === 'highfive') && v.length > 1) return chat('orchard', chatNow, v[0].body, {reply: chatNow + 'Reply', b: v[1].body, click: true});
-      if (chatNow === 'dog' && dogs[0]) return chat('orchard', 'dog', dogs[0].body, {click: true, sound: true});
-      if (v[0]) chat('orchard', chatNow === 'poke' ? C.pokeKind(v[0], 'orchard') : chatNow, v[0].body, {click: true});
-      return;
-    }
-    if (chatNow || ++chatTicks % 5) return;
-    const sky = wx?.now; if (chatSky && sky !== chatSky && (sky === 'rain' || sky === 'snow') && ws.length) chat('orchard', sky, ws[Math.floor(Math.random() * ws.length)].body);
-    chatSky = sky;
-    const p = ws.length && Farm.Chatter.period('orchard', s.hour ?? new Date().getHours()); if (p) chat('orchard', p, ws[Math.floor(Math.random() * ws.length)].body);
-  }
-  function goPage(pg) { // 맥 관리 창 페이지 id(coop·career·<띠>.field) → 폰 칸
-    const [a, b] = String(pg || '').split('.'), s = state();
-    if (b && s && STRIPS.includes(a) && (!v20() || openStrips(s).includes(a))) { pick = wantPick = a; try { localStorage.setItem('ld-pick', a); } catch (e) {} showTab(b === 'field' ? 'field' : 'today'); }
-    else if (['coop', 'career', 'market'].includes(a)) { town = a; try { localStorage.setItem('ld-town', a); } catch (e) {} showTab('town'); }
-    renderWork(); renderScene(); scrollTo(0, 0);
-  }
   function layout(s) { // 땅·계절 소품·밭 끝 풀숲·랜턴(나무 수·칸 수·계절이 바뀔 때만)
-    const gr = grainOf(s), gp = gr && index[`grain-${gr}-ground-pair`] ? `grain-${gr}-ground-pair` : 'ground-meadow-pair'; // 2.4.0 결 바닥
-    art(gp).then(u => { ground.style.backgroundImage = lip.style.backgroundImage = `url("${u}")`; });
-    for (const e of fenceEls) e.remove(); fenceEls = [];
-    const fn = gr && Farm.GRAIN_FENCE[gr]; // 2.4.0 결 울타리(맥 layoutFence): 뒤 덤불 뒤로 땅 끝 조금 앞까지, 끝에 집마다 다른 장식
-    if (fn && index[fn]) {
-      const tw = index[fn][0], n2 = Math.max(0, Math.floor((plotX(Math.min(s.plots.length, landOf(s))) + 68 - 12 - tw / 2 - 8) / tw) + 1), f = sp(1, 8, 22);
-      Object.assign(f.style, {width: n2 * tw + 'px', height: index[fn][1] + 'px', backgroundRepeat: 'repeat-x'}); art(fn).then(u => { f.style.backgroundImage = `url("${u}")`; });
-      fenceEls.push(f);
-      const cap = `detail-fencecap${seedLooks(s.seed).fenceEnd + 1}-0`;
-      if (index[cap]) { const c = sp(1, 8 + n2 * tw + 6, 22); show(c, cap); fenceEls.push(c); }
-    }
+    art('ground-meadow-pair').then(u => { ground.style.backgroundImage = lip.style.backgroundImage = `url("${u}")`; });
     for (const d of decor) d.remove();
     const n = s.plots.length, season = s.season || 'spring', spots = season === 'summer' ? [O + 192] : season === 'winter' ? [fieldEnd - 36]
       : [O + 200, ...Array.from({length: Math.max(0, Math.ceil((n - 3) / 3))}, (_, k) => plotX(2 + k * 3) + 60), fieldEnd - 28];
@@ -1938,7 +1694,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
    *  칸 사이 g 의 가운데 = plotX(g) + 60. z 는 정수만 되어 맥 9.5·9.6 은 9(먼저 넣은 것이 뒤) */
   function syncDepth(s) {
     const L = LOOK, n = s.plots.length, land = landOf(s), night = period === 'night', [a, b] = plotsIn(2, Math.min(n, land)), [sa, sb] = plotsIn(2, n + 1);
-    const extras = depthExtras(s), sprout = n > 0 && n < land && n >= sa && n <= sb, key = [a, b, n, land, night, sprout, laidOut, extras].join();
+    const sprout = n > 0 && n < land && n >= sa && n <= sb, key = [a, b, n, land, night, sprout, laidOut].join();
     if (key === depthKey) return;
     depthKey = key; depth.forEach(e => e.remove()); depth = [];
     const taken = decor.map(e => parseFloat(e.style.left)); // 계절 소품 자리
@@ -1946,11 +1702,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     for (let g = a; g <= b; g++) {
       const mid = plotX(g) + 60, k = L.backSeq[g % L.backSeq.length];
       if (k >= 0) put('orchard-back-' + k, mid + L.backDX[g % L.backDX.length] * 2, 18, 1, {grade: night ? L.backNight : null});
-      const j = EXTRA_SLOTS.indexOf(g % L.propSeq.length), e = j >= 0 ? Math.floor(g / L.propSeq.length) * EXTRA_SLOTS.length + j : -1; // 2.4.0 결 소품·흔적·물레방아
-      if (e >= 0 && e < extras.length && !taken.some(t => Math.abs(t - mid) < L.propClear * 2)) {
-        if (extras[e] === 'grain-water-wheel') { put('grain-water-wheel', mid, 6, 9, {clip: Motion.even(frames('grain-water-wheel'), 0.22)}); put('grain-water-canal-0', mid, 2, 9); }
-        else put(extras[e], mid, 6, 9);
-      }
       if (night && L.lampGaps.includes(g % L.propSeq.length)) { // 등불 자리에는 소품을 놓지 않는다. 등불·빛 고리는 색 보정 없음
         put('orchard-glow-0', mid + (L.lampDX + 8) * 2, 6 + 22, 9, {lit: true}); put('orchard-lamp-0', mid + L.lampDX * 2, 6, 9, {lit: true});
         continue;
@@ -1961,60 +1712,16 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     if (sprout) for (const [name, dx] of L.sproutSeq[n % L.sproutSeq.length]) // 다음에 심을 빈 칸(바로 옆 소품과 같은 그림은 뺀다)
       if (name !== L.propSeq[(n - 1) % L.propSeq.length]) put('orchard-prop-' + name, plotX(n) + dx * 2, 6, name === 'stake' ? 10 : 11);
   }
-  // 2.4.0 폰 동기화(보충 2, 맥 OrchardView 2.4.0 부분): 결 바닥·울타리·소품·물레방아, 흔적, 타고난 차이(울타리 끝·우체통·새), 꾸미기 소품, 창고 단계.
-  // 상태: grain(보이는 결)·seed·details·wheel, strips[orchard].look.pin. grain 이 없는 옛 앱은 전처럼 그린다.
-  const grainOf = s => Farm.GRAIN_PROPS[s.grain] ? s.grain : null;
-  const priceHash = x => { x >>>= 0; x ^= x >>> 16; x = Math.imul(x, 0x7feb352d) >>> 0; x ^= x >>> 15; x = Math.imul(x, 0x846ca68b) >>> 0; x ^= x >>> 16; return x >>> 0; }; // 맥 Price.hash
-  /** 맥 Orchard.seedLooks 중 띠가 쓰는 것(지붕·문·돌·리본은 맥 띠도 아직 안 그린다). 이웃 등록 전이면 seed 0 */
-  function seedLooks(seed) {
-    const u = Number(BigInt.asUintN(32, BigInt(Math.trunc(+seed || 0)))), pick = (i, n) => priceHash((Math.imul(u, 31) + Math.imul(i, 0x9e3779b9)) >>> 0) % n;
-    return {fenceEnd: pick(3, 4), mailbox: pick(4, 4), bird: pick(6, 4)};
-  }
-  /** 창고 단계 0~8(맥 Balance.Land.crateTier + 꾸미기 고정). 6~8(땅 칸)은 2.4.0 앱만 */
-  function crateTier(s) {
-    const lv = s.crate?.level || 0, t = lv >= 18 && s.grain ? 5 + [30, 60, 100].filter(n => landOf(s) >= n).length : Math.min(5, Math.floor(Math.max(0, lv) / 2));
-    return Farm.shownTier(t, v20() ? stripOf(s, 'orchard')?.look?.pin : null);
-  }
-  /** 칸 사이 소품 없는 자리(맥 OrchardView.extraSlots)에 차례로: 물레방아 → 결 소품 둘 → 흔적(단계 높은 것부터) → 남은 결 소품 */
-  const EXTRA_SLOTS = [2, 5, 7, 9, 14, 16];
-  function depthExtras(s) {
-    const g = grainOf(s); if (!g) return [];
-    const props = Farm.GRAIN_PROPS[g].map(p => `grain-${g}-${p}-0`);
-    const marks = (s.details || []).filter(d => d.stage > 0).sort((a, b) => b.stage - a.stage).map(d => detailSprite(d.id, d.stage));
-    return [...(s.wheel ? ['grain-water-wheel'] : []), ...props.slice(0, 2), ...marks, ...props.slice(2)];
-  }
-  /** 꾸미기 소품(맥 syncDecor): 집 앞 처음 10칸 구간에 놓은 자리. 땅이 짧으면 그 끝까지만, 귀한 선물은 나무 뒤 층에서 반짝. 우체통은 집마다 모양 */
-  const CRATE_DECOS = [[1, 28, 86, 20, 8], [2, -4, 50, 16, 4], [3, -2, 0, 20, 6], [4, 8, 34, 22, 1], [5, 28, 40, 22, 2], [6, 62, 50, 18, 5], [7, 20, 26, 38, 3], [8, 28, 74, 18, 7]]; // 맥 crateDecos(@2x px)
-  function syncProps(s) {
-    const a = CRATE_X + 36, b = plotX(9) + 36, end = plotX(Math.min(s.plots.length, landOf(s))) + 68 - 12, mb = s.grain ? `detail-mailbox${seedLooks(s.seed).mailbox + 1}-0` : null;
-    const shown = (s.decor || []).filter(d => d.open && d.at != null && a + d.at * (b - a) < end), key = JSON.stringify([shown, end, mb, calm]);
-    if (key === propKey) return;
-    propKey = key; propEls.forEach(e => e.remove()); propEls = [];
-    for (const d of shown) {
-      const rare = d.id.startsWith('prop-treasure-'), name = d.id === 'prop-mailbox' && mb && index[mb] ? mb : d.id + '-0'; // ponytail: 나만의 품종 나무(prop-variety)는 품종 색이 상태에 없어 건너뛴다
-      if (!index[name]) continue;
-      const e = sp(rare ? 2 : 12, Math.round(a + d.at * (b - a)) + (d.id === 'prop-mentorflag' ? 4 : 0), 8); show(e, name); propEls.push(e);
-      if (rare) twinkle(e, index[name], 3, 5);
-    }
-  }
-  // 2.4.0 오래된 나무(4-4, 상태 plots[].age 1~5): 1 들꽃·2 이끼는 밑동에 얹고, 3 고목·4 노목·5 수호 나무는 몸을 바꾼다(열매가 붉은 품종은 붉은 열매 몸)
-  const AGE_BODY = ['old', 'gnarled', 'guardian'], AGE_FOOT = [null, 'tree-age-flowers-0', 'tree-age-moss-0'];
-  const WARM = new Set(['blood', 'redhyang', 'hallabong', 'cheonhye', 'pink', 'kumquat', 'grapefruit', 'calamansi']); // ponytail: 품종 열매 색을 눈으로 나눈 표, 맥 그림 규칙이 생기면 따라간다
-  function paintTree(t, p, i) { // 칸 하나의 나무 그림(단계·종류·나이 단계가 바뀔 때만)
-    const stage = Math.min(7, Math.max(0, p.stage)), age = stage >= 3 ? Math.min(5, p.age || 0) : 0;
-    if (t.stage === stage && t.kind === p.kind && t.age === age) return;
-    const body = age >= 3 ? `tree-age-${AGE_BODY[age - 3]}-${WARM.has(p.kind) ? 1 : 0}` : null, old = body && index[body];
-    const prev = t.kind === p.kind ? t.stage : -1, name = old ? body : `tree-${p.kind}-${stage}`, swayName = `tree-${p.kind}-${stage + 1}`;
-    if (t.kind === p.kind && t.age != null && age > t.age) puff('fx-sparkle', plotX(i) + 16, TREE_Y + 50); // 나무가 한 단계 나이 들었다
-    Object.assign(t, {kind: p.kind, stage, age});
+  function paintTree(t, p, i) { // 칸 하나의 나무 그림(단계·종류가 바뀔 때만)
+    const stage = Math.min(7, Math.max(0, p.stage));
+    if (t.stage === stage && t.kind === p.kind) return;
+    const prev = t.kind === p.kind ? t.stage : -1, name = `tree-${p.kind}-${stage}`, swayName = `tree-${p.kind}-${stage + 1}`;
+    Object.assign(t, {kind: p.kind, stage});
     const [w, h] = index[name] || [124, 110];
     Object.assign(t.el.style, {width: w + 'px', height: h + 'px', marginLeft: -w / 2 + 'px'});
-    art(name).then(u => { if (t.stage === stage && t.age === age) t.a.style.backgroundImage = `url("${u}")`; });
-    const foot = AGE_FOOT[age] && index[AGE_FOOT[age]] ? AGE_FOOT[age] : null;
-    if (t.f) { t.f.remove(); t.f = null; }
-    if (foot) { const f = t.f = el('div', 'tl'), [fw, fh] = index[foot]; Object.assign(f.style, {inset: 'auto', left: `calc(50% - ${fw / 2}px)`, bottom: '0', width: fw + 'px', height: fh + 'px'}); t.el.append(f); art(foot).then(u => { f.style.backgroundImage = `url("${u}")`; }); }
+    art(name).then(u => { if (t.stage === stage) t.a.style.backgroundImage = `url("${u}")`; });
     for (const x of [t.a, t.b]) x.getAnimations().forEach(a => a.cancel());
-    t.swayable = !old && (stage === 3 || stage === 6) && !!index[swayName];
+    t.swayable = (stage === 3 || stage === 6) && !!index[swayName];
     if (t.swayable) { // 다 큰 나무는 가끔 바람에 흔들린다
       art(swayName).then(u => { if (t.stage === stage) t.b.style.backgroundImage = `url("${u}")`; });
       if (!calm) {
@@ -2051,12 +1758,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   function syncCrate() { // 창고 그림(채운 정도)과 가득 찼을 때의 반짝임. tick 이 매초 부른다
     const s = state(); if (!crateEl || !s) return;
     const m = override ? {crate: override.crate} : moment(), ratio = m.crate / Math.max(1, s.crate.capacity), i = m.crate === 0 ? 0 : ratio < .7 ? 1 : 2;
-    const tier = crateTier(s), nm = tier > 0 && index[`crate-t${tier}-${i}`] ? `crate-t${tier}-${i}` : 'crate-' + i, decos = tier === 5 ? Math.min(8, Math.max(0, s.crate.level - 10)) : 0;
-    if (nm + decos !== crateIdx) { // 2.4.0 창고 단계(맥 syncCrate): 단계 5 는 레벨 11~18 마다 장식 하나
-      if (crateIdx !== -1 && tier > (crateEl.tier ?? tier)) puff('fx-sparkle', CRATE_X + pan.scrollLeft, (index[nm] || [0, 50])[1]); // 한 단계 커진 순간(창고는 화면에 붙어 있다)
-      crateIdx = nm + decos; crateEl.tier = tier; show(crateEl, nm); crateEl.replaceChildren();
-      for (const [id, x, y, w, z] of CRATE_DECOS.slice(0, decos)) if (index['crate-deco-' + id]) { const e = sp(z, x + w / 2, y, '', crateEl); show(e, 'crate-deco-' + id); }
-    }
+    if (i !== crateIdx) { crateIdx = i; show(crateEl, 'crate-' + i); }
     const full = m.crate >= s.crate.capacity, n = frames('fx-sparkle');
     if (full && !sparkle && n && !calm) { // 반짝 4프레임 + 쉬는 4프레임을 되풀이
       sparkle = sp(16, CRATE_X + 16, 46, '', yard);
@@ -2122,8 +1824,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     const w = [...crew.values(), ...(mgr ? [mgr] : [])].filter(w => hit(w.body)).sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0];
     if (w) { e.ldHit = true; return poke(w); }
     const d = [...dogs].reverse().find(d => hit(d.body));
-    if (d) { e.ldHit = true; d.pet(); emote('heart', d); chat('orchard', 'dog', d.body, {click: true, sound: true}); return; }
-    if (farm.on && farm.tap(e.clientX, e.clientY)) e.ldHit = true; // 2.4.0 텃밭·목장·바닷가 일꾼·동물
+    if (d) { e.ldHit = true; d.pet(); emote('heart', d); }
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') for (const w of crew.values()) if (w.standing()) w.interrupt([]); });
 
@@ -2357,25 +2058,20 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   function renderFarm() {
     const s = state(); if (!s) return;
     const L = landObj(s), q = v14();
-    const ov = v20() ? stripOf(s, 'orchard') : null; // 2.4.0 과수원 포크레인(레몬 코인)
-    keep('farm', [L, q && s.weeds, q && s.seedling, s.coins, s.trees, ov && [ov.vehicle, ov.vehicleCost, ov.vehicleNeed], en], () => {
+    keep('farm', [L, q && s.weeds, q && s.seedling, s.coins, s.trees, en], () => {
       const out = [];
       if (s.land && typeof s.land === 'object' && !(L.clearing > 0)) { // 1.14 앱: 개간 시작(개간 중이면 위의 '개간 중' 줄). cost 가 없으면 아직 못 넓힌다
+        const why = el('span', 'why'), b = buy('', 'y', bb => send({action: 'clear'}, bb));
+        setBuy(b, why, T.clearBtn(dur(L.seconds || 0)), L.cost ?? null, T.landMax);
         const nf = L.nextFind && typeof L.nextFind === 'object' ? L.nextFind.plots : L.nextFind;
-        if (ov?.vehicleNeed) out.push(panel(el('b', 'px', T.landH), el('p', 'note num', T.landNow(L.plots, nf)), gateRow('orchard', ov.vehicleNeed))); // 2.4.0 포크레인 관문
-        else {
-          const why = el('span', 'why'), b = buy('', 'y', bb => send({action: 'clear'}, bb));
-          setBuy(b, why, T.clearBtn(dur(L.seconds || 0)), L.cost ?? null, T.landMax);
-          out.push(panel(el('b', 'px', T.landH), el('p', 'note num', T.landNow(L.plots, nf)), b, why));
-          b.style.width = '100%'; b.style.marginTop = '6px';
-        }
+        out.push(panel(el('b', 'px', T.landH), el('p', 'note num', T.landNow(L.plots, nf)), b, why));
+        b.style.width = '100%'; b.style.marginTop = '6px';
       }
       if (q && s.weeds > 0) out.push(panel(el('p', '', T.weedsNote), row(act(T.careBtn, {action: 'care'}, {cls: 'y'}))));
       if (q && s.seedling) {
         const full = s.trees >= landOf(s);
         out.push(panel(el('p', '', T.seedHave(kindName(s.seedling))), row(act(T.seedBtn, b => full && s.plots ? pickPlot(s.seedling, 'seedling') : send({action: 'seedling'}, b), {cls: 'y'}))));
       }
-      if (ov && ov.vehicle != null) out.push(vehicleCard(ov, (label, cost, cmd) => { const b = buy('', 'y', bb => send(cmd, bb)); setBuy(b, null, label, cost, T.maxed); b.style.width = '100%'; return b; })); // 땅 넓히기 아래
       return out;
     });
   }
@@ -2384,7 +2080,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   function renderDeco() {
     const s = state(); $('deco-sec').hidden = !(s && v14()); if ($('deco-sec').hidden) return;
     const c = s.collections;
-    keep('deco', [s.theme, s.decor, s.decorLock, (c.secrets || []).length, en, Farm.xmasSeason() && Farm.xmasOn(), Farm.Chatter.on()], () => {
+    keep('deco', [s.theme, s.decor, s.decorLock, (c.secrets || []).length, en, Farm.xmasSeason() && Farm.xmasOn()], () => {
       const themes = ['sunny', 'blossom', 'sunset', 'moon'];
       if ((c.secrets || []).length >= 20 || s.theme === 'garden') themes.push('garden'); // 비밀 20개를 다 찾으면
       const seg = el('div', 'seg'); seg.append(...themes.map(t => toggle(T.themes[t], (s.theme || 'sunny') === t, {action: 'theme', theme: t})));
@@ -2410,9 +2106,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
         const g = pickSeg([[true, T.xmasOn], [false, T.xmasOff]], Farm.xmasOn(), v => { try { localStorage.setItem('xmas', v ? '1' : '0'); } catch (e) {} renderDeco(); if (index) renderScene(); });
         g.ariaLabel = T.xmas; out.splice(1, 0, panel(el('b', 'px', T.xmas), g, el('p', 'note', T.xmasNote)));
       }
-      // 2.4.0 띠 말풍선 켜기(이 기기 localStorage chatter, 기본 켬. 맥 설정 chatterOn 과 따로)
-      const cg = pickSeg([[true, T.xmasOn], [false, T.xmasOff]], Farm.Chatter.on(), v => { try { localStorage.setItem('chatter', v ? '1' : '0'); } catch (e) {} if (!v) { for (const e of chatEls) e.remove(); chatEls = []; } renderDeco(); });
-      cg.ariaLabel = T.e24.chatter; out.push(panel(el('b', 'px', T.e24.chatter), cg, el('p', 'note', T.e24.chatterNote)));
       return out;
     });
   }
@@ -2609,45 +2302,10 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   const farmName = seed => { const a = Math.abs(seed); return T.farm(T.adjs[a % 12], T.kinds[ORDER[Math.floor(a / 12) % ORDER.length]]); };
   const nameOf = f => f.name || (f.seed != null ? farmName(f.seed) : '?');
   const agoH = sec => T.ago(Math.max(0, sec || 0));
-  // 2.4.0 이웃 엽서(4-5·4-6, FarmLook 새 키): 결 바닥 · 창고 단계 건물 · 오래된 나무 · 결 소품 · 땅 발견물 · 흔적 · 포크레인 · 나이테 깃발 · 넓힌 칸.
-  // 옛 앱 look(키 없음)은 들판 바닥·상자·나무만. 그림은 띠 크기(1pt = 2px)로 놓고 통째로 줄인다
-  const GRAIN_PROP = {field: 'grain-field-pinwheel-0', forest: 'grain-forest-stonelamp-0', garden: 'grain-garden-arch-0', artisan: 'grain-artisan-jar-0'};
-  /** 흔적 id·단계(1~3) → 그림(맥 StripText.detailSprite, 그 밖은 화분 봄·여름·가을) */
-  const detailSprite = Farm.detailSprite; // 2.4.0 흔적 그림(띠·엽서 같은 표, visit 단골 꽃길 포함)
-  const HUES = [52, 192, 8, 135, 28, 218, 95, 165]; // 맥 Rings.hues
-  function lookCard(look) {
-    const L = look || {}, box = el('div', 'look'), w = el('div', 'lw'); box.append(w);
-    const g = GRAIN_PROP[L.grain] ? L.grain : 'field', put = (name, x, y = 0, cls = '') => {
-      if (!index?.[name]) return null; const e = el('img', 'lp ' + cls); e.src = `${S}${name}.png${V}`; e.alt = ''; e.style.left = x + 'px'; e.style.bottom = 28 + y + 'px'; w.append(e); return e; };
-    w.style.backgroundImage = index?.[`grain-${g}-ground-0`] ? `url("${S}grain-${g}-ground-0.png${V}")` : '';
-    put(L.crateTier > 0 ? `crate-t${Math.min(8, L.crateTier)}-0` : 'crate-0', 4);
-    let x = 118; // 엽서 폭(약 700pt 상당)에 나무 넷 · 발견물 · 흔적 · 깃발
-    (L.trees || []).slice(0, 4).forEach(([k, st], i) => {
-      const a = st >= 3 ? Math.min(5, (L.ages || [])[i] || 0) : 0, body = a >= 3 ? `tree-age-${AGE_BODY[a - 3]}-${WARM.has(k) ? 1 : 0}` : null;
-      const name = body && index?.[body] ? body : `tree-${k}-${Math.min(7, st)}`;
-      put(name, x - (index?.[name]?.[0] || 120) / 2 + 50, 0); if (AGE_FOOT[a]) put(AGE_FOOT[a], x + 36);
-      if (i === 1) put(GRAIN_PROP[g], x + 92, 0, 'z');
-      x += 100;
-    });
-    (L.finds || []).slice(0, 1).forEach(id => put(`${id}-0`, x + 4));
-    (L.details || []).slice(0, 2).forEach((d, i) => { const m = /^(\w+)-(\d)$/.exec(d); if (m) put(detailSprite(m[1], +m[2]), x + 140 + i * 52, 0, 'z'); });
-    const vn = `vehicle-orchard-${Math.min(4, L.vehicle || 0)}-move`;
-    if (L.vehicle > 0 && index?.[vn]) { const v = put(vn, 40, -2, 'z veh'); v.style.width = index[vn][0] + 'px'; v.style.height = index[vn][1] + 'px'; } // 시트 첫 프레임만
-    if (Array.isArray(L.flag) && L.flag[0] > 0) { // 맥 RingsFlag: 깃대 + 물들인 천(4, 20) + 별(7 + 6·(i % 3), 13 − 6·⌊i / 3⌋), pt → 2px
-      const f = el('div', 'lflag'), [stars, color, shape] = L.flag, at = (e, x, y) => { if (e) { e.style.left = x * 2 + 'px'; e.style.bottom = y * 2 + 'px'; f.append(e); } return e; };
-      const cl = at(put(`flag-cloth-${Math.min(5, Math.max(0, shape || 0))}-0`, 0), 4, 20);
-      if (cl) cl.style.filter = `hue-rotate(${(HUES[color] ?? 52) - 52}deg) saturate(.85)`; // ponytail: 맥은 노랑 칸만 물들인다, 여기선 천 전체를 돌린다
-      at(put('flag-pole-0', 0), 0, 0);
-      for (let i = 0; i < Math.min(5, stars); i++) at(put('flag-star-0', 0), 7 + i % 3 * 6, 13 - Math.floor(i / 3) * 6);
-      w.append(f);
-    }
-    if (L.wide > 0) box.append(el('span', 'lwide num', T.e24.wideN(fmt(L.wide))));
-    return box;
-  }
   function nbCard(n, s) {
     const tags = [n.junior && T.junior, n.senior && T.senior, n.teacher && T.teacher(n.teacher)].filter(Boolean);
     const head = el('b', 'px', nameOf(n)); for (const t of tags) head.append(el('span', 'tag', t));
-    const mini = lookCard(n.look);
+    const mini = el('div', 'mini'); for (const [k, st] of (n.look?.trees || []).slice(0, 6)) mini.append(pic(`${S}tree-${k}-${Math.min(7, st)}.png`));
     const am = amNow(), done = [n.helpedAm ?? (am && n.helped), !am && n.helped];
     const p = panel(head, mini, el('p', 'note num', `${T.seen(agoH(n.seen))} · ${T.helpDay(...done)}`));
     if (n.weeds > 0) p.append(el('p', 'note', T.nbWeeds));
@@ -2696,7 +2354,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
       ...found.farms.map(f => {
         const h = el('b', 'px', nameOf(f)), tag = sort === 'mentor' ? (f.junior ? T.junior : T.senior) : f.junior && T.newFarm; // 1.15 선배·후배: junior 가 거짓이면 내 선배
         if (tag) h.append(el('span', 'tag', tag));
-        const mini = lookCard(f.look);
+        const mini = el('div', 'mini'); for (const [k, st] of (f.look?.trees || []).slice(0, 6)) mini.append(pic(`${S}tree-${k}-${Math.min(7, st)}.png`));
         const asked = out.includes(f.id), d = el('div', 'prop');
         d.append(h, mini, el('span', 'note num', T.farmLine(f.level, f.neighbors, T.seen(agoH(f.seen)))),
           row(act(asked ? T.requested : T.request, {action: 'nb_request', target: f.id, stamp}, {cls: 'y', off: asked || nbs.length >= 10}),
@@ -2861,26 +2519,11 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     return out;
   }
 
-  /** 2.4.0 과수원 결 한 줄 + '우리 과수원 흔적'(맥 기록 GrainLine·TracesSection): 9개, 단계 점 셋, 못 얻은 건 실루엣 + 생기는 법 */
-  const GRAIN_PIC = {field: 'pinwheel', forest: 'mushrooms', garden: 'flowerbed', artisan: 'jar'};
-  function traces(s) {
-    if (!Array.isArray(s.details)) return []; // 2.4.0 전 앱
-    const E = T.e24, L = s.details, out = [];
-    if (E.grains[s.grain]) out.push(panel(irow(pic(`${S}grain-${s.grain}-${GRAIN_PIC[s.grain]}-0.png${V}`, 'ico'), el('b', 'px', E.grain(E.grains[s.grain])))));
-    const rows = L.map(d => {
-      const t = el('b', '', d.stage > 0 ? E.dname[d.id] || d.id : E.dNone), dots = el('span', 'dots');
-      for (let i = 0; i < 3; i++) dots.append(el('i', i < d.stage ? 'on' : '')); dots.ariaLabel = `${d.stage} / 3`; t.append(dots);
-      const need = d.next != null && E.dneed[d.id] ? `${d.stage > 0 ? E.dNext : E.dHow} · ${E.dneed[d.id](short(d.next))}` : E.dDone;
-      const r = irow(pic(`${S}${Farm.detailSprite(d.id, d.stage)}.png${V}`, 'ico' + (d.stage > 0 ? '' : ' sil')), t, need); r.classList.add('goal'); return r;
-    });
-    out.push(el('h2', 'sec px num', E.tracesH(L.filter(d => d.stage > 0).length, L.length)), panel(el('p', 'note', E.tracesNote), ...rows));
-    return out;
-  }
   function renderCol() {
     const s = state(), c = s && v14() && s.collections;
     $('col-old').hidden = !s || !!c; $('col-old').textContent = T.update14;
     if (!c) { $('col').replaceChildren(); return; }
-    keep('col', [c, s.details, s.grain, en], () => {
+    keep('col', [c, en], () => {
       const kinds = ORDER, dex = c.dex || {}, have = kinds.filter(k => k in dex).length; // 심어 본 종류(딴 개수 0 이어도)
       const grid = el('div', 'dex');
       for (const k of kinds) { const on = k in dex, d = el('div', on ? '' : 'off'); d.append(pic(`${S}tree-${k}-6.png`), el('span', '', on ? kindName(k) : '?')); if (on) d.title = `${kindName(k)} ${fmt(dex[k])}`; grid.append(d); }
@@ -2893,7 +2536,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
       }));
       const book = (title, list) => { const ic = el('div', 'icons'); for (const k of kinds) { const i = pic(`${S}fruit-${k}.png`, list.includes(k) ? '' : 'off'); i.title = list.includes(k) ? kindName(k) : '?'; ic.append(i); } return panel(el('b', 'px', title), ic); };
       const sc = (c.scrump || []).filter(k => kinds.includes(k)), gf = (c.gifted || []).filter(k => kinds.includes(k));
-      return [panel(el('b', 'px', T.dexH(have, kinds.length)), grid), gp, ...traces(s), ...collected(c), !(local() && s.secretList) && panel(el('b', 'px num', T.secretsH((c.secrets || []).length, 20))),
+      return [panel(el('b', 'px', T.dexH(have, kinds.length)), grid), gp, ...collected(c), !(local() && s.secretList) && panel(el('b', 'px num', T.secretsH((c.secrets || []).length, 20))),
         book(T.scrumpH(sc.length, kinds.length), sc), book(T.giftedH(gf.length, kinds.length), gf), ...groups(c)];
     });
   }
@@ -3070,7 +2713,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     if (!shop || s.career?.main) p.append(line('coop-coin', T.wallet(fmt(w)))); // 맥 일터 머리처럼 조합 코인
     if (st.disaster) p.append(line(`farm-fx-${FX[st.disaster] || 'forecast'}-0`, T.w.nowHit(T.disasters[st.disaster] || st.disaster), 'why'));
     if (st.keep > 0) p.append(el('p', 'note num', T.keepN(fmt(st.keep))));
-    if (st.rings > 0) p.append(el('p', 'note num', T.e24.rings(st.rings))); // 2.4.0 띠 나이테
     if (Array.isArray(P)) { const pl = el('p', 'note num', T.priceLine(...P.map(x => Math.round(x * 100)))); pl.append(qbtn('disaster.price', T.priceLine(...P.map(x => Math.round(x * 100))))); p.append(pl); }
     // 맥 일터 머리의 '모두 팔기 ◎값'(value = 지금 공판장에 다 팔면, 남길 재료 빼고). 화면의 주 버튼
     const sellBtn = st.value != null ? act(T.w.sellFor(short(st.value)), {action: 'farm_sell', strip: k}, {off: !(st.value > 0)}) : act(T.sell, {action: 'farm_sell', strip: k}, {off: !(st.crate > 0)});
@@ -3091,7 +2733,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
       const can = n => !n.look?.career || (n.look.career.main === k && n.look.career.stage >= 4), nbs = (s.neighbors || []).filter(can);
       p.append(row(act(T.share[k], () => choose(T.shareWho, nbs.map(n => ({label: nameOf(n), value: n.id})), target => send({action: 'farm_share', strip: k, target})), {cls: 'y', off: !nbs.length || !(st.keep > 0)}))); // 보관함이 비면 보낼 것이 없다
     }
-    const out = [p, nextCard(st)].filter(Boolean), field = [], more = local() && s.farmMore?.[k];
+    const out = [p], field = [], more = local() && s.farmMore?.[k];
     if (!st.plots) { const old = () => shop ? [] : [panel(el('p', 'note', T.update233))]; return {today: out, field: old(), crew: old()}; } // 2.3.2 이하 앱
     const tips = tipsOf(s).filter(t => (!t.strip || t.strip === k) && (t.kind !== 'buy' || (st.suggest && !shop)));
     if (st.suggest) { // 맥 FarmSuggestion
@@ -3109,7 +2751,6 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
         item => send({action: 'farm_buy', strip: k, what: 'plant', plot: i, item}));
       plots.append(irow(x.c ? itemPic(x.c) : null, name, slotText(x), act(x.c ? T.w.swap : T.w.put, go, {cls: 'y', off: !opts.length || !!x.order})));
     });
-    if (k === 'sea' && st.plots.some(x => x.c === 'giftSet')) plots.append(el('p', 'note', T.e24.hint.giftset)); // 2.4.0 바닷가 세트: 인삼 대신 진주
     field.push(plots);
     const lk = st.unlocks || [], now = lk.filter(u => u.stage <= st.stage), next = lk.find(u => u.stage > st.stage);
     if (lk.length) field.push(panel(head(T.w.unlockH), ...now.map(u => irow(itemPic(u.item), cropName(u.item), u.need && T.w.need(cropName(u.need.item), u.need.n, u.need.have),
@@ -3127,104 +2768,12 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     const sec = el('h2', 'sec px', shop ? T.w.shopCrew : T.w.crew); sec.append(qbtn(shop ? 'work.workshop' : 'work.crew', sec.textContent));
     const crew = [sec, ...(st.workers || []).map(h => {
       const c = el('div', 'panel card'), who = el('div', 'who'), info = el('div'), acts = el('div', 'acts');
-      const gt = shop ? 0 : GEAR_AT.filter(n => (h.level || 0) >= n).length, gn = gt < 4 && !shop ? GEAR_AT[gt] : null; // 2.4.0 장비 단계(레벨 5·10·15·20)
-      who.append(gt && index?.[`worker-${k}-gear${gt}`] ? gearSpr(k, gt) : crewSpr(h.role, shop ? 'workshop' : k)); if (!h.level) who.style.opacity = .35;
-      info.append(el('b', 'px', roleName(h.role, k)), el('div', 'sub num', h.level ? T.level(h.level, FARM_MAX) : T.w.noneYet), el('div', 'sub', T.w.job(k, h.role)),
-        !shop && el('div', 'sub num', [gt && T.e24.gear[k][gt - 1], gn && T.e24.gearAt(gn, T.e24.gear[k][gt])].filter(Boolean).join(' · ')));
+      who.append(crewSpr(h.role, shop ? 'workshop' : k)); if (!h.level) who.style.opacity = .35;
+      info.append(el('b', 'px', roleName(h.role, k)), el('div', 'sub num', h.level ? T.level(h.level, FARM_MAX) : T.w.noneYet), el('div', 'sub', T.w.job(k, h.role)));
       acts.append(wbtn(h.cost == null && h.level >= FARM_MAX ? T.maxed : h.level ? T.w.levelUp : T.hireBtn, h.cost ?? null, {action: 'farm_buy', strip: k, what: 'worker', role: h.role}, {cls: ''}));
       c.append(who, info, acts); return c;
     })];
-    return shop ? {today: [...out, ...field, crate], crew} : {today: out, field, crew: [...crew, hatCard(s, st), vehicleCard(st, wbtn), crate, wideCard(st)].filter(Boolean)};
-  }
-  // ── 2.4.0 띠 넓히기·다음 목표·전용 장비(docs/research/career-endless-2.4.0.md 확정·보충). 숫자 표는 farm.js(맥 Balance 와 같은 표) ──
-  const GEAR_AT = [5, 10, 15, 20], WIDE_LEVEL = 16; // ponytail: 맥 Balance.Farm.gearLevels·wideLevel(상태에 없음), 바뀌면 같이
-  /** 칸 넓히기(창고 줄 아래): 값이 오면 산다, 아니면 몇 레벨부터인지. 다음 발견물까지 남은 칸 */
-  function wideCard(st) {
-    if (!(st.kind in Farm.FINDS) || st.wide == null) return null; // 2.4.0 전 앱
-    const w = st.wide || 0, nf = Farm.FIND_AT.find(n => w < n), p = panel(head(st.wideCost != null || w ? `${T.e24.wide} · ${T.e24.wideN(w)}` : T.e24.wide));
-    if (st.vehicleNeed) p.append(gateRow(st.kind, st.vehicleNeed)); // 2.4.0 장비 관문
-    else if (st.wideCost != null) p.append(el('p', 'note', T.e24.wideNote), row(wbtn(T.e24.wide, st.wideCost, {action: 'farm_buy', strip: st.kind, what: 'wide'})));
-    else p.append(el('p', 'note num', T.e24.wideAt(WIDE_LEVEL)));
-    if (nf) p.append(el('p', 'note num', T.e24.findIn(nf - w)));
-    return p;
-  }
-  /** 다음에 열리는 것: 실루엣 · 이름 · 진행 막대(상태 next = 맥 Orchard.nextGoals) */
-  function nextCard(st) {
-    const gs = (Array.isArray(st.next) ? st.next : []).filter(g => g && g.at > 0 && T.e24.goal[g.kind]).slice(0, 3); if (!gs.length) return null;
-    const k = st.kind, p = panel(head(T.e24.nextH));
-    for (const g of gs) {
-      if (g.kind === 'vehicle') { p.append(vehicleGoal(k, g)); continue; } // 2.4.0 관문이 맨 앞
-      const src = g.kind === 'find' ? `farm-${k}-find-${g.id}-0` : g.kind === 'treasure' ? `farm-${k}-treasure-${g.id}-0` : g.kind === 'building' ? `farm-${k}-building-${g.id}-0` : `prop-${g.id}-0`;
-      const img = index?.[src] ? pic(`${S}${src}.png${V}`, 'ico sil') : null, bar = el('div', 'bar'), fill = el('i');
-      fill.style.width = `${Math.min(100, 100 * (g.now || 0) / g.at)}%`; bar.append(fill); bar.ariaHidden = 'true';
-      const t = el('div'); t.append(el('b', '', T.e24.goal[g.kind]), el('span', 'note num', (T.e24.by[g.by] || T.e24.by.wide)(fmt(g.now || 0), fmt(g.at), T.e24.v[k])), bar);
-      const r = el('div', 'irow goal'); r.append(...[img, t].filter(Boolean)); p.append(r);
-    }
-    return p;
-  }
-  /** 2.4.0 직군 일꾼 모자(맥 꾸미기 모자 칩, CareerLooks.hats 순서): 쓴 것 테두리, 못 연 것은 실루엣 + 자물쇠와 얻는 법. 폰은 보기만(바꾸는 명령 없음) */
-  const HAT_IDS = ['none', 'straw', 'ribbon', 'flower', 'bandana', 'beanie', 'captain', 'gold'];
-  const HAT_PIC = {straw: 'hat-straw', ribbon: 'detail-ribbon1-0', flower: 'hat-flower', bandana: 'hat-bandana', beanie: 'hat-beanie', captain: 'hat-captain', gold: 'hat-gold'};
-  function hatCard(s, st) {
-    if (!(st.kind in Farm.FINDS) || st.vehicle == null) return null; // 2.4.0 전 앱
-    const E = T.e24, k = st.kind, open = new Set(['none', ...(st.hats || [])]), worn = open.has(st.look?.hat) ? st.look.hat : 'none';
-    const need = h => { const n = E.hatNeed[h]; return h === 'ribbon' ? n((s.achievements || []).find(a => a.id === `${k}-wide-5`)?.title || '') : h === 'bandana' ? n(E.vTier[k][1]) : h === 'captain' ? n(E.vTier[k][3]) : n; };
-    const g = el('div', 'hats');
-    for (const h of HAT_IDS) {
-      const c = el('span', h === worn ? 'on' : '', HAT_PIC[h] ? '' : '↺');
-      if (HAT_PIC[h]) c.append(pic(`${S}${HAT_PIC[h]}.png${V}`, open.has(h) ? '' : 'sil'));
-      if (!open.has(h)) c.append(el('span', 'lk', '🔒'));
-      c.title = c.ariaLabel = open.has(h) ? E.hats[h] : `${E.hats[h]} · ${need(h)}`; c.setAttribute('role', 'img'); g.append(c);
-    }
-    const locked = HAT_IDS.filter(h => !open.has(h));
-    return panel(head(`${E.hatH} · ${E.hats[worn]}`), g, locked.length && (() => { const n = el('p', 'note', locked.map(h => `${E.hats[h]} · ${need(h)}`).join('\n')); n.style.whiteSpace = 'pre-line'; return n; })()); // 잠긴 모자마다 한 줄
-  }
-  /** 전용 장비(일꾼 아래): 그림 · 이름 · 지금/다음 효과 · 들이기/올리기. buyBtn(label, cost, cmd) 는 직군 띠 wbtn, 과수원은 레몬 코인 단추 */
-  function vehicleCard(st, buyBtn) {
-    if (st.vehicle == null) return null; // 2.4.0 전 앱
-    const k = st.kind, lv = st.vehicle || 0, t = Farm.vehicleTier(lv), src = `vehicle-${k}-${Math.max(1, t)}-move`;
-    const img = index?.[src] ? el('div', 'vpic' + (lv ? '' : ' sil')) : null; // 아직 없으면 실루엣
-    if (img) ready.then(() => show(img, src, {center: false, lit: true}));
-    const p = panel(head(T.e24.vH), irow(img, `${T.e24.v[k]}${lv ? ' · ' + T.e24.vLv(lv) : ''}`, `${T.e24.vDo[k]}${lv ? ' · ' + T.e24.vNow(Math.min(10, lv), Math.min(10, lv + 1)) : ''}`));
-    p.append(row(buyBtn(lv ? T.e24.vUp : T.e24.vBuy, st.vehicleCost ?? null, {action: 'vehicle_buy', strip: k})));
-    p.id = 'veh-' + k;
-    return p;
-  }
-  /** 2.4.0 장비 관문(보충 4): 다음 칸에 있어야 하는 탈것 단계(상태 vehicleNeed). 없으면 그 띠 탈것 다음 단계 */
-  const needOf = k => { const st = stripOf(state(), k); return st?.vehicleNeed || Farm.vehicleTier(st?.vehicle || 0) + 1; };
-  const gateText = (k, n = needOf(k)) => T.e24.gate(T.e24.vTier[k]?.[n - 1] || T.e24.v[k], n);
-  const LOCK = '<svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="M3 0h4v1H3zM2 1h1v4H2zM7 1h1v4H7zM0 5h10v7H0zM4 7v3h2V7z"/></svg>';
-  /** 넓히기·개간 버튼 자리: 필요한 탈것 실루엣 · 자물쇠 + 문장 · [장비 보기] */
-  function gateRow(k, n) {
-    const src = `vehicle-${k}-${Math.min(4, n)}-move`, img = index?.[src] ? el('div', 'vpic sil') : null;
-    if (img) ready.then(() => show(img, src, {center: false}));
-    const t = el('b', 'gtxt'), lk = el('span', 'lk'); lk.innerHTML = LOCK; t.append(lk, gateText(k, n));
-    const r = el('div', 'gate'); r.append(irow(img, t), row(act(T.e24.vGo, () => goVehicle(k), {need: () => true}))); // 버튼은 다른 카드처럼 아래 한 줄(일·중 문장이 길다)
-    return r;
-  }
-  /** '다음에 열리는 것' 맨 앞 관문: 누르면 그 띠 탈것으로 */
-  function vehicleGoal(k, g) {
-    const src = `vehicle-${k}-${Math.min(4, g.at)}-move`, img = index?.[src] ? el('div', 'vpic sil') : null;
-    if (img) ready.then(() => show(img, src, {center: false}));
-    const bar = el('div', 'bar'), fill = el('i'); fill.style.width = `${Math.min(100, 100 * (g.now || 0) / g.at)}%`; bar.append(fill); bar.ariaHidden = 'true';
-    const t = el('div'); t.append(el('b', '', T.e24.goal.vehicle), el('span', 'note num', T.e24.by.tier(g.now || 0, g.at, T.e24.v[k])), bar);
-    const r = el('button', 'irow goal gogoal'); r.type = 'button'; r.append(...[img, t].filter(Boolean)); r.onclick = () => goVehicle(k); r.ariaLabel = `${T.e24.goal.vehicle} · ${gateText(k, g.at)} · ${T.e24.vGo}`;
-    return r;
-  }
-  /** 그 띠 탈것 칸으로(과수원은 땅 넓히기 아래 장비 카드, 직군 띠는 일꾼 칸): 닿으면 카드가 한 번 반짝 */
-  function goVehicle(k) {
-    pick = wantPick = k; try { localStorage.setItem('ld-pick', k); } catch (e) {}
-    showTab(k !== 'orchard' ? 'crew' : APP ? 'field' : 'today'); renderWork(); renderScene();
-    later(0.05, () => { const v = $('veh-' + k); if (!v) return;
-      v.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
-      if (!calm) v.animate([{boxShadow: '0 0 0 0 transparent'}, {boxShadow: '0 0 0 3px var(--gate-ring, #E9B949)'}, {boxShadow: '0 0 0 0 transparent'}], {duration: 900, delay: 350, easing: 'ease-out'}); });
-  }
-  const gearSprs = new Map();
-  function gearSpr(k, t) { // 도구 일꾼(그 띠 장비 단계, 2프레임 일하기)
-    const key = k + t; if (gearSprs.has(key)) return gearSprs.get(key);
-    const e = el('div', 'spr'); gearSprs.set(key, e);
-    ready.then(() => show(e, `worker-${k}-gear${t}`, {clip: Motion.even(2, 0.45), lit: true, center: false}));
-    return e;
+    return shop ? {today: [...out, ...field, crate], crew} : {today: out, field, crew: [...crew, crate]};
   }
   // 직군 일꾼 그림: 작업복 대기(w-<역할>-<직군>-idle), 없으면 기본 그림 + 띠 작업복 색(farm.js OUTFIT). 띠 카드는 자주 다시 만들어져 그림 요소는 이어 쓴다(움직임이 끊기지 않게)
   const crewSprs = new Map(), OUTFIT = {field: 112, ranch: 38, sea: 50};
@@ -3987,7 +3536,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
     // 실패는 Mac 이 쓴 문장(message, Mac 언어)을 그대로. 옛 앱은 reason 만 보낸다
     // 서버 대리 결과의 message 는 한국어뿐이라 영어 화면은 code 로 고른다
     const W = p.action === 'farm_share' ? {...T.why, taken_week: T.shareWeek} : /^lab_/.test(p.action) ? {...T.why, ...T.labWhy} : T.why; // 2.0 보내기의 taken_week 는 보낸 사람 쪽 주 1번, 2.3 품종은 같은 code 가 뜻이 달라 따로
-    const own = r.reason === 'vehicle' ? gateText(p.action === 'clear' ? 'orchard' : p.strip || 'orchard') : (en && W[r.code]) || (late && r.reason === 'poor' ? T.poorThen : W[r.code] || W[r.reason] || (typeof T[r.reason] === 'string' && T[r.reason]));
+    const own = (en && W[r.code]) || (late && r.reason === 'poor' ? T.poorThen : W[r.code] || W[r.reason] || (typeof T[r.reason] === 'string' && T[r.reason]));
     const msg = r.ok ? (p.action === 'nb_request' && r.added ? T.done.nb_accept : doneText(p, r)) : (en && /[가-힣]/.test(r.message || '') ? own : r.message || own) || T.unavailable;
     if (msg) toast(late ? T.late(msg) : msg);
   }
@@ -4342,7 +3891,7 @@ const V = '?v=2035'; // 그림·문구 표를 다시 만들면 올린다(브라�
   if (APP) syncCmd('sync_status');
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
   addEventListener('online', refresh);
-  setInterval(() => { if (document.visibilityState === 'visible') { tick(); syncSky(); chatTick(); } }, 1000);
+  setInterval(() => { if (document.visibilityState === 'visible') { tick(); syncSky(); } }, 1000);
   refresh();
 });
 </script>

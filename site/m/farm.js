@@ -57,46 +57,8 @@
   const SEA_DOCK = 112; // 2.3.3 부두 가운데(폭 110pt, 사다리는 +34), 맥 FarmScene.seaDockX 와 같게
   const SEA_WALK_END = SEA_DOCK + 6; // 일꾼이 걸어 다니는 오른쪽 끝(부두 데크 위, 오두막 앞), 맥 seaWalkEnd
   const left = strip => strip === 'sea' ? SEA_LEFT : LEFT;
-  /** 장면 폭(pt): 왼쪽 마당 + 칸들 + 오른쪽 마당(맥 FarmScene.width) */
+  /** 장면 폭(pt): 왼쪽 마당 + 칸들 + 오른쪽 마당 */
   const width = s => left(s.strip) + Math.max(1, s.pens.length) * PEN_W + RIGHT;
-  // 2.4.0 띠 넓히기(docs/research/career-endless-2.4.0.md 확정·보충): 맥 Balance.Farm.findWides·treasureWides·finds·treasures·buildingTier, Balance.Vehicle.tier 와 같은 표(바꾸면 같이)
-  const FIND_AT = [1, 3, 6, 10, 15, 21, 28, 36], TREASURE_AT = [50, 75, 100, 150, 200];
-  /** 건물 단계 1~9 의 입구 자리(그림 px, 맥 FarmScene.buildingDoor) */
-  const DOOR = {field: [[26, 2], [33, 2], [43, 2], [50, 2], [50, 2], [49, 2], [52, 2], [43, 2], [46, 2]],
-    ranch: [[32, 2], [38, 2], [38, 2], [52, 2], [57, 2], [58, 2], [59, 2], [52, 2], [56, 2]], sea: [[19, 8], [24, 9], [28, 10], [41, 12], [45, 13], [44, 14], [45, 16], [49, 17], [51, 18]]};
-  const FINDS = {field: ['chili', 'pump', 'gourd', 'seedcart', 'pumpkin', 'bughotel', 'lookout', 'glasshouse'],
-    ranch: ['birdhouse', 'milkcart', 'swing', 'haywagon', 'ribbons', 'cellar', 'silo', 'farmhouse'],
-    sea: ['chime', 'sandcastle', 'hut', 'fishrack', 'clam', 'bell', 'pavilion', 'market']};
-  const TREASURES = {field: ['goldhoe', 'melonlamp', 'rainbowarch', 'pumpkincoach', 'stargarden'], ranch: ['goldbell', 'cloudsheep', 'carousel', 'balloon', 'cowfountain'],
-    sea: ['goldanchor', 'pearlthrone', 'lighthouse', 'galleon', 'coralcastle']};
-  const buildingTier = (level, wide) => level >= 18 ? 6 + [10, 36, 100].filter(n => wide >= n).length : Math.floor(Math.max(0, level) / 3);
-  const vehicleTier = level => [1, 5, 10, 20].filter(n => level >= n).length;
-  // 2.4.0 폰 동기화(보충 2): 꾸미기 건물 단계 고정(맥 Balance.Farm.shownBuildingTier), 장비 단계(Balance.gearTier), 결 소품·흔적 그림(맥 StripLooks·StripText), 모자(CareerLooks.hats)
-  const shownTier = (t, pin) => Math.min(t, Math.max(0, pin ?? t));
-  const gearTier = level => [5, 10, 15, 20].filter(n => level >= n).length;
-  const GRAIN_PROPS = {field: ['pinwheel', 'haystack', 'kite', 'milkcan'], forest: ['stonelamp', 'mushrooms', 'fern', 'stump'],
-    garden: ['flowerbed', 'arch', 'wateringcan', 'bunting'], artisan: ['jar', 'cratestack', 'toolrack', 'banner']};
-  const GRAIN_FENCE = {field: 'grain-field-fence-0', forest: 'grain-forest-wall-0', garden: 'grain-garden-picket-0', artisan: 'grain-artisan-trellis-0'};
-  const DETAIL_PIC = {stall: 'awning', mailbox: 'mailletters', laundry: 'artline', spyglass: 'telescope', signpost: 'signpost', wave: 'balloon', lantern: 'lanterns', visit: 'flowerborder'};
-  const detailSprite = (id, stage) => { const n = Math.min(3, Math.max(1, stage)); return DETAIL_PIC[id] ? `detail-${DETAIL_PIC[id]}-${n}` : `detail-pot${['spring', 'summer', 'autumn'][n - 1]}-0`; };
-  /** 직군 띠 꾸미기 소품 id → 그림(맥 StripLooks.decorSprite). details: 흔적 id → 단계 */
-  function decorSprite(id, details) {
-    if (id.startsWith('farm-')) return id + '-0';
-    if (id.startsWith('detail-')) { const st = details[id.slice(7)] || 0; return st > 0 ? detailSprite(id.slice(7), st) : null; }
-    const g = id.startsWith('grain-') && GRAIN_PROPS[id.split('-')[1]]; return g ? `grain-${id.split('-')[1]}-${g[0]}-0` : null;
-  }
-  const HATS = {straw: 'hat-straw', ribbon: 'detail-ribbon1-0', flower: 'hat-flower', bandana: 'hat-bandana', beanie: 'hat-beanie', captain: 'hat-captain', gold: 'hat-gold'};
-  /** 맥 HatFit: 꽃 모자는 밀짚모자 위에 화관(1pt 위), 두건은 매듭이 뒤통수로 가게 뒤집는다. 배율 = clamp(머리 폭 / 모자 불투명 폭, 1, 1.4) */
-  const HAT_UNDER = {flower: 'hat-straw'}, HAT_MIRROR = new Set(['bandana']);
-  const hatScale = (head, hatW) => Math.min(1.4, Math.max(1, head / Math.max(hatW, 1)));
-  /** 직군 작업복 옷 색(맥 StripText.tintHue, 0 = 원래 색)과 작업복 색 범위(FarmScene.outfitBand, 바닷가는 없음) */
-  const TINT_HUE = [null, 46, 120, 8, 30, 200, 52], OUTFIT_BAND = {field: [70, 150], ranch: [185, 245]};
-  /** 다음에 열릴 발견물·귀한 선물(그림 이름, 귀한 것인지). 넓힐 수 있는 띠(wideOpen, 맥 canWiden)만, 다 열었으면 null */
-  function cover(s) {
-    const w = s.wide || 0, k = s.strip; if (!FINDS[k] || !s.wideOpen) return null;
-    const f = FIND_AT.findIndex(n => w < n); if (f >= 0) return {name: `farm-${k}-find-${FINDS[k][f]}-0`, rare: false};
-    const t = TREASURE_AT.findIndex(n => w < n); return t >= 0 ? {name: `farm-${k}-treasure-${TREASURES[k][t]}-0`, rare: true} : null;
-  }
   const YIELD = {chicken: 'egg', duck: 'duckEgg', cow: 'milk', sheep: 'wool', pig: 'compost', bee: 'honey', goose: 'down'};
   const itemOf = k => k ? 'item-' + (YIELD[k] || k) : null;
   const blink = Array(22).fill(0).concat([1, 2, 1]), blink2 = Array(24).fill(0).concat([1, 1]);
@@ -146,51 +108,6 @@
   const xmasSeason = () => new Date().getMonth() === 11 || xmasForced() != null;
   const stamped = new Set(); // 도장을 찍어 보인 피해 카드(페이지를 연 동안 한 번만, 맥 FarmScene.stamped)
 
-  // ── 2.4.0 띠 말풍선(맥 Chatter.swift, 계획서 보충 3). 글은 chatter.json(맥 LemonDesk/Chatter.json 복사본, scripts/guide-export.py) ──
-  // 띠당 한 번에 하나(대화는 말 → reply 초 뒤 답), 누르기가 아니면 같은 띠에서 gap 초에 한 번 이하, 보는 사람이 있을 때만(폰: 화면이 보일 때),
-  // 같은 줄을 연달아 고르지 않는다. 켜기는 이 기기 설정(localStorage chatter, 기본 켬). now: 초(점검용으로 바꿔 넣는다)
-  const Chatter = {
-    gap: 8, reply: 0.6, shown: 2.6, passChance: 0.3, passGap: 20, saleChance: 0.5, stripPokeChance: 0.4, againWindow: 8,
-    table: null, lang: 'en', watching: () => true, now: () => Date.now() / 1000, random: Math.random,
-    on() { try { return localStorage.getItem('chatter') !== '0'; } catch (e) { return true; } },
-    busy: {}, lastAuto: {}, lastPass: {}, periodSeen: {}, lastPick: {}, pokes: new WeakMap(),
-    /** 그 상황(또는 동물 소리)의 한 줄: 페이지 언어 → en. 바로 전에 고른 줄은 뺀다 */
-    line(kind, sound = false) {
-      const rows = this.table && this.table[sound ? 'sounds' : 'lines'][kind]; if (!rows || !rows.length) return null;
-      const key = (sound ? 's:' : '') + kind, pool = rows.map((_, i) => i).filter(i => rows.length === 1 || i !== this.lastPick[key]);
-      const i = pool[Math.floor(this.random() * pool.length)]; this.lastPick[key] = i;
-      return rows[i][this.lang] ?? rows[i].en;
-    },
-    allow(strip, click = false) {
-      if (!this.on() || !this.table) return false;
-      if (click) return true;
-      const t = this.now();
-      return (this.busy[strip] || 0) < t && t - (this.lastAuto[strip] ?? -1e9) >= this.gap && this.watching();
-    },
-    mark(strip, lines = 1, click = false) { const t = this.now(); this.busy[strip] = t + this.shown + (lines > 1 ? this.reply : 0); if (!click) this.lastAuto[strip] = t; },
-    /** 스치기: 30%, 띠마다 20초에 한 번 */
-    passOK(strip) {
-      if (this.now() - (this.lastPass[strip] ?? -1e9) < this.passGap || this.random() >= this.passChance || !this.allow(strip)) return false;
-      this.lastPass[strip] = this.now(); return true;
-    },
-    /** 시간대 인사: morning 6~9시·evening 17~19시·night 22~4시, 띠마다 시간대당 하루 한 번(22시 뒤는 다음 날로 센다). 고른 상황 이름 */
-    period(strip, hour) {
-      const p = hour >= 6 && hour <= 9 ? 'morning' : hour >= 17 && hour <= 19 ? 'evening' : hour >= 22 || hour <= 4 ? 'night' : null; if (!p) return null;
-      const d = new Date((this.now() + (hour >= 22 ? 4 * 3600 : 0)) * 1000), stamp = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`, key = strip + '|' + p;
-      if (this.periodSeen[key] === stamp || !this.allow(strip)) return null;
-      this.periodSeen[key] = stamp; return p;
-    },
-    /** 일꾼 누르기: 8초 안 세 번째부터 pokeAgain, 아니면 띠 줄(pokeOrchard·pokeField·…) 40% · poke 60% */
-    pokeKind(who, strip) {
-      const t = this.now(), recent = (this.pokes.get(who) || []).filter(x => t - x < this.againWindow).concat(t); this.pokes.set(who, recent);
-      if (recent.length >= 3) return 'pokeAgain';
-      const own = 'poke' + strip[0].toUpperCase() + strip.slice(1);
-      return this.table && this.table.lines[own] && this.random() < this.stripPokeChance ? own : 'poke';
-    },
-    /** 그림 이름 → 누르면 내는 소리(맥 FarmScene.voice) */
-    voice(sheet) { const k = String(sheet || '').split('-').pop(); return {duckling: 'duck', hermit: 'crab'}[k] || (['chicken', 'duck', 'goose', 'cow', 'calf', 'sheep', 'lamb', 'pig', 'bee', 'crab', 'gull'].includes(k) ? k : null); },
-  };
-
   // ── 장면(브라우저에서만) ──
   // ctx: {pan, calm, art(name, dye, lit) → Promise<url>, index() → sprites/index.json, url(file), nowSec(), quiet(), xmas(크리스마스 장식을 걸지: 값이나 함수)}
   function create(ctx) {
@@ -208,10 +125,9 @@
     const root = document.createElement('div');
     Object.assign(root.style, {position: 'relative', top: '28px', height: P(H) + 'px', overflow: 'hidden'}); root.style.overflow = 'clip'; // 아래를 띠(172px)에 맞추고 맥처럼 72pt 위는 자른다
     root.hidden = true; pan.append(root);
-    let meta = null, farmJson = {groups: {}, anchors: {}}, hatAnchors = {}; const ready = {};
+    let meta = null, farmJson = {groups: {}, anchors: {}}; const ready = {};
     function prepare(strip) { // 그 띠 그림을 처음 고를 때만 받는다(farm.json groups)
-      meta = meta || Promise.all([fetch(ctx.url('farm.json')).then(r => r.json()).then(m => { farmJson = m; }).catch(() => {}),
-        fetch(ctx.url('hat-anchors.json')).then(r => r.json()).then(m => { hatAnchors = m || {}; }).catch(() => {})]); // 2.4.0 모자 자리(없으면 고정 자리)
+      meta = meta || fetch(ctx.url('farm.json')).then(r => r.json()).then(m => { farmJson = m; }).catch(() => {});
       return ready[strip] = ready[strip] || meta.then(() => Promise.all([...(farmJson.groups.common || []), ...(farmJson.groups[strip] || [])].map(n => ctx.art(n).catch(() => {}))));
     }
 
@@ -308,31 +224,9 @@
         const own = this.career && anim && sheetOf(`${this.sheet}-${this.career}-${anim}`); // 맥 Farm.workerSheet
         const name = own || sheetOf(anim ? `${this.sheet}-${anim}` : this.sheet); if (!name) return 1;
         const n = I()[name][2], seq = (order || [...Array(n).keys()]).map(i => Math.min(i, n - 1));
-        this.size(name); const shown = this.wear(name, seq, per, once);
-        return flipbook(this.body, shown, seq, per, {once, dye: own ? this.band() : this.dye});
+        this.size(name);
+        return flipbook(this.body, name, seq, per, {once, dye: own ? null : this.dye});
       }
-      /** 2.4.0 꾸미기 모자(맥 Critter.run + HatFit): 원래 모자를 지운 시트(<시트>-nohat)로 바꾸고, 모자를 프레임마다 챙 자리(hat-anchors.json)에
-       *  몸과 같은 박자로 옮긴다. 배율은 처음 보이는 프레임의 머리 폭으로. 리본은 옛 자리(그림 가운데 −3pt, 위끝 −7pt). 보일 시트 이름 */
-      wear(name, seq, per, once) {
-        const e = this.hat; if (!e) return name;
-        if (this.ha) { this.ha.cancel(); this.ha = null; }
-        const [bw, bh] = e.box, pts = (hatAnchors.frames || {})[name], bare = I()[name + '-nohat'];
-        if (this.ribbon || !pts || !bare) { // 리본, 또는 자리표가 없는 그림: 그림 위끝 가운데
-          Object.assign(e.style, {left: P(this.w / 2 + (this.ribbon ? -3 : 0)) - bw / 2 + 'px', bottom: P(this.h + (this.ribbon ? -7 : -9)) + 'px'});
-          return name;
-        }
-        const shown = once ? seq[seq.length - 1] : seq[0], at = f => { const p = pts[Math.min(f, pts.length - 1)]; return {left: p[0] - bw / 2 + 'px', bottom: p[1] + 'px'}; };
-        const k = hatScale(pts[Math.min(shown, pts.length - 1)][2], e.hatW || bw);
-        Object.assign(e.style, at(shown), {transform: `scale(${e.mirror ? -k : k}, ${k})`});
-        if (seq.length > 1) {
-          const kf = seq.map((f, i) => ({...at(f), offset: i / seq.length, easing: 'steps(1, end)'})); kf.push({...at(seq[seq.length - 1]), offset: 1});
-          this.ha = e.animate(kf, {duration: seq.length * per * 1000, iterations: once ? 1 : Infinity});
-        }
-        return name + '-nohat';
-      }
-      /** 2.4.0 꾸미기 옷 색: 직군 작업복 시트는 작업복 색 범위만 돌린다(맥 Sprite.bandFrames). 원래 색이면 null */
-      band() { const b = OUTFIT_BAND[this.career]; return b && this.dye != null && this.dye !== OUTFIT[this.career] ? {band: b, hue: this.dye} : null; }
-      playGear(sheet, per) { const seq = [...Array(I()[sheet][2]).keys()]; this.size(sheet); return flipbook(this.body, this.wear(sheet, seq, per, false), seq, per); }
       still(mac, lit = false) { const r = res(mac); if (!r) return false; this.size(r[0]); flipbook(this.body, r[0], [r[1]], 1, {lit}); return true; }
       walk(tx, speed, delay = 0) {
         tx = r2(tx); if (Math.abs(tx - this.x) < 0.5) return 0;
@@ -349,11 +243,7 @@
       bob() { this.el.animate([{translate: '0 0', easing: 'steps(1, end)'}, {translate: '0 1px', offset: 0.5, easing: 'steps(1, end)'}, {translate: '0 1px'}], {duration: 1600, iterations: Infinity, delay: -rnd(0, 1600)}); }
       remove() { this.dead = true; this.el.remove(); }
     }
-    const add = (c, z) => { c.el.style.zIndex = Math.round((z ?? 20 - c.y) * 100); root.append(c.el); if (c.career || Chatter.voice(c.sheet)) tapList.push(c); return c; };
-    // 2.4.0 띠 말풍선(맥 FarmScene.chat·tap·chatTick): 누를 수 있는 일꾼·동물, 스치기를 볼 지난 자리, 띠마다 지난 날씨
-    let tapList = [], chatSeen = new Map(), chatTicks = 0; const chatSky = {};
-    const chat = (kind, a, o) => ctx.chat && ctx.chat(st.strip, kind, a, o);
-    const shown = c => !c.dead && c.el.isConnected && !c.el.hidden;
+    const add = (c, z) => { c.el.style.zIndex = Math.round((z ?? 20 - c.y) * 100); root.append(c.el); return c; };
     /** 한 장짜리 움직이는 것(구름·편지·물방울): y 0 에 두고 path 로 옮긴다 */
     const thing = (mac, z, lit = false) => { const c = new Critter(null, 0, 0, [0, 0]); c.face(1); if (!c.still(mac, lit)) return null; return add(c, z); };
     /** pts(pt) 를 따라 끊어 옮기고 끝 자리에 둔다(맥 position 키프레임 discrete). 걸리는 초 */
@@ -406,14 +296,14 @@
     // ── 짓기 ──
     function stop() {
       gen++; root.replaceChildren(); built = [];
-      swaying = []; anchors = new Map(); held = new Set(); busyPens = new Set(); recents = new Map(); flocks = new Map(); crewList = []; working = new Set(); tapList = []; chatSeen = new Map();
+      swaying = []; anchors = new Map(); held = new Set(); busyPens = new Set(); recents = new Map(); flocks = new Map(); crewList = []; working = new Set();
       restSpots = []; storeX = null; eaves = []; touring = false; lifted = 0; riding = new Set(); mailbox = null;
     }
     function rebuild() {
       stop(); W = width(st);
       root.style.width = P(W) + 'px'; place();
       if (st.strip === 'ranch') ranch(); else if (st.strip === 'field') field(); else if (st.strip === 'sea') sea();
-      trophies(); endless(); weather(); xmas(); postbox(7); coopGuests();
+      trophies(); weather(); xmas(); postbox(7); coopGuests();
       if (!calm && st.disaster !== 'typhoon') cloud(true);
     }
     function place() { // 장면이 화면보다 좁으면 가운데(맥 FarmSceneView.relayout)
@@ -497,7 +387,7 @@
     function ranch() {
       tile('farm-ranch-far-0', 18, 0.5); tile('farm-ranch-hills-0', 13, 1); tile('farm-ranch-ground-0', 0, 2);
       tile('farm-ranch-fence-0', 10, 3, {step: 17.5});
-      prop('farm-ranch-haystack-0', 22, 7, 4); storeX = store('farm-ranch-crate-0', 46, 3, 9);
+      prop('farm-ranch-haystack-0', 22, 7, 4); prop('farm-ranch-crate-0', 46, 3, 9); storeX = 46;
       const stage = Math.min(Math.max(st.stage, 1), 5);
       if (stage >= 3) prop('farm-ranch-windmill-0', 40, 10, 2.5);
       for (let i = 1; i < st.pens.length; i += 2) { // 2.3.13 나무마다 뒤집기·자리·키 조금씩
@@ -584,7 +474,7 @@
       });
       const right = W - RIGHT, crow = prop('farm-field-scarecrow-0', right + 20, 3, 4);
       if (crow) swaying.push(crow);
-      storeX = store('farm-field-crate-0', right + 44, 2, 8);
+      prop('farm-field-crate-0', right + 44, 2, 8); storeX = right + 44;
       prop('farm-field-barrow-0', right + 60, 2, 7);
       guestCat([right + 30, W - 8], right + 52);
       crew({planter: 'dig', caretaker: 'water', harvester: 'pick'}, [40, W - 30]);
@@ -657,7 +547,7 @@
       const para = prop('farm-sea2-parasol-0', 60, lift - 1, 7);
       if (para && !still) flipbook(para.el, para.name, [0, 1], 1.2);
       restSpots.push(56);
-      prop('farm-sea2-towel-0', 68, lift - 1, 7.1); store('farm-sea2-crate-0', 48, lift - 1, 8); if (exists('farm-sea2-dock-0')) prop('farm-sea2-dock-0', SEA_DOCK, 1, 4.7); else prop('farm-sea2-pier-0', 138, surface - 5, 4.8);
+      prop('farm-sea2-towel-0', 68, lift - 1, 7.1); prop('farm-sea2-crate-0', 48, lift - 1, 8); if (exists('farm-sea2-dock-0')) prop('farm-sea2-dock-0', SEA_DOCK, 1, 4.7); else prop('farm-sea2-pier-0', 138, surface - 5, 4.8);
       const hut = prop('farm-sea2-cottage-0', W - 22, surface - 4, 4.4);
       if (hut) { if (!still) bob(hut.el, 0.5, 3); perches.push([hut.x - 4, hut.top - 3]); }
       const otter = add(new Critter('farm-sea2-otter', right + 18, surface - 6, [right + 10, right + 26]), 5.5);
@@ -667,7 +557,7 @@
       if (!calm) skiff.bobA = bob(skiff.el, 0.5, 3);
       const crewOnLand = [];
       for (const role of st.workers) { // 2.3.8 부두가 있으면 데크 위(오두막 앞)까지 걸어 다닌다
-        const range = [6, exists('farm-sea2-dock-0') ? SEA_WALK_END : SEA_YARD - 10], c = dress(add(new Critter(role, rnd(...range), lift + 1, range, outfit(), 'sea'), 19));
+        const range = [6, exists('farm-sea2-dock-0') ? SEA_WALK_END : SEA_YARD - 10], c = add(new Critter(role, rnd(...range), lift + 1, range, OUTFIT.sea, 'sea'), 19);
         c.play('idle', null, 0.15); crewOnLand.push(c); crewList.push(c);
         const yardAct = role === 'caretaker' ? 'idle' : role === 'planter' ? (exists('planter-rake-0') ? 'rake' : 'dig') : (exists('harvester-crate-0') ? 'crate' : 'carry');
         later(rnd(0.5, 3), () => work(c, yardAct));
@@ -705,28 +595,6 @@
       later(rnd(0.3, 1), () => bubbles(surface, penX(0), right));
     }
     const OUTFIT = {field: 112, ranch: 38, sea: 50}; // 맥 FarmScene.outfit(farm.json outfit 과 같다)
-    const outfit = () => TINT_HUE[Math.min(6, Math.max(0, st.look?.tint || 0))] ?? OUTFIT[st.strip]; // 2.4.0 꾸미기 옷 색(맥 StripLooks.tintHue)
-    /** 2.4.0 꾸미기 모자를 일꾼 머리에(맥 FarmScene.hat·HatFit.layer): 아래 가운데가 챙. 꽃 모자는 밀짚모자 + 화관 1pt 위 */
-    function dress(c) {
-      const h = st.look?.hat, n = HATS[h], r = n && res(n); if (!r) return c;
-      const base = HAT_UNDER[h] && res(HAT_UNDER[h]) || r, [bw, bh] = I()[base[0]];
-      const e = c.hat = document.createElement('div'); e.className = 'sp'; e.style.zIndex = 1;
-      Object.assign(e.style, {width: bw + 'px', height: bh + 'px', transformOrigin: '50% 100%'});
-      Object.assign(e, {box: [bw, bh], hatW: (hatAnchors.hatW || {})[base[0]], mirror: HAT_MIRROR.has(h)});
-      for (const [k, x] of (base === r ? [r] : [base, r]).entries()) {
-        const p = document.createElement('div'); p.className = 'sp'; e.append(p);
-        const [w] = paint(p, x[0], x[1]); Object.assign(p.style, {left: (bw - w) / 2 + 'px', bottom: k ? '2px' : '0'});
-      }
-      c.ribbon = h === 'ribbon'; c.body.append(e);
-      return c;
-    }
-    /** 2.4.0 장비 단계 도구로 일하는 그림(맥 FarmScene.gearFrames): 텃밭 심기·목장 돌보기·바닷가 수확 일꾼 */
-    const GEAR_ROLE = {field: 'planter', ranch: 'caretaker', sea: 'harvester'};
-    function gearSheet(c) {
-      if (GEAR_ROLE[st.strip] !== c.sheet) return null;
-      const g = (st.gear || [])[st.workers.indexOf(c.sheet)] || 0, n = g > 0 && `worker-${st.strip}-gear${Math.min(g, 4)}`;
-      return n && I()[n] && I()[n][2] >= 2 ? n : null;
-    }
     function cruise(f) { const t = Math.max(2, f.walk(rnd(...f.range), rnd(4, 9))); later(t + rnd(0.5, 3), () => cruise(f)); }
     function swim(f) { f.play('', null, 0.25); const t = Math.max(1.5, f.walk(rnd(...f.range), rnd(2, 4))); later(t + rnd(0.5, 2), () => swim(f)); }
     function trip(boat, crewOnLand, dock, surface) { // 일꾼이 육지 끝으로 가서 배를 타고 칸 하나 앞으로 가서 일하고 돌아온다
@@ -895,83 +763,6 @@
       }
     }
     const eave = (l, k) => { if (l) eaves.push({x: l.x, y: r2(l.y + l.h * k)}); };
-    /** 2.4.0 자라는 건물(4-2): 단계 1~9 면 건물(입구가 상자 자리에 오게, 띠 안으로 당김), 0 이면 상자. 거둔 것이 들어가는 자리(x)를 돌려준다(맥 FarmScene.store) */
-    function store(crate, x, y, z) {
-      const t = Math.min(9, shownTier(buildingTier(st.level || 0, st.wide || 0), st.look?.pin)), b = `farm-${st.strip}-building-${t}-0`, door = DOOR[st.strip]?.[t - 1];
-      if (!(t > 0 && door && exists(b))) { prop(crate, x, y, z); return x; }
-      const bw = I()[res(b)[0]][0] / 2, l0 = Math.min(Math.max(x - door[0] / 2, 1), W - bw - 1);
-      prop(b, l0 + bw / 2, y - door[1] / 2, st.strip === 'ranch' ? 4.5 : st.strip === 'field' ? 3.8 : 5.6);
-      return l0 + door[0] / 2;
-    }
-    /** 2.4.0 넓힌 칸(맥 FarmScene.endless): 발견물·귀한 선물은 그 칸 가운데 뒤 층, 다음 것은 오른쪽 끝에 천 덮개 + 물음표 팻말, 탈것 */
-    function endless() {
-      const k = st.strip, w = st.wide || 0, base = st.pens.length - w;
-      if (!FINDS[k]) return;
-      const [by, bz] = k === 'ranch' ? [8, 3.2] : k === 'field' ? [7, 3.2] : [2, 2.55];
-      const decor = st.decor || {};
-      const put = (name, n, rare, big) => {
-        const r = res(name), spot = decor[name.slice(0, -2)]; if (!r || spot < 0) return; // 꾸미기에서 치웠다
-        const h = I()[r[0]][1] / 2, l = prop(name, spot != null ? spot * W : penX(base + n - 1) + PEN_W / 2, Math.min(by, H - h - 0.5), bz - (rare ? 0.1 : big ? 0.05 : 0));
-        if (l && rare) twinkle(l, 3, 5);
-      };
-      FIND_AT.forEach((n, i) => { if (w >= n) put(`farm-${k}-find-${FINDS[k][i]}-0`, n, false, i >= 6); });
-      TREASURE_AT.forEach((n, i) => { if (w >= n) put(`farm-${k}-treasure-${TREASURES[k][i]}-0`, n, true, true); });
-      for (const [id, f] of Object.entries(decor)) // 꾸미기로 놓은 흔적·지금 결 소품
-        if (f >= 0 && (id.startsWith('detail-') || id === `grain-${st.grain || 'field'}-prop`)) { const n = decorSprite(id, st.details || {}); if (n) prop(n, f * W, k === 'sea' ? lifted : 3, k === 'sea' ? 7.2 : 8.5); }
-      const c = cover(st);
-      if (c) {
-        const x = penX(st.pens.length) - 6, y = k === 'sea' ? 2 : by - 2, cl = prop('farm-mystery-cloth-0', x, y, bz + 0.02);
-        if (cl && c.rare) twinkle(cl, 2, 4);
-        prop('farm-mystery-sign-0', x - 17, y - 1, bz + 0.03);
-      }
-      const t = vehicleTier(st.vehicle || 0);
-      if (t > 0 && exists(`vehicle-${k}-${t}-move-0`)) drive(k, t);
-    }
-    /** 은은한 반짝임(맥 StripFX.twinkle): 그림 위 spots 자리에서 period 초마다 번갈아 별이 반짝. 동작 줄이기면 없음 */
-    function twinkle(l, spots, period) {
-      const d = I()['fx-sparkle']; if (calm || !d) return;
-      const [fw, fh, n] = d, steps = Math.max(n, Math.round(period / 0.12));
-      for (let k = 0; k < spots; k++) {
-        const e = node('sp', 0.01, l.el), fx = [0.28, 0.7, 0.5, 0.18, 0.84][k % 5], fy = [0.72, 0.55, 0.88, 0.4, 0.3][k % 5];
-        paint(e, 'fx-sparkle', 0, null, true);
-        Object.assign(e.style, {left: Math.round(P(l.w * fx) - fw / 2) + 'px', bottom: Math.round(P(l.h * fy) - fh / 2) + 'px', opacity: 0});
-        const kf = [];
-        for (let f = 0; f < n; f++) kf.push({backgroundPosition: `${-f * fw}px 0`, opacity: 1, offset: f / steps, easing: 'steps(1, end)'});
-        kf.push({opacity: 0, offset: n / steps}, {opacity: 0, offset: 1});
-        e.animate(kf, {duration: steps * 120, iterations: Infinity, delay: period * 1000 * k / spots});
-      }
-    }
-    /** 2.4.0 탈것(맥 VehicleRig): 창고 옆에 섰다가 일할 칸으로 가서 일하고 돌아온다. 10pt/초·바퀴 0.15초·멈출 때 0.25초 감속, 동작 줄이기면 대기 자리 첫 프레임 */
-    function drive(k, t) {
-      const sea = k === 'sea', surface = st.tide === 'ebb' ? 26 : 38, y = sea ? surface - 5 : 1, sc = sea ? 1 : 0.8;
-      const park = r2(sea ? SEA_DOCK + 66 : k === 'ranch' ? (storeX ?? 46) + 36 : (storeX ?? W - 28) - 44);
-      const v = add(new Critter(`vehicle-${k}-${t}`, park, y, [0, W]), sea ? 5.25 : 25);
-      v.face = function (d) { this.facing = d; this.body.style.transform = `scale(${d * sc}, ${sc})`; this.body.style.transformOrigin = '50% 100%'; };
-      v.face(1); v.play('move', [0], 1);
-      if (calm) return;
-      const go = tx => { // 끝 0.25초는 감속(맥 drive(to:))
-        tx = r2(tx); const d = Math.abs(tx - v.x); if (d < 0.5) return 0;
-        const dir = tx > v.x ? 1 : -1, cruise = Math.max(0, d - 1.25) / 10, dur = cruise + 0.25;
-        v.face(dir); v.play('move', null, 0.15);
-        if (v.mv) v.mv.cancel();
-        v.mv = v.el.animate([{transform: `translateX(${P(v.x)}px)`, easing: 'linear'}, {transform: `translateX(${P(tx - dir * 1.25)}px)`, offset: cruise / dur, easing: 'ease-out'}, {transform: `translateX(${P(tx)}px)`}], {duration: dur * 1000});
-        v.el.style.transform = `translateX(${P(tx)}px)`; v.x = tx;
-        return dur;
-      };
-      const bounce = () => v.body.animate([{translate: '0 0'}, {translate: '0 1px'}, {translate: '0 -1px'}, {translate: '0 0'}].map(f => ({...f, easing: 'steps(1, end)'})), {duration: 300});
-      const cycle = () => {
-        const slots = st.pens.map((c, i) => c && (k !== 'field' || growth(i) < 2) ? i : -1).filter(i => i >= 0); // ponytail: 맥 Orchard.vehicleJob 대신 할 일 있는 칸 하나(가끔 쉼)
-        const target = slots.length && Math.random() < 0.7 ? penX(anyOf(slots)) + PEN_W / 2 - (k === 'ranch' ? 14 : 0) : null;
-        later(go(target ?? park), () => {
-          bounce(); v.play('move', [0], 1);
-          if (target == null) { later(rnd(8, 16), () => { bounce(); later(0.6, cycle); }); return; }
-          const loops = 2 + Math.floor(Math.random() * 2);
-          later(0.3, () => v.play('work', null, 0.15));
-          later(0.3 + loops * 2 * 3 * 0.15, () => { v.play('move', [0], 1); later(rnd(0.6, 1.6), cycle); });
-        });
-      };
-      later(rnd(0.8, 2.5), cycle);
-    }
     function trophies() { // 단계 보상 소품(3·4단계)과 명인 깃발(5단계). 꾸미기만
       const s = st.stage, right = W - RIGHT;
       if (st.strip === 'field') { if (s >= 3) prop('farm-field-pumpkins-0', 12, 2, 8.5); if (s >= 4) prop('farm-field-seedstand-0', right + 36, 3, 3.5); }
@@ -1147,7 +938,7 @@
     function crew(acts, range) {
       st.workers.forEach((role, k) => {
         const act = acts[role]; if (!act || !exists(`${role}-idle-0`)) return;
-        const c = dress(add(new Critter(role, range[0] + (range[1] - range[0]) * (k + 0.5) / st.workers.length, 1, range, outfit(), st.strip)));
+        const c = add(new Critter(role, range[0] + (range[1] - range[0]) * (k + 0.5) / st.workers.length, 1, range, OUTFIT[st.strip], st.strip));
         crewList.push(c); c.play('idle', null, 0.15);
         later(rnd(0.5, 3), () => work(c, act));
       });
@@ -1189,7 +980,7 @@
       for (const w of [l, r]) w.play('walk', null, 0.1);
       const tl = l.walk(mid - 11, 10), tr = r.walk(mid + 11, 10), t = Math.max(tl, tr);
       later(tl, () => l.play('idle', null, 0.15)); later(tr, () => r.play('idle', null, 0.15));
-      later(t + 0.2, () => { l.face(1); r.face(-1); l.play('cheer', null, 0.11, true); r.play('cheer', null, 0.11, true); later(0.45, () => emote('emote-star', l)); chat('highfive', l.body, {reply: 'highfiveReply', b: r.body}); });
+      later(t + 0.2, () => { l.face(1); r.face(-1); l.play('cheer', null, 0.11, true); r.play('cheer', null, 0.11, true); later(0.45, () => emote('emote-star', l)); });
       later(t + 1.4, () => { for (const w of [l, r]) w.play('idle', null, 0.15); working.delete(a); working.delete(b); work(a, act); });
     }
     function rest(c, x, anim, act) { // 쉬는 자리에 가서 앉아 쉰다(6~10초), 가끔 꾸벅
@@ -1284,9 +1075,8 @@
         if (!carry) later(t + 0.4, () => work(c, act));
         return;
       }
-      let t; const gs = r >= 0.35 && r < 0.85 && !calm && coin() && gearSheet(c);
+      let t;
       if (r < 0.35) { c.play('walk', null, 0.1); t = c.walk(rnd(...c.range), rnd(8, 11)); later(t, () => c.play('idle', null, 0.15)); t += rnd(0.5, 1.5); }
-      else if (gs) { c.playGear(gs, 0.16); t = rnd(3, 5); later(t, () => c.play('idle', null, 0.15)); t += 0.4; } // 2.4.0 장비 단계 도구로 일하기(2프레임 번갈아)
       else if (r < 0.85) {
         const walking = act === 'carry' || act === 'crate'; // 걷는 동작(나르기·상자)은 걸으면서
         c.play(act, null, walking ? 0.1 : 0.12);
@@ -1325,49 +1115,9 @@
         return P(W);
       },
       stop() { if (!on) return; on = false; stop(); builtKey = ''; lastStrip = ''; st = last = null; root.hidden = true; },
-      /** 누른 자리(화면 좌표)의 일꾼·동물: 하트 + 말풍선(일꾼은 poke, 동물은 그 소리). 몸 가운데 60%·높이 90%, 작은 것도 10pt 는 받는다. 맞았으면 true */
-      tap(x, y) {
-        if (!on || !st) return false;
-        const pt = root.getBoundingClientRect().height / H, hit = c => {
-          if (!shown(c)) return false;
-          const r = c.body.getBoundingClientRect(), w = Math.max(10 * pt, r.width * 0.6), h = Math.max(10 * pt, r.height * 0.9);
-          return Math.abs(x - (r.left + r.width / 2)) <= w / 2 && Math.abs(y - (r.top + r.height / 2)) <= h / 2;
-        };
-        tapList = tapList.filter(c => !c.dead);
-        const c = tapList.filter(hit).sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0]; if (!c) return false;
-        emote('emote-heart', c);
-        if (c.career) chat(Chatter.pokeKind(c, st.strip), c.body, {click: true});
-        else chat(Chatter.voice(c.sheet), c.body, {click: true, sound: true});
-        return true;
-      },
-      /** 1초마다: 두 일꾼이 걷다 스치면 대화, 5초마다 시간대 인사·날씨 재해(태풍 rain·한파 snow)가 바뀐 순간 */
-      chatTick(hour, now = null) {
-        if (!on || !st) return;
-        const P0 = pan.getBoundingClientRect(), pt = root.getBoundingClientRect().height / H, xs = new Map();
-        for (const c of crewList) { const x = shown(c) && c.el.getBoundingClientRect().left; if (x > P0.left && x < P0.right) xs.set(c, x); }
-        const seen = chatSeen, crew = [...xs.keys()]; chatSeen = xs;
-        for (let i = 0; i < crew.length; i++) for (const b of crew.slice(i + 1)) {
-          const a = crew[i], a0 = seen.get(a), b0 = seen.get(b), a1 = xs.get(a), b1 = xs.get(b);
-          if (a0 == null || b0 == null || (a0 - b0) * (a1 - b1) >= 0 || Math.abs(a1 - b1) >= 24 * pt || !Chatter.passOK(st.strip)) continue;
-          return chat('pass', a.body, {reply: 'passReply', b: b.body});
-        }
-        if (now && ++chatTicks % 5 === 2) { // 확인용 ?chatter=<상황|동물>: pass·highfive 는 두 일꾼, poke 는 일꾼 누르기, 동물 이름은 그 동물
-          const v = [...crew].sort((a, b) => xs.get(a) - xs.get(b)), an = tapList.find(c => shown(c) && Chatter.voice(c.sheet) === now);
-          if ((now === 'pass' || now === 'highfive') && v.length > 1) return chat(now, v[0].body, {reply: now + 'Reply', b: v[1].body, click: true});
-          if (an) return chat(now, an.body, {click: true, sound: true});
-          if (v[0]) chat(now === 'poke' ? Chatter.pokeKind(v[0], st.strip) : now, v[0].body, {click: true});
-          return;
-        }
-        if (now || ++chatTicks % 5) return;
-        const sky = st.disaster === 'typhoon' ? 'rain' : st.disaster === 'cold' ? 'snow' : '-', any = () => crew[Math.floor(Math.random() * crew.length)];
-        if (chatSky[st.strip] && chatSky[st.strip] !== sky && sky !== '-' && crew.length) chat(sky, any().body);
-        chatSky[st.strip] = sky;
-        const p = crew.length && Chatter.period(st.strip, hour); if (p) chat(p, any().body);
-      },
     };
   }
 
-  const Farm = {Interact, motion: MOTION, seaWork, width, create, Xmas, xmasOn, xmasSeason, SEA_WALK_END, FIND_AT, TREASURE_AT, FINDS, TREASURES, buildingTier, vehicleTier,
-    shownTier, gearTier, GRAIN_PROPS, GRAIN_FENCE, detailSprite, decorSprite, Chatter};
+  const Farm = {Interact, motion: MOTION, seaWork, width, create, Xmas, xmasOn, xmasSeason, SEA_WALK_END};
   if (typeof module === 'object' && module.exports) module.exports = Farm; else root.Farm = Farm;
 })(this);

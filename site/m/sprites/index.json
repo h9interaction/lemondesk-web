@@ -146,6 +146,166 @@
 50,
 1
 ],
+"crate-deco-1": [
+20,
+22,
+1
+],
+"crate-deco-2": [
+16,
+16,
+1
+],
+"crate-deco-3": [
+20,
+18,
+1
+],
+"crate-deco-4": [
+22,
+30,
+1
+],
+"crate-deco-5": [
+22,
+16,
+1
+],
+"crate-deco-6": [
+18,
+16,
+1
+],
+"crate-deco-7": [
+38,
+16,
+1
+],
+"crate-deco-8": [
+18,
+14,
+1
+],
+"crate-t1-0": [
+58,
+60,
+1
+],
+"crate-t1-1": [
+58,
+60,
+1
+],
+"crate-t1-2": [
+58,
+60,
+1
+],
+"crate-t2-0": [
+58,
+66,
+1
+],
+"crate-t2-1": [
+58,
+66,
+1
+],
+"crate-t2-2": [
+58,
+66,
+1
+],
+"crate-t3-0": [
+72,
+68,
+1
+],
+"crate-t3-1": [
+72,
+68,
+1
+],
+"crate-t3-2": [
+72,
+68,
+1
+],
+"crate-t4-0": [
+72,
+72,
+1
+],
+"crate-t4-1": [
+72,
+72,
+1
+],
+"crate-t4-2": [
+72,
+72,
+1
+],
+"crate-t5-0": [
+74,
+92,
+1
+],
+"crate-t5-1": [
+74,
+92,
+1
+],
+"crate-t5-2": [
+74,
+92,
+1
+],
+"crate-t6-0": [
+86,
+100,
+1
+],
+"crate-t6-1": [
+86,
+100,
+1
+],
+"crate-t6-2": [
+86,
+100,
+1
+],
+"crate-t7-0": [
+110,
+100,
+1
+],
+"crate-t7-1": [
+110,
+100,
+1
+],
+"crate-t7-2": [
+110,
+100,
+1
+],
+"crate-t8-0": [
+116,
+122,
+1
+],
+"crate-t8-1": [
+116,
+122,
+1
+],
+"crate-t8-2": [
+116,
+122,
+1
+],
 "crop-cabbage": [
 42,
 46,
@@ -230,6 +390,331 @@
 56,
 46,
 3
+],
+"detail-artline-1": [
+72,
+36,
+1
+],
+"detail-artline-2": [
+72,
+36,
+1
+],
+"detail-artline-3": [
+72,
+36,
+1
+],
+"detail-awning-1": [
+54,
+44,
+1
+],
+"detail-awning-2": [
+54,
+44,
+1
+],
+"detail-awning-3": [
+54,
+44,
+1
+],
+"detail-balloon-1": [
+46,
+52,
+1
+],
+"detail-balloon-2": [
+46,
+52,
+1
+],
+"detail-balloon-3": [
+46,
+52,
+1
+],
+"detail-birdcanary": [
+22,
+16,
+2
+],
+"detail-birdcanary-0": [
+22,
+16,
+1
+],
+"detail-birdcanary-1": [
+22,
+16,
+1
+],
+"detail-birdgull": [
+22,
+16,
+2
+],
+"detail-birdgull-0": [
+22,
+16,
+1
+],
+"detail-birdgull-1": [
+22,
+16,
+1
+],
+"detail-birdsparrow": [
+22,
+16,
+2
+],
+"detail-birdsparrow-0": [
+22,
+16,
+1
+],
+"detail-birdsparrow-1": [
+22,
+16,
+1
+],
+"detail-birdswallow": [
+22,
+16,
+2
+],
+"detail-birdswallow-0": [
+22,
+16,
+1
+],
+"detail-birdswallow-1": [
+22,
+16,
+1
+],
+"detail-canrack-1": [
+54,
+40,
+1
+],
+"detail-canrack-2": [
+54,
+40,
+1
+],
+"detail-canrack-3": [
+54,
+40,
+1
+],
+"detail-cobweb-1": [
+50,
+28,
+1
+],
+"detail-cobweb-2": [
+50,
+28,
+1
+],
+"detail-cobweb-3": [
+50,
+28,
+1
+],
+"detail-fencecap1-0": [
+18,
+28,
+1
+],
+"detail-fencecap2-0": [
+18,
+28,
+1
+],
+"detail-fencecap3-0": [
+18,
+28,
+1
+],
+"detail-fencecap4-0": [
+18,
+28,
+1
+],
+"detail-flowerborder-1": [
+60,
+18,
+1
+],
+"detail-flowerborder-2": [
+60,
+18,
+1
+],
+"detail-flowerborder-3": [
+60,
+18,
+1
+],
+"detail-guestchair-1": [
+62,
+40,
+1
+],
+"detail-guestchair-2": [
+62,
+40,
+1
+],
+"detail-guestchair-3": [
+62,
+40,
+1
+],
+"detail-lanterns-1": [
+82,
+32,
+1
+],
+"detail-lanterns-2": [
+82,
+32,
+1
+],
+"detail-lanterns-3": [
+82,
+32,
+1
+],
+"detail-mailbox1-0": [
+52,
+40,
+1
+],
+"detail-mailbox2-0": [
+52,
+40,
+1
+],
+"detail-mailbox3-0": [
+52,
+40,
+1
+],
+"detail-mailbox4-0": [
+52,
+40,
+1
+],
+"detail-mailletters-1": [
+46,
+40,
+1
+],
+"detail-mailletters-2": [
+46,
+40,
+1
+],
+"detail-mailletters-3": [
+46,
+40,
+1
+],
+"detail-mobile-1": [
+88,
+36,
+1
+],
+"detail-mobile-2": [
+88,
+36,
+1
+],
+"detail-mobile-3": [
+88,
+36,
+1
+],
+"detail-potautumn-0": [
+24,
+26,
+1
+],
+"detail-potspring-0": [
+24,
+26,
+1
+],
+"detail-potsummer-0": [
+24,
+26,
+1
+],
+"detail-potwinter-0": [
+24,
+26,
+1
+],
+"detail-ribbon1-0": [
+22,
+12,
+1
+],
+"detail-ribbon2-0": [
+22,
+12,
+1
+],
+"detail-scale-1": [
+44,
+36,
+1
+],
+"detail-scale-2": [
+44,
+36,
+1
+],
+"detail-scale-3": [
+44,
+36,
+1
+],
+"detail-signpost-1": [
+38,
+48,
+1
+],
+"detail-signpost-2": [
+38,
+48,
+1
+],
+"detail-signpost-3": [
+38,
+48,
+1
+],
+"detail-telescope-1": [
+48,
+40,
+1
+],
+"detail-telescope-2": [
+48,
+40,
+1
+],
+"detail-telescope-3": [
+48,
+40,
+1
 ],
 "dog-a-bark": [
 42,
@@ -346,6 +831,51 @@
 92,
 1
 ],
+"farm-field-building-1-0": [
+54,
+40,
+1
+],
+"farm-field-building-2-0": [
+66,
+46,
+1
+],
+"farm-field-building-3-0": [
+86,
+52,
+1
+],
+"farm-field-building-4-0": [
+110,
+60,
+1
+],
+"farm-field-building-5-0": [
+124,
+66,
+1
+],
+"farm-field-building-6-0": [
+120,
+72,
+1
+],
+"farm-field-building-7-0": [
+120,
+78,
+1
+],
+"farm-field-building-8-0": [
+104,
+84,
+1
+],
+"farm-field-building-9-0": [
+112,
+90,
+1
+],
 "farm-field-can-0": [
 34,
 20,
@@ -369,6 +899,46 @@
 "farm-field-far-0": [
 832,
 48,
+1
+],
+"farm-field-find-bughotel-0": [
+48,
+58,
+1
+],
+"farm-field-find-chili-0": [
+54,
+22,
+1
+],
+"farm-field-find-glasshouse-0": [
+146,
+116,
+1
+],
+"farm-field-find-gourd-0": [
+110,
+86,
+1
+],
+"farm-field-find-lookout-0": [
+84,
+104,
+1
+],
+"farm-field-find-pump-0": [
+62,
+46,
+1
+],
+"farm-field-find-pumpkin-0": [
+46,
+46,
+1
+],
+"farm-field-find-seedcart-0": [
+110,
+46,
 1
 ],
 "farm-field-greenhouse-0": [
@@ -414,6 +984,31 @@
 "farm-field-sunflower-0": [
 80,
 100,
+1
+],
+"farm-field-treasure-goldhoe-0": [
+96,
+120,
+1
+],
+"farm-field-treasure-melonlamp-0": [
+112,
+126,
+1
+],
+"farm-field-treasure-pumpkincoach-0": [
+154,
+138,
+1
+],
+"farm-field-treasure-rainbowarch-0": [
+162,
+132,
+1
+],
+"farm-field-treasure-stargarden-0": [
+172,
+142,
 1
 ],
 "farm-field-trellis": [
@@ -626,6 +1221,16 @@
 26,
 2
 ],
+"farm-mystery-cloth-0": [
+58,
+44,
+1
+],
+"farm-mystery-sign-0": [
+28,
+30,
+1
+],
 "farm-orchard-crate-0": [
 32,
 22,
@@ -664,6 +1269,51 @@
 "farm-ranch-beehive-0": [
 40,
 40,
+1
+],
+"farm-ranch-building-1-0": [
+64,
+44,
+1
+],
+"farm-ranch-building-2-0": [
+76,
+52,
+1
+],
+"farm-ranch-building-3-0": [
+76,
+58,
+1
+],
+"farm-ranch-building-4-0": [
+90,
+66,
+1
+],
+"farm-ranch-building-5-0": [
+124,
+72,
+1
+],
+"farm-ranch-building-6-0": [
+126,
+80,
+1
+],
+"farm-ranch-building-7-0": [
+132,
+86,
+1
+],
+"farm-ranch-building-8-0": [
+110,
+94,
+1
+],
+"farm-ranch-building-9-0": [
+120,
+100,
 1
 ],
 "farm-ranch-calf": [
@@ -779,6 +1429,46 @@
 "farm-ranch-fence-0": [
 48,
 22,
+1
+],
+"farm-ranch-find-birdhouse-0": [
+42,
+72,
+1
+],
+"farm-ranch-find-cellar-0": [
+108,
+60,
+1
+],
+"farm-ranch-find-farmhouse-0": [
+138,
+120,
+1
+],
+"farm-ranch-find-haywagon-0": [
+66,
+60,
+1
+],
+"farm-ranch-find-milkcart-0": [
+84,
+40,
+1
+],
+"farm-ranch-find-ribbons-0": [
+56,
+48,
+1
+],
+"farm-ranch-find-silo-0": [
+74,
+108,
+1
+],
+"farm-ranch-find-swing-0": [
+118,
+96,
 1
 ],
 "farm-ranch-flowers-0": [
@@ -906,6 +1596,31 @@
 46,
 1
 ],
+"farm-ranch-treasure-balloon-0": [
+104,
+138,
+1
+],
+"farm-ranch-treasure-carousel-0": [
+138,
+132,
+1
+],
+"farm-ranch-treasure-cloudsheep-0": [
+126,
+126,
+1
+],
+"farm-ranch-treasure-cowfountain-0": [
+208,
+144,
+1
+],
+"farm-ranch-treasure-goldbell-0": [
+78,
+120,
+1
+],
 "farm-ranch-tree-0": [
 122,
 118,
@@ -929,6 +1644,91 @@
 "farm-ranch-woolbasket-0": [
 30,
 24,
+1
+],
+"farm-sea-building-1-0": [
+48,
+40,
+1
+],
+"farm-sea-building-2-0": [
+54,
+46,
+1
+],
+"farm-sea-building-3-0": [
+60,
+52,
+1
+],
+"farm-sea-building-4-0": [
+74,
+60,
+1
+],
+"farm-sea-building-5-0": [
+116,
+66,
+1
+],
+"farm-sea-building-6-0": [
+108,
+72,
+1
+],
+"farm-sea-building-7-0": [
+108,
+78,
+1
+],
+"farm-sea-building-8-0": [
+112,
+84,
+1
+],
+"farm-sea-building-9-0": [
+146,
+90,
+1
+],
+"farm-sea-find-bell-0": [
+40,
+56,
+1
+],
+"farm-sea-find-chime-0": [
+50,
+58,
+1
+],
+"farm-sea-find-clam-0": [
+48,
+36,
+1
+],
+"farm-sea-find-fishrack-0": [
+62,
+56,
+1
+],
+"farm-sea-find-hut-0": [
+60,
+76,
+1
+],
+"farm-sea-find-market-0": [
+126,
+112,
+1
+],
+"farm-sea-find-pavilion-0": [
+88,
+90,
+1
+],
+"farm-sea-find-sandcastle-0": [
+42,
+36,
 1
 ],
 "farm-sea-flatfish": [
@@ -1029,6 +1829,31 @@
 "farm-sea-sign-shrimp": [
 30,
 24,
+1
+],
+"farm-sea-treasure-coralcastle-0": [
+174,
+144,
+1
+],
+"farm-sea-treasure-galleon-0": [
+166,
+138,
+1
+],
+"farm-sea-treasure-goldanchor-0": [
+122,
+120,
+1
+],
+"farm-sea-treasure-lighthouse-0": [
+92,
+132,
+1
+],
+"farm-sea-treasure-pearlthrone-0": [
+140,
+126,
 1
 ],
 "farm-sea2-beam": [
@@ -1205,6 +2030,51 @@
 22,
 16,
 2
+],
+"flag-cloth-0-0": [
+44,
+38,
+1
+],
+"flag-cloth-1-0": [
+44,
+38,
+1
+],
+"flag-cloth-2-0": [
+44,
+38,
+1
+],
+"flag-cloth-3-0": [
+44,
+38,
+1
+],
+"flag-cloth-4-0": [
+44,
+38,
+1
+],
+"flag-cloth-5-0": [
+44,
+38,
+1
+],
+"flag-pole-0": [
+20,
+90,
+1
+],
+"flag-ring-0": [
+16,
+8,
+1
+],
+"flag-star-0": [
+18,
+14,
+1
 ],
 "fruit-bergamot": [
 24,
@@ -1391,6 +2261,161 @@
 22,
 1
 ],
+"grain-artisan-banner-0": [
+52,
+56,
+1
+],
+"grain-artisan-cratestack-0": [
+46,
+36,
+1
+],
+"grain-artisan-ground-0": [
+510,
+30,
+1
+],
+"grain-artisan-ground-pair": [
+1020,
+30,
+1
+],
+"grain-artisan-jar-0": [
+30,
+32,
+1
+],
+"grain-artisan-toolrack-0": [
+40,
+34,
+1
+],
+"grain-artisan-trellis-0": [
+58,
+28,
+1
+],
+"grain-field-fence-0": [
+66,
+22,
+1
+],
+"grain-field-ground-0": [
+484,
+30,
+1
+],
+"grain-field-ground-pair": [
+968,
+30,
+1
+],
+"grain-field-haystack-0": [
+42,
+30,
+1
+],
+"grain-field-kite-0": [
+112,
+48,
+1
+],
+"grain-field-milkcan-0": [
+26,
+30,
+1
+],
+"grain-field-pinwheel-0": [
+30,
+40,
+1
+],
+"grain-forest-fern-0": [
+44,
+32,
+1
+],
+"grain-forest-firefly": [
+10,
+8,
+2
+],
+"grain-forest-ground-0": [
+472,
+30,
+1
+],
+"grain-forest-ground-pair": [
+944,
+30,
+1
+],
+"grain-forest-mushrooms-0": [
+38,
+28,
+1
+],
+"grain-forest-stonelamp-0": [
+30,
+36,
+1
+],
+"grain-forest-stump-0": [
+48,
+28,
+1
+],
+"grain-forest-wall-0": [
+58,
+24,
+1
+],
+"grain-garden-arch-0": [
+68,
+56,
+1
+],
+"grain-garden-bunting-0": [
+50,
+34,
+1
+],
+"grain-garden-flowerbed-0": [
+38,
+26,
+1
+],
+"grain-garden-ground-0": [
+506,
+30,
+1
+],
+"grain-garden-ground-pair": [
+1012,
+30,
+1
+],
+"grain-garden-picket-0": [
+62,
+26,
+1
+],
+"grain-garden-wateringcan-0": [
+40,
+28,
+1
+],
+"grain-water-canal-0": [
+56,
+16,
+1
+],
+"grain-water-wheel": [
+66,
+56,
+3
+],
 "ground-0": [
 434,
 30,
@@ -1404,6 +2429,36 @@
 "ground-pair": [
 868,
 30,
+1
+],
+"hat-bandana": [
+40,
+16,
+1
+],
+"hat-beanie": [
+30,
+22,
+1
+],
+"hat-captain": [
+32,
+18,
+1
+],
+"hat-flower": [
+36,
+14,
+1
+],
+"hat-gold": [
+32,
+18,
+1
+],
+"hat-straw": [
+34,
+16,
 1
 ],
 "icon-crew": [
@@ -1826,6 +2881,16 @@
 48,
 1
 ],
+"prop-bench-0": [
+48,
+38,
+1
+],
+"prop-birdhouse-0": [
+28,
+64,
+1
+],
 "prop-carpet-0": [
 44,
 30,
@@ -1839,6 +2904,11 @@
 "prop-clapflag-0": [
 50,
 60,
+1
+],
+"prop-clothesline-0": [
+94,
+46,
 1
 ],
 "prop-coffeecart-0": [
@@ -1856,6 +2926,16 @@
 44,
 1
 ],
+"prop-flowerpots-0": [
+52,
+38,
+1
+],
+"prop-fountain-0": [
+50,
+50,
+1
+],
 "prop-frame-0": [
 34,
 48,
@@ -1871,6 +2951,11 @@
 38,
 1
 ],
+"prop-giftbasket-0": [
+42,
+40,
+1
+],
 "prop-jar-0": [
 36,
 38,
@@ -1879,6 +2964,11 @@
 "prop-jester-0": [
 48,
 60,
+1
+],
+"prop-mailbox-0": [
+40,
+56,
 1
 ],
 "prop-mentorflag-0": [
@@ -1901,9 +2991,29 @@
 36,
 1
 ],
+"prop-sacks-0": [
+38,
+36,
+1
+],
+"prop-sapling-0": [
+48,
+74,
+1
+],
+"prop-scarecrow-0": [
+48,
+62,
+1
+],
 "prop-sign-0": [
 62,
 64,
+1
+],
+"prop-signpost-0": [
+38,
+58,
 1
 ],
 "prop-stand-0": [
@@ -1924,6 +3034,31 @@
 "prop-taskboard-0": [
 48,
 46,
+1
+],
+"prop-treasure-clocktower-0": [
+84,
+126,
+1
+],
+"prop-treasure-goldtree-0": [
+120,
+138,
+1
+],
+"prop-treasure-lemoncastle-0": [
+184,
+144,
+1
+],
+"prop-treasure-lemonfountain-0": [
+130,
+120,
+1
+],
+"prop-treasure-lemontrain-0": [
+194,
+108,
 1
 ],
 "prop-trophy-gold-0": [
@@ -2184,6 +3319,106 @@
 "task-worker": [
 32,
 28,
+1
+],
+"tree-age-bird-0": [
+24,
+14,
+1
+],
+"tree-age-bird-1": [
+24,
+14,
+1
+],
+"tree-age-birdhouse-0": [
+24,
+22,
+1
+],
+"tree-age-flowers-0": [
+28,
+18,
+1
+],
+"tree-age-fruitring-0": [
+18,
+14,
+1
+],
+"tree-age-gnarled-0": [
+174,
+120,
+1
+],
+"tree-age-gnarled-1": [
+174,
+120,
+1
+],
+"tree-age-goldleaf-0": [
+16,
+10,
+1
+],
+"tree-age-goldleaf-1": [
+16,
+10,
+1
+],
+"tree-age-greenfruit-0": [
+16,
+12,
+1
+],
+"tree-age-guardian-0": [
+132,
+144,
+1
+],
+"tree-age-guardian-1": [
+132,
+144,
+1
+],
+"tree-age-lantern-0": [
+14,
+16,
+1
+],
+"tree-age-moss-0": [
+36,
+18,
+1
+],
+"tree-age-old-0": [
+166,
+104,
+1
+],
+"tree-age-old-1": [
+166,
+104,
+1
+],
+"tree-age-ribbon-0": [
+20,
+14,
+1
+],
+"tree-age-silverleaf-0": [
+22,
+14,
+1
+],
+"tree-age-stone-0": [
+28,
+18,
+1
+],
+"tree-age-sunnyleaf-0": [
+20,
+14,
 1
 ],
 "tree-bergamot-0": [
@@ -3056,7 +4291,176 @@
 28,
 1
 ],
+"vehicle-field-1-move": [
+96,
+72,
+2
+],
+"vehicle-field-1-work": [
+96,
+72,
+3
+],
+"vehicle-field-2-move": [
+111,
+74,
+2
+],
+"vehicle-field-2-work": [
+111,
+74,
+3
+],
+"vehicle-field-3-move": [
+128,
+76,
+2
+],
+"vehicle-field-3-work": [
+128,
+76,
+3
+],
+"vehicle-field-4-move": [
+151,
+76,
+2
+],
+"vehicle-field-4-work": [
+151,
+76,
+3
+],
+"vehicle-orchard-1-move": [
+89,
+70,
+2
+],
+"vehicle-orchard-1-work": [
+89,
+70,
+3
+],
+"vehicle-orchard-2-move": [
+115,
+72,
+2
+],
+"vehicle-orchard-2-work": [
+115,
+72,
+3
+],
+"vehicle-orchard-3-move": [
+149,
+74,
+2
+],
+"vehicle-orchard-3-work": [
+149,
+74,
+3
+],
+"vehicle-orchard-4-move": [
+166,
+82,
+2
+],
+"vehicle-orchard-4-work": [
+166,
+82,
+3
+],
+"vehicle-ranch-1-move": [
+110,
+66,
+2
+],
+"vehicle-ranch-1-work": [
+110,
+66,
+3
+],
+"vehicle-ranch-2-move": [
+145,
+68,
+2
+],
+"vehicle-ranch-2-work": [
+145,
+68,
+3
+],
+"vehicle-ranch-3-move": [
+145,
+68,
+2
+],
+"vehicle-ranch-3-work": [
+145,
+68,
+3
+],
+"vehicle-ranch-4-move": [
+165,
+76,
+2
+],
+"vehicle-ranch-4-work": [
+165,
+76,
+3
+],
+"vehicle-sea-1-move": [
+57,
+52,
+2
+],
+"vehicle-sea-1-work": [
+57,
+52,
+3
+],
+"vehicle-sea-2-move": [
+55,
+56,
+2
+],
+"vehicle-sea-2-work": [
+55,
+56,
+3
+],
+"vehicle-sea-3-move": [
+70,
+52,
+2
+],
+"vehicle-sea-3-work": [
+70,
+52,
+3
+],
+"vehicle-sea-4-move": [
+77,
+80,
+2
+],
+"vehicle-sea-4-work": [
+77,
+80,
+3
+],
 "w-caretaker-0-bottle": [
+44,
+66,
+8,
+[
+"576f83",
+"7498bc"
+]
+],
+"w-caretaker-0-bottle-nohat": [
 44,
 66,
 8,
@@ -3074,7 +4478,25 @@
 "5f90ba"
 ]
 ],
+"w-caretaker-0-brush-nohat": [
+46,
+66,
+8,
+[
+"426e92",
+"5f90ba"
+]
+],
 "w-caretaker-0-cheer": [
+50,
+66,
+8,
+[
+"407090",
+"6292bb"
+]
+],
+"w-caretaker-0-cheer-nohat": [
 50,
 66,
 8,
@@ -3092,7 +4514,24 @@
 "6b9698"
 ]
 ],
+"w-caretaker-0-feed-nohat": [
+42,
+66,
+8,
+[
+"3d6866",
+"6b9698"
+]
+],
 "w-caretaker-0-habit": [
+58,
+64,
+6,
+[
+"77a3c7"
+]
+],
+"w-caretaker-0-habit-nohat": [
 58,
 64,
 6,
@@ -3109,12 +4548,36 @@
 "6a96bf"
 ]
 ],
+"w-caretaker-0-idle-nohat": [
+46,
+64,
+8,
+[
+"3f6d86",
+"6a96bf"
+]
+],
 "w-caretaker-0-rest": [
 44,
 56,
 8
 ],
+"w-caretaker-0-rest-nohat": [
+44,
+56,
+8
+],
 "w-caretaker-0-row": [
+48,
+68,
+8,
+[
+"3f6796",
+"598882",
+"6a9ac9"
+]
+],
+"w-caretaker-0-row-nohat": [
 48,
 68,
 8,
@@ -3133,6 +4596,15 @@
 "6b98bd"
 ]
 ],
+"w-caretaker-0-smoke-nohat": [
+42,
+66,
+8,
+[
+"3e607f",
+"6b98bd"
+]
+],
 "w-caretaker-0-stir": [
 40,
 66,
@@ -3142,7 +4614,26 @@
 "6a96be"
 ]
 ],
+"w-caretaker-0-stir-nohat": [
+40,
+66,
+8,
+[
+"3b6072",
+"6a96be"
+]
+],
 "w-caretaker-0-swim": [
+62,
+56,
+8,
+[
+"3e6579",
+"7aa3b8",
+"a2c8eb"
+]
+],
+"w-caretaker-0-swim-nohat": [
 62,
 56,
 8,
@@ -3162,7 +4653,27 @@
 "7b91a4"
 ]
 ],
+"w-caretaker-0-thump-nohat": [
+40,
+64,
+8,
+[
+"57646e",
+"628bab",
+"7b91a4"
+]
+],
 "w-caretaker-0-tie": [
+42,
+64,
+8,
+[
+"366571",
+"6192c0",
+"8ea7bc"
+]
+],
+"w-caretaker-0-tie-nohat": [
 42,
 64,
 8,
@@ -3182,6 +4693,16 @@
 "95adc3"
 ]
 ],
+"w-caretaker-0-walk-nohat": [
+48,
+64,
+8,
+[
+"425665",
+"538076",
+"95adc3"
+]
+],
 "w-caretaker-0-water": [
 46,
 66,
@@ -3190,7 +4711,26 @@
 "6593c0"
 ]
 ],
+"w-caretaker-0-water-nohat": [
+46,
+66,
+8,
+[
+"6593c0"
+]
+],
 "w-caretaker-0-yawn": [
+68,
+62,
+6,
+[
+"485b6f",
+"648789",
+"6d94b7",
+"7ea1bf"
+]
+],
+"w-caretaker-0-yawn-nohat": [
 68,
 62,
 6,
@@ -3398,7 +4938,17 @@
 66,
 8
 ],
+"w-caretaker-field-cheer-nohat": [
+50,
+66,
+8
+],
 "w-caretaker-field-idle": [
+46,
+64,
+8
+],
+"w-caretaker-field-idle-nohat": [
 46,
 64,
 8
@@ -3408,7 +4958,17 @@
 56,
 8
 ],
+"w-caretaker-field-rest-nohat": [
+42,
+56,
+8
+],
 "w-caretaker-field-thump": [
+40,
+64,
+8
+],
+"w-caretaker-field-thump-nohat": [
 40,
 64,
 8
@@ -3418,7 +4978,17 @@
 64,
 8
 ],
+"w-caretaker-field-tie-nohat": [
+40,
+64,
+8
+],
 "w-caretaker-field-walk": [
+50,
+64,
+8
+],
+"w-caretaker-field-walk-nohat": [
 50,
 64,
 8
@@ -3428,7 +4998,17 @@
 66,
 8
 ],
+"w-caretaker-field-water-nohat": [
+44,
+66,
+8
+],
 "w-caretaker-ranch-bottle": [
+42,
+66,
+8
+],
+"w-caretaker-ranch-bottle-nohat": [
 42,
 66,
 8
@@ -3438,7 +5018,17 @@
 66,
 8
 ],
+"w-caretaker-ranch-brush-nohat": [
+48,
+66,
+8
+],
 "w-caretaker-ranch-cheer": [
+50,
+66,
+8
+],
+"w-caretaker-ranch-cheer-nohat": [
 50,
 66,
 8
@@ -3448,7 +5038,17 @@
 66,
 8
 ],
+"w-caretaker-ranch-feed-nohat": [
+42,
+66,
+8
+],
 "w-caretaker-ranch-idle": [
+46,
+64,
+8
+],
+"w-caretaker-ranch-idle-nohat": [
 46,
 64,
 8
@@ -3458,7 +5058,17 @@
 56,
 8
 ],
+"w-caretaker-ranch-rest-nohat": [
+44,
+56,
+8
+],
 "w-caretaker-ranch-smoke": [
+42,
+64,
+8
+],
+"w-caretaker-ranch-smoke-nohat": [
 42,
 64,
 8
@@ -3468,7 +5078,17 @@
 64,
 8
 ],
+"w-caretaker-ranch-walk-nohat": [
+48,
+64,
+8
+],
 "w-caretaker-ranch-water": [
+46,
+66,
+8
+],
+"w-caretaker-ranch-water-nohat": [
 46,
 66,
 8
@@ -3478,7 +5098,17 @@
 66,
 8
 ],
+"w-caretaker-sea-cheer-nohat": [
+56,
+66,
+8
+],
 "w-caretaker-sea-idle": [
+52,
+64,
+8
+],
+"w-caretaker-sea-idle-nohat": [
 52,
 64,
 8
@@ -3488,7 +5118,17 @@
 56,
 8
 ],
+"w-caretaker-sea-rest-nohat": [
+46,
+56,
+8
+],
 "w-caretaker-sea-row": [
+50,
+68,
+8
+],
+"w-caretaker-sea-row-nohat": [
 50,
 68,
 8
@@ -3498,12 +5138,27 @@
 56,
 8
 ],
+"w-caretaker-sea-swim-nohat": [
+62,
+56,
+8
+],
 "w-caretaker-sea-tend": [
 56,
 54,
 8
 ],
+"w-caretaker-sea-tend-nohat": [
+56,
+54,
+8
+],
 "w-caretaker-sea-walk": [
+52,
+66,
+8
+],
+"w-caretaker-sea-walk-nohat": [
 52,
 66,
 8
@@ -3767,7 +5422,28 @@
 "fc9414"
 ]
 ],
+"w-harvester-0-carry-nohat": [
+46,
+66,
+8,
+[
+"ec670e",
+"f18e04",
+"fc9414"
+]
+],
 "w-harvester-0-cheer": [
+52,
+70,
+8,
+[
+"d34907",
+"e3681a",
+"f97e13",
+"fc8e1d"
+]
+],
+"w-harvester-0-cheer-nohat": [
 52,
 70,
 8,
@@ -3789,6 +5465,17 @@
 "fc9610"
 ]
 ],
+"w-harvester-0-crate-nohat": [
+44,
+66,
+8,
+[
+"d84f04",
+"e46408",
+"e47d19",
+"fc9610"
+]
+],
 "w-harvester-0-cut": [
 50,
 70,
@@ -3797,7 +5484,27 @@
 "ff8424"
 ]
 ],
+"w-harvester-0-cut-nohat": [
+50,
+70,
+8,
+[
+"ff8424"
+]
+],
 "w-harvester-0-egg": [
+52,
+74,
+8,
+[
+"d05916",
+"d44504",
+"f37e16",
+"fb8317",
+"fc8d1d"
+]
+],
+"w-harvester-0-egg-nohat": [
 52,
 74,
 8,
@@ -3818,7 +5525,27 @@
 "fc8e11"
 ]
 ],
+"w-harvester-0-habit-nohat": [
+44,
+64,
+6,
+[
+"d55b15",
+"fc8e11"
+]
+],
 "w-harvester-0-haul": [
+62,
+72,
+8,
+[
+"c64106",
+"e75606",
+"ea921c",
+"fc8d1e"
+]
+],
+"w-harvester-0-haul-nohat": [
 62,
 72,
 8,
@@ -3840,7 +5567,28 @@
 "fc8e17"
 ]
 ],
+"w-harvester-0-idle-nohat": [
+46,
+64,
+8,
+[
+"d06d1f",
+"d4570d",
+"f6770e",
+"fc8e17"
+]
+],
 "w-harvester-0-milk": [
+40,
+64,
+8,
+[
+"de590e",
+"f9780d",
+"fd9318"
+]
+],
+"w-harvester-0-milk-nohat": [
 40,
 64,
 8,
@@ -3859,12 +5607,36 @@
 "fb8723"
 ]
 ],
+"w-harvester-0-pick-nohat": [
+48,
+68,
+6,
+[
+"db5009",
+"fb8723"
+]
+],
 "w-harvester-0-pratfall": [
 70,
 60,
 8
 ],
+"w-harvester-0-pratfall-nohat": [
+70,
+60,
+8
+],
 "w-harvester-0-pull": [
+56,
+70,
+8,
+[
+"ea7d20",
+"eb6822",
+"fc871b"
+]
+],
+"w-harvester-0-pull-nohat": [
 56,
 70,
 8,
@@ -3885,12 +5657,38 @@
 "fc9510"
 ]
 ],
+"w-harvester-0-row-nohat": [
+52,
+72,
+8,
+[
+"e26c1c",
+"e44e05",
+"f47e1c",
+"fc9510"
+]
+],
 "w-harvester-0-scoop": [
 62,
 70,
 8
 ],
+"w-harvester-0-scoop-nohat": [
+62,
+70,
+8
+],
 "w-harvester-0-shear": [
+44,
+72,
+8,
+[
+"e47320",
+"f49005",
+"fb7515"
+]
+],
+"w-harvester-0-shear-nohat": [
 44,
 72,
 8,
@@ -3912,6 +5710,18 @@
 "fa8912"
 ]
 ],
+"w-harvester-0-sit-nohat": [
+40,
+66,
+8,
+[
+"ba3f07",
+"cd581d",
+"d56a0e",
+"e88704",
+"fa8912"
+]
+],
 "w-harvester-0-sniff": [
 48,
 64,
@@ -3921,7 +5731,21 @@
 "f97f21"
 ]
 ],
+"w-harvester-0-sniff-nohat": [
+48,
+64,
+6,
+[
+"e66618",
+"f97f21"
+]
+],
 "w-harvester-0-snip": [
+58,
+72,
+8
+],
+"w-harvester-0-snip-nohat": [
 58,
 72,
 8
@@ -3937,7 +5761,30 @@
 "fc8f1b"
 ]
 ],
+"w-harvester-0-taste-nohat": [
+50,
+72,
+8,
+[
+"da6705",
+"ed7c20",
+"f24f0a",
+"fc8f1b"
+]
+],
 "w-harvester-0-walk": [
+44,
+66,
+8,
+[
+"cf4304",
+"dd5f10",
+"f0731c",
+"fb8a13",
+"fc9517"
+]
+],
+"w-harvester-0-walk-nohat": [
 44,
 66,
 8,
@@ -4263,7 +6110,17 @@
 70,
 8
 ],
+"w-harvester-field-cheer-nohat": [
+54,
+70,
+8
+],
 "w-harvester-field-cut": [
+50,
+70,
+8
+],
+"w-harvester-field-cut-nohat": [
 50,
 70,
 8
@@ -4273,7 +6130,17 @@
 64,
 8
 ],
+"w-harvester-field-idle-nohat": [
+48,
+64,
+8
+],
 "w-harvester-field-pick": [
+50,
+68,
+6
+],
+"w-harvester-field-pick-nohat": [
 50,
 68,
 6
@@ -4283,7 +6150,17 @@
 60,
 8
 ],
+"w-harvester-field-pratfall-nohat": [
+74,
+60,
+8
+],
 "w-harvester-field-pull": [
+52,
+68,
+8
+],
+"w-harvester-field-pull-nohat": [
 52,
 68,
 8
@@ -4293,7 +6170,17 @@
 66,
 8
 ],
+"w-harvester-field-sit-nohat": [
+38,
+66,
+8
+],
 "w-harvester-field-snip": [
+60,
+72,
+8
+],
+"w-harvester-field-snip-nohat": [
 60,
 72,
 8
@@ -4303,7 +6190,17 @@
 74,
 8
 ],
+"w-harvester-field-taste-nohat": [
+48,
+74,
+8
+],
 "w-harvester-field-walk": [
+48,
+64,
+8
+],
+"w-harvester-field-walk-nohat": [
 48,
 64,
 8
@@ -4313,7 +6210,17 @@
 70,
 8
 ],
+"w-harvester-ranch-cheer-nohat": [
+54,
+70,
+8
+],
 "w-harvester-ranch-egg": [
+48,
+74,
+8
+],
+"w-harvester-ranch-egg-nohat": [
 48,
 74,
 8
@@ -4323,7 +6230,17 @@
 64,
 8
 ],
+"w-harvester-ranch-idle-nohat": [
+50,
+64,
+8
+],
 "w-harvester-ranch-milk": [
+46,
+64,
+8
+],
+"w-harvester-ranch-milk-nohat": [
 46,
 64,
 8
@@ -4333,7 +6250,17 @@
 68,
 6
 ],
+"w-harvester-ranch-pick-nohat": [
+52,
+68,
+6
+],
 "w-harvester-ranch-shear": [
+44,
+72,
+8
+],
+"w-harvester-ranch-shear-nohat": [
 44,
 72,
 8
@@ -4343,7 +6270,17 @@
 66,
 8
 ],
+"w-harvester-ranch-sit-nohat": [
+44,
+66,
+8
+],
 "w-harvester-ranch-walk": [
+46,
+64,
+8
+],
+"w-harvester-ranch-walk-nohat": [
 46,
 64,
 8
@@ -4353,7 +6290,17 @@
 72,
 8
 ],
+"w-harvester-sea-cheer-nohat": [
+54,
+72,
+8
+],
 "w-harvester-sea-crate": [
+42,
+64,
+8
+],
+"w-harvester-sea-crate-nohat": [
 42,
 64,
 8
@@ -4363,7 +6310,17 @@
 70,
 8
 ],
+"w-harvester-sea-haul-nohat": [
+62,
+70,
+8
+],
 "w-harvester-sea-idle": [
+48,
+64,
+8
+],
+"w-harvester-sea-idle-nohat": [
 48,
 64,
 8
@@ -4373,7 +6330,17 @@
 72,
 8
 ],
+"w-harvester-sea-row-nohat": [
+52,
+72,
+8
+],
 "w-harvester-sea-scoop": [
+64,
+70,
+8
+],
+"w-harvester-sea-scoop-nohat": [
 64,
 70,
 8
@@ -4383,7 +6350,17 @@
 66,
 8
 ],
+"w-harvester-sea-sit-nohat": [
+38,
+66,
+8
+],
 "w-harvester-sea-walk": [
+46,
+64,
+8
+],
+"w-harvester-sea-walk-nohat": [
 46,
 64,
 8
@@ -4753,7 +6730,39 @@
 "fde21c"
 ]
 ],
+"w-planter-0-cheer-nohat": [
+48,
+64,
+8,
+[
+"635623",
+"6e741a",
+"959722",
+"9f8a38",
+"a1a121",
+"cab53c",
+"ecd528",
+"fce874",
+"fde21c"
+]
+],
 "w-planter-0-dig": [
+46,
+64,
+8,
+[
+"514920",
+"5d6817",
+"717e18",
+"98a01f",
+"999565",
+"a8af1d",
+"fbe265",
+"fcc108",
+"fddd09"
+]
+],
+"w-planter-0-dig-nohat": [
 46,
 64,
 8,
@@ -4785,7 +6794,38 @@
 "fdd611"
 ]
 ],
+"w-planter-0-habit-nohat": [
+42,
+62,
+8,
+[
+"535914",
+"676c2f",
+"897f2f",
+"8a931b",
+"9c9d66",
+"a2a921",
+"fbdf54",
+"fcc70d",
+"fdd611"
+]
+],
 "w-planter-0-idle": [
+40,
+64,
+8,
+[
+"4a4917",
+"5e6917",
+"7c7736",
+"808a1e",
+"91983c",
+"b0b328",
+"fbe25b",
+"fdd209"
+]
+],
+"w-planter-0-idle-nohat": [
 40,
 64,
 8,
@@ -4815,7 +6855,35 @@
 "fddc0c"
 ]
 ],
+"w-planter-0-pour-nohat": [
+42,
+66,
+8,
+[
+"464314",
+"605b32",
+"6d8146",
+"a5a42b",
+"fade2f",
+"fcc50c",
+"fceca9",
+"fddc0c"
+]
+],
 "w-planter-0-rake": [
+44,
+64,
+8,
+[
+"656a11",
+"937c30",
+"a29f15",
+"eacf44",
+"fce662",
+"fddc06"
+]
+],
+"w-planter-0-rake-nohat": [
 44,
 64,
 8,
@@ -4844,6 +6912,22 @@
 "fdd605"
 ]
 ],
+"w-planter-0-rest-nohat": [
+52,
+54,
+8,
+[
+"32350b",
+"695d1f",
+"73800f",
+"958927",
+"9ca11b",
+"afb416",
+"f1ce09",
+"f9dd1f",
+"fdd605"
+]
+],
 "w-planter-0-row": [
 42,
 68,
@@ -4857,7 +6941,36 @@
 "fddf1a"
 ]
 ],
+"w-planter-0-row-nohat": [
+42,
+68,
+8,
+[
+"584f1b",
+"787e13",
+"dfbd42",
+"fccf0e",
+"fce986",
+"fddf1a"
+]
+],
 "w-planter-0-seed": [
+42,
+64,
+8,
+[
+"5b4f28",
+"6c6b32",
+"838229",
+"979a27",
+"a79c6c",
+"c6bc56",
+"fbe967",
+"fcc817",
+"fde31a"
+]
+],
+"w-planter-0-seed-nohat": [
 42,
 64,
 8,
@@ -4887,7 +7000,47 @@
 "fddf1d"
 ]
 ],
+"w-planter-0-slice-nohat": [
+42,
+64,
+8,
+[
+"5a5819",
+"7e801d",
+"a1a04a",
+"b9b425",
+"ebcf21",
+"fbe554",
+"fddf1d"
+]
+],
 "w-planter-0-stake": [
+44,
+66,
+8,
+[
+"837235",
+"9b9b30",
+"ab954a",
+"ba9f3f",
+"d4c43e",
+"dabb49",
+"e8d84c",
+"f7db43",
+"fcdf14",
+"fced5f",
+"fde99f",
+"fee427",
+"fef351",
+"fef4a1",
+"ffd94e",
+"ffeebc",
+"fff99e",
+"fffb45",
+"fffc65"
+]
+],
+"w-planter-0-stake-nohat": [
 44,
 66,
 8,
@@ -4936,7 +7089,45 @@
 "fffc76"
 ]
 ],
+"w-planter-0-tamp-nohat": [
+44,
+64,
+8,
+[
+"756f34",
+"999940",
+"a59051",
+"b0b14a",
+"ccb85a",
+"dbbc3c",
+"e2d74c",
+"e4d66b",
+"f6d913",
+"f8ee69",
+"fbe442",
+"fef86d",
+"ffdc24",
+"ffdc32",
+"fffb48",
+"fffc76"
+]
+],
 "w-planter-0-walk": [
+42,
+64,
+8,
+[
+"3b3e0c",
+"636e10",
+"87812c",
+"929639",
+"9ba318",
+"b4b25c",
+"fbdf50",
+"fdd004"
+]
+],
+"w-planter-0-walk-nohat": [
 42,
 64,
 8,
@@ -4966,7 +7157,37 @@
 "fdd204"
 ]
 ],
+"w-planter-0-wave-nohat": [
+42,
+64,
+8,
+[
+"5b5322",
+"757728",
+"7f8918",
+"8d9916",
+"99a31a",
+"c9b443",
+"ead412",
+"fdd204"
+]
+],
 "w-planter-0-wipe": [
+44,
+64,
+8,
+[
+"4c441b",
+"696f26",
+"8e9715",
+"93862c",
+"9da316",
+"dfcf27",
+"fbe27b",
+"fdde05"
+]
+],
+"w-planter-0-wipe-nohat": [
 44,
 64,
 8,
@@ -5459,7 +7680,17 @@
 64,
 8
 ],
+"w-planter-field-cheer-nohat": [
+44,
+64,
+8
+],
 "w-planter-field-dig": [
+44,
+64,
+8
+],
+"w-planter-field-dig-nohat": [
 44,
 64,
 8
@@ -5469,7 +7700,17 @@
 64,
 8
 ],
+"w-planter-field-idle-nohat": [
+40,
+64,
+8
+],
 "w-planter-field-rest": [
+54,
+52,
+8
+],
+"w-planter-field-rest-nohat": [
 54,
 52,
 8
@@ -5479,7 +7720,17 @@
 66,
 8
 ],
+"w-planter-field-stake-nohat": [
+44,
+66,
+8
+],
 "w-planter-field-walk": [
+40,
+64,
+8
+],
+"w-planter-field-walk-nohat": [
 40,
 64,
 8
@@ -5489,7 +7740,17 @@
 64,
 8
 ],
+"w-planter-ranch-cheer-nohat": [
+46,
+64,
+8
+],
 "w-planter-ranch-idle": [
+40,
+66,
+8
+],
+"w-planter-ranch-idle-nohat": [
 40,
 66,
 8
@@ -5499,7 +7760,17 @@
 52,
 8
 ],
+"w-planter-ranch-rest-nohat": [
+50,
+52,
+8
+],
 "w-planter-ranch-seed": [
+46,
+64,
+8
+],
+"w-planter-ranch-seed-nohat": [
 46,
 64,
 8
@@ -5509,7 +7780,17 @@
 64,
 8
 ],
+"w-planter-ranch-walk-nohat": [
+40,
+64,
+8
+],
 "w-planter-sea-cheer": [
+46,
+64,
+8
+],
+"w-planter-sea-cheer-nohat": [
 46,
 64,
 8
@@ -5519,7 +7800,17 @@
 66,
 8
 ],
+"w-planter-sea-idle-nohat": [
+40,
+66,
+8
+],
 "w-planter-sea-pour": [
+46,
+66,
+8
+],
+"w-planter-sea-pour-nohat": [
 46,
 66,
 8
@@ -5529,7 +7820,17 @@
 64,
 8
 ],
+"w-planter-sea-rake-nohat": [
+44,
+64,
+8
+],
 "w-planter-sea-rest": [
+52,
+54,
+8
+],
+"w-planter-sea-rest-nohat": [
 52,
 54,
 8
@@ -5539,12 +7840,27 @@
 66,
 8
 ],
+"w-planter-sea-row-nohat": [
+44,
+66,
+8
+],
 "w-planter-sea-seed": [
 44,
 64,
 8
 ],
+"w-planter-sea-seed-nohat": [
+44,
+64,
+8
+],
 "w-planter-sea-walk": [
+42,
+64,
+8
+],
+"w-planter-sea-walk-nohat": [
 42,
 64,
 8
@@ -5941,6 +8257,126 @@
 68,
 36,
 1
+],
+"worker-field-gear1": [
+53,
+62,
+2
+],
+"worker-field-gear1-nohat": [
+53,
+62,
+2
+],
+"worker-field-gear2": [
+48,
+62,
+2
+],
+"worker-field-gear2-nohat": [
+48,
+62,
+2
+],
+"worker-field-gear3": [
+64,
+58,
+2
+],
+"worker-field-gear3-nohat": [
+64,
+58,
+2
+],
+"worker-field-gear4": [
+64,
+60,
+2
+],
+"worker-field-gear4-nohat": [
+64,
+60,
+2
+],
+"worker-ranch-gear1": [
+55,
+62,
+2
+],
+"worker-ranch-gear1-nohat": [
+55,
+62,
+2
+],
+"worker-ranch-gear2": [
+52,
+62,
+2
+],
+"worker-ranch-gear2-nohat": [
+52,
+62,
+2
+],
+"worker-ranch-gear3": [
+53,
+62,
+2
+],
+"worker-ranch-gear3-nohat": [
+53,
+62,
+2
+],
+"worker-ranch-gear4": [
+54,
+62,
+2
+],
+"worker-ranch-gear4-nohat": [
+54,
+62,
+2
+],
+"worker-sea-gear1": [
+52,
+62,
+2
+],
+"worker-sea-gear1-nohat": [
+52,
+62,
+2
+],
+"worker-sea-gear2": [
+72,
+62,
+2
+],
+"worker-sea-gear2-nohat": [
+72,
+62,
+2
+],
+"worker-sea-gear3": [
+64,
+62,
+2
+],
+"worker-sea-gear3-nohat": [
+64,
+62,
+2
+],
+"worker-sea-gear4": [
+71,
+62,
+2
+],
+"worker-sea-gear4-nohat": [
+71,
+62,
+2
 ],
 "xmas-crown-l": [
 106,

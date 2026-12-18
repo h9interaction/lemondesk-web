@@ -341,13 +341,13 @@
       const h = el('header');
       const badge = el('span', 'state', NAMES[stOf(b)] + (b.version ? ' · ' + b.version : ''));
       h.append(el('b', null, new Date(b.created * 1000).toLocaleString('ko')), el('span', 'muted', `${b.platform} · ${b.app} · ${b.os} · 누구 ${b.who}`), badge);
-      // 2.3.21 처리 상태: 신고한 사람이 게시판 '내 신고'와 앱 알림으로 본다. 한 줄은 신고 글과 같은 언어로
+      // 2.4.0 처리 상태: 신고한 사람이 게시판 '내 신고'와 앱 알림으로 본다. 한 줄은 신고 글과 같은 언어로
       const f = el('form'), sel = el('select'), ver = el('input'), note = el('input'), save = el('button', null, '저장'), said = el('span', 'muted');
       for (const [k, t] of [['new', '받음'], ['review', '살펴보는 중'], ['planned', '반영 예정'], ['fixed', '반영됨'], ['declined', '하지 않음']]) {
         const o = el('option', null, t); o.value = k; sel.append(o);
       }
       sel.value = b.status || (b.done ? 'fixed' : 'new');
-      ver.name = 'version'; ver.placeholder = '판 2.3.21'; ver.value = b.version || ''; ver.pattern = '\\d{1,2}\\.\\d{1,2}\\.\\d{1,2}';
+      ver.name = 'version'; ver.placeholder = '판 2.4.0'; ver.value = b.version || ''; ver.pattern = '\\d{1,2}\\.\\d{1,2}\\.\\d{1,2}';
       note.name = 'note'; note.placeholder = '보낸 사람에게 보일 한 줄(신고 글과 같은 언어)'; note.maxLength = 200; note.value = b.note || '';
       f.append(sel, ver, note, save, said);
       f.onsubmit = async e => {

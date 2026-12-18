@@ -89,7 +89,7 @@
   .bug-form .send { align-self: flex-start; background: var(--lemon); color: #23511F; border: 0; border-radius: 10px; padding: 10px 20px; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
   .bug-form .send:disabled { opacity: .5; cursor: default; }
   .bug-form input[type=file] { font: inherit; }
-  /* 2.3.21 내 신고: 보낸 글마다 꼬리표 하나. 받음 → 살펴봄 → 반영 세 칸이 차오르고, 반영되면 레몬색 */
+  /* 2.4.0 내 신고: 보낸 글마다 꼬리표 하나. 받음 → 살펴봄 → 반영 세 칸이 차오르고, 반영되면 레몬색 */
   .bug-mine { margin-top: 24px; max-width: 720px; }
   .bug-mine h3 { margin: 0 0 4px; color: var(--ink); font-size: 18px; }
   .bug-list { list-style: none; padding: 0; margin: 8px 0 0; }
@@ -1169,7 +1169,7 @@ const MV = '?v=2028'; // 폰 페이지 그림(../m/sprites)·문구 표 캐시 �
     $('bug-closed').hidden = true; $('bug-form').hidden = false;
     if (T.bugPlaceholder) $('bug-text').placeholder = T.bugPlaceholder;
   }
-  // 2.3.21 내 신고: planned 인데 그 판이 이미 공개됐으면(releases.json) 반영됨으로 보여 준다
+  // 2.4.0 내 신고: planned 인데 그 판이 이미 공개됐으면(releases.json) 반영됨으로 보여 준다
   async function loadMine() {
     let mine, out = [];
     try {
